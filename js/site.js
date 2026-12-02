@@ -1,0 +1,91 @@
+{
+const WA = '971568819090';
+const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+const page = document.body.dataset.page || '';
+const R = document.body.dataset.root || '';
+const mono = '<svg class="mono" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e2c4"/><stop offset="1" stop-color="#b8945a"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" fill="none" stroke="url(#mg)"/><path d="M11 30V10h7a5 5 0 0 1 0 10h-7m7 0 6 10M22 30l5-20 5 20m-8-6h6" fill="none" stroke="url(#mg)" stroke-width="1.6"/></svg>';
+const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a1410" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.4-.3Z"/></svg>';
+const links = [['index.html','Home','home'],['about.html','About','about'],['properties.html','Properties','properties'],['areas.html','Areas','areas'],['developers.html','Developers','developers'],['tools.html','Tools','tools'],['blog/index.html','Insights','blog'],['contact.html','Contact','contact']];
+
+const header = document.createElement('header');
+header.className = 'top';
+header.innerHTML = '<div class="wrap"><a class="brand" href="' + R + 'index.html">' + mono + '<span><b>Realtor Advise</b><small>Wilfred Panakkal · UAE Property Advisor · Lovino</small></span></a>'
+ + '<nav class="nav" id="nav" aria-label="Main">' + links.map(l => '<a href="' + R + l[0] + '"' + (l[2] === page ? ' aria-current="page"' : '') + '>' + l[1] + '</a>').join('') + '</nav>'
+ + '<a class="btn solid cta" href="' + waLink('Hi Wilfred, I would like a free consultation.') + '" target="_blank" rel="noopener">Free consultation</a>'
+ + '<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button></div>';
+document.body.prepend(header);
+
+const yr = new Date().getFullYear();
+const footer = document.createElement('footer');
+footer.innerHTML = '<div class="wrap"><div class="fgrid">'
+ + '<div><a class="brand" href="' + R + 'index.html">' + mono + '<span><b>Realtor Advise</b></span></a><p style="margin-top:14px">The personal advisory brand of Wilfred Panakkal, Business Development Partner at <a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">Lovino Real Estate</a>. Facts and figures for buying, selling and investing in UAE property.</p></div>'
+ + '<div><h4>Explore</h4><ul>' + links.slice(1).map(l => '<li><a href="' + R + l[0] + '">' + l[1] + '</a></li>').join('') + '</ul></div>'
+ + '<div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/realtoradvise/" target="_blank" rel="noopener">Instagram · @realtoradvise</a></li><li><a href="https://x.com/realtor_advise" target="_blank" rel="noopener">X · @realtor_advise</a></li><li><a href="https://www.youtube.com/@realtoradvise" target="_blank" rel="noopener">YouTube · Realtor Advise</a></li><li><a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">lovinorealestate.com</a></li></ul></div>'
+ + '<div><h4>Contact</h4><ul><li><a href="' + waLink('Hi Wilfred') + '" target="_blank" rel="noopener">WhatsApp +971 56 881 9090</a></li><li><a href="mailto:wilfred@lovinorealestate.com">wilfred@lovinorealestate.com</a></li><li>908 Apricot Tower, Dubai Silicon Oasis, Dubai</li><li>Office +971 4 235 8433</li></ul></div>'
+ + '</div><div class="legal"><span>Wilfred Panakkal · RERA broker BRN 99506 · a Lovino For Realestate Brokerage LLC advisor</span><span>© ' + yr + ' Realtor Advise. Figures on this site are illustrative, not financial advice.</span></div></div>';
+document.body.append(footer);
+
+const fl = document.createElement('a');
+fl.className = 'wa-float'; fl.href = waLink('Hi Wilfred, I found you on realtoradvise.com'); fl.target = '_blank'; fl.rel = 'noopener';
+fl.setAttribute('aria-label', 'Chat on WhatsApp'); fl.innerHTML = waIcon;
+document.body.append(fl);
+
+const menu = document.getElementById('menu'), nav = document.getElementById('nav');
+menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
+
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+/* tabs */
+document.querySelectorAll('.tabs').forEach(tl => {
+ const btns = [...tl.querySelectorAll('button')];
+ const show = id => btns.forEach(b => { const on = b.dataset.tab === id; b.setAttribute('aria-selected', on); document.getElementById(b.dataset.tab).hidden = !on; });
+ btns.forEach(b => b.addEventListener('click', () => { show(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); }));
+ const h = location.hash.slice(1); show(btns.some(b => b.dataset.tab === h) ? h : btns[0].dataset.tab);
+});
+
+/* forms → WhatsApp message (no server, no cost) */
+document.querySelectorAll('form[data-wa-form]').forEach(f => f.addEventListener('submit', e => {
+ e.preventDefault();
+ const lines = [f.dataset.waForm];
+ [...f.elements].forEach(el => { if (el.name && el.value.trim()) lines.push(el.name + ': ' + el.value.trim()); });
+ const url = waLink(lines.join('\n'));
+ const box = f.querySelector('.sent');
+ box.innerHTML = 'Your message is ready. <a href="' + url + '" target="_blank" rel="noopener">Open WhatsApp to send it →</a>';
+ box.classList.add('on');
+ try { window.open(url, '_blank', 'noopener'); } catch (err) {}
+}));
+
+/* calculators */
+const aed = n => 'AED ' + Math.round(n).toLocaleString('en-US');
+const pct = n => (isFinite(n) ? n.toFixed(1) : '0.0') + '%';
+document.querySelectorAll('.calc').forEach(c => {
+ const ins = [...c.querySelectorAll('input[type=range]')];
+ const v = id => +c.querySelector('#' + id).value;
+ const set = (id, t) => { const el = c.querySelector('#' + id); if (el) el.textContent = t; };
+ const fmt = el => { const o = el.parentElement.querySelector('output'); const u = el.dataset.u; o.textContent = u === 'aed' ? aed(el.value) : u === '%' ? el.value + '%' : el.value + (u ? ' ' + u : ''); };
+ const run = () => {
+  ins.forEach(fmt);
+  const k = c.dataset.calc;
+  if (k === 'mortgage') {
+   const P = v('m-price'), dp = v('m-down') / 100, yrs = v('m-term'), r = v('m-rate') / 1200, n = yrs * 12;
+   const L = P * (1 - dp), m = r ? L * r / (1 - (1 + r) ** -n) : L / n, tot = m * n, int = tot - L;
+   set('m-out', aed(m)); set('m-loan', aed(L)); set('m-int', aed(int)); set('m-total', aed(tot + P * dp)); set('m-cash', aed(P * dp + P * .04));
+   const pp = tot ? L / tot * 100 : 100; c.querySelector('#m-split').innerHTML = '<i style="width:' + pp + '%"></i><i style="width:' + (100 - pp) + '%"></i>';
+  }
+  if (k === 'roi') {
+   const P = v('r-price'), costs = P * v('r-costs') / 100, rent = v('r-rent'), exp = v('r-exp'), vac = v('r-vac') / 100;
+   const net = rent * (1 - vac) - exp, inv = P + costs;
+   set('r-out', pct(net / inv * 100)); set('r-gross', pct(rent / P * 100)); set('r-net', aed(net)); set('r-inv', aed(inv)); set('r-pay', net > 0 ? (inv / net).toFixed(1) + ' years' : '—');
+  }
+  if (k === 'roe') {
+   const P = v('e-price'), paid = P * v('e-paid') / 100, dld = P * .04, g = v('e-growth') / 100, yrs = v('e-years');
+   const sale = P * (1 + g) ** yrs, profit = sale - P, eq = paid + dld, roe = (profit - dld) / eq * 100;
+   set('e-out', pct(roe)); set('e-sale', aed(sale)); set('e-profit', aed(profit - dld)); set('e-eq', aed(eq)); set('e-yr', pct(yrs ? roe / yrs : 0));
+  }
+ };
+ ins.forEach(i => i.addEventListener('input', run)); run();
+});
+}

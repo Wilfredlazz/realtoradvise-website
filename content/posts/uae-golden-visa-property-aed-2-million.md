@@ -1,0 +1,31 @@
+---
+title: The UAE Golden Visa through property: how the AED 2 million rule works
+description: A property worth AED 2 million or more can open the door to a 10-year UAE Golden Visa. Here is what counts, including off-plan and mortgaged homes.
+date: 2026-11-30
+category: Visas
+sources: https://help.propertyfinder.ae/hc/en-us/articles/37816365548946-How-to-get-a-UAE-Golden-Visa-through-Dubai-property | https://www.agbi.com/real-estate/2024/01/uae-scraps-minimum-payment-for-property-golden-visa/ | https://www.modon.com/real-estate/blog/how-to-get-the-uae-golden-visa-by-property-investment
+---
+For many international buyers, a UAE home is about more than returns. It can also be the route to **long-term residency for you and your family.**
+
+## The headline rule
+
+Own UAE property worth **AED 2 million or more** and you can apply for the 10-year, renewable Golden Visa. In Dubai, the application goes through the Dubai Land Department; in Abu Dhabi, a letter from the real estate authority confirms your holding.
+
+## What counts towards AED 2 million
+
+- **Ready homes** — the most straightforward route.
+- **Off-plan homes** — eligible when bought from approved developers and registered with the DLD.
+- **Mortgaged homes** — in early 2024 the UAE removed the old requirement to have paid at least AED 1 million, so a property worth AED 2 million can qualify whether or not it is mortgaged.
+- **More than one property** — holdings can be combined to reach the threshold.
+
+## Watch the valuation
+
+The figure that matters is the **official valuation**, not just your agreed price. A unit bought at AED 2.05 million that is valued below AED 2 million can fall short. If you are buying close to the line, check the valuation before you commit.
+
+## Joint ownership
+
+If you buy with a partner, each owner's share is assessed. Structure the purchase with the visa in mind from day one.
+
+## The bottom line
+
+The AED 2 million rule has made UAE property one of the clearest paths to long-term residency anywhere. Rules and documents do change, so always confirm the latest requirements before you apply — and if you are shortlisting homes near the threshold, [message me](../contact.html) and I'll check which options qualify.

@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Build the Realtor Advise blog.
+
+Reads content/posts/*.md (front matter + light Markdown) and writes:
+  blog/<slug>.html   one static, SEO-ready page per post
+  blog/index.html    the Insights listing
+  sitemap.xml        every page and post
+Run from the site root:  python3 tools/build_blog.py
+No third-party packages needed.
+"""
+import html, json, os, re, datetime, urllib.parse
+
+SITE = "https://www.realtoradvise.com"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+POSTS = os.path.join(ROOT, "content", "posts")
+BLOG = os.path.join(ROOT, "blog")
+WA = "https://wa.me/971568819090?text="
+PAGES = ["", "about.html", "properties.html", "areas.html", "developers.html", "tools.html", "contact.html", "blog/"]
+
+HEAD = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="{ogtype}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Realtor Advise">
+<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@realtor_advise">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+{ld}
+</head>
+<body data-page="blog" data-root="../">
+<main>
+"""
+FOOT = """</main>
+<script src="../js/data.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>
+"""
+
+def inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", r"<em>\1</em>", t)
+    t = re.sub(r"\[(.+?)\]\((https?://[^)\s]+|[\w./#-]+)\)",
+               lambda m: '<a href="%s"%s>%s</a>' % (m.group(2), ' target="_blank" rel="noopener"' if m.group(2).startswith("http") else "", m.group(1)), t)
+    return t
+
+def md(src):
+    out, para, lst = [], [], None
+    def flush():
+        nonlocal para, lst
+        if para: out.append("<p>%s</p>" % inline(" ".join(para))); para = []
+        if lst: out.append("<%s>%s</%s>" % (lst[0], "".join("<li>%s</li>" % inline(i) for i in lst[1]), lst[0])); lst = None
+    for line in src.splitlines():
+        s = line.strip()
+        if not s: flush(); continue
+        h = re.match(r"^(#{2,3})\s+(.*)", s)
+        if h: flush(); out.append("<h%d>%s</h%d>" % (len(h.group(1)), inline(h.group(2)), len(h.group(1)))); continue
+        b = re.match(r"^[-*]\s+(.*)", s); n = re.match(r"^\d+\.\s+(.*)", s)
+        if b or n:
+            if para: flush()
+            tag = "ul" if b else "ol"
+            if not lst or lst[0] != tag: flush(); lst = (tag, [])
+            lst[1].append((b or n).group(1)); continue
+        if lst: flush()
+        para.append(s)
+    flush()
+    return "\n".join(out)
+
+def read_post(path):
+    raw = open(path, encoding="utf-8").read()
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1); meta[k.strip()] = v.strip().strip('"')
+    meta["body"] = m.group(2)
+    meta["slug"] = meta.get("slug") or os.path.splitext(os.path.basename(path))[0]
+    meta["sources"] = [s.strip() for s in meta.get("sources", "").split("|") if s.strip()]
+    return meta
+
+def nice(d):
+    return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
+
+def build():
+    os.makedirs(BLOG, exist_ok=True)
+    posts = sorted((read_post(os.path.join(POSTS, f)) for f in os.listdir(POSTS) if f.endswith(".md")),
+                   key=lambda p: p["date"], reverse=True)
+    for p in posts:
+        url = "%s/blog/%s.html" % (SITE, p["slug"])
+        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
+              "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "mainEntityOfPage": url,
+              "author": {"@type": "Person", "name": "Wilfred Panakkal", "url": SITE + "/about.html"},
+              "publisher": {"@type": "Organization", "name": "Lovino For Realestate Brokerage LLC", "url": "https://www.lovinorealestate.com"}}
+        src = "".join('<li><a href="%s" target="_blank" rel="noopener nofollow">%s</a></li>' % (html.escape(s), html.escape(re.sub(r"^https?://(www\.)?", "", s).split("/")[0])) for s in p["sources"])
+        cta = WA + urllib.parse.quote("Hi Wilfred, I read your article \"%s\" and have a question." % p["title"])
+        page = HEAD.format(title=html.escape(p["title"]) + " — Realtor Advise", desc=html.escape(p["description"]), url=url, ogtype="article",
+                           ld='<script type="application/ld+json">%s</script>' % json.dumps(ld))
+        page += ('<article>\n<section class="page-hero"><div class="wrap reveal"><span class="kicker"><a href="index.html">Insights</a> · %s</span><h1>%s</h1><p class="lead">%s</p>'
+                 '<p class="note">By Wilfred Panakkal, UAE Property Advisor · %s · %s min read</p></div></section>\n'
+                 '<section class="band"><div class="wrap post">%s\n%s</div></section>\n</article>\n'
+                 '<section class="band wine cta-band"><div class="wrap reveal"><h2>Questions about this?</h2><p class="lead">Message me and I\'ll walk you through the numbers for your situation.</p>'
+                 '<div class="btns"><a class="btn solid" href="%s" target="_blank" rel="noopener">Ask me on WhatsApp</a><a class="btn ghost" href="index.html">More insights</a></div></div></section>\n') % (
+                     html.escape(p.get("category", "Guide")), html.escape(p["title"]), html.escape(p["description"]), nice(p["date"]),
+                     max(1, round(len(p["body"].split()) / 200)), md(p["body"]),
+                     ('<aside class="sources"><h4>Sources</h4><ul>%s</ul><p class="note">Facts checked on %s. Rules can change — confirm current requirements before you act.</p></aside>' % (src, nice(p.get("updated", p["date"])))) if src else "",
+                     cta)
+        page += FOOT
+        open(os.path.join(BLOG, p["slug"] + ".html"), "w", encoding="utf-8").write(page)
+
+    cards = "".join('<a class="card" href="%s.html"><span class="tag">%s · %s</span><h3>%s</h3><p>%s</p></a>' % (
+        p["slug"], html.escape(p.get("category", "Guide")), nice(p["date"]), html.escape(p["title"]), html.escape(p["description"])) for p in posts)
+    idx = HEAD.format(title="Insights — UAE property guides by Wilfred Panakkal", desc="Plain-English guides to buying, investing and living in UAE property: fees, visas, off-plan rules and market data.",
+                      url=SITE + "/blog/", ogtype="website", ld="")
+    idx += ('<section class="page-hero"><div class="wrap reveal"><span class="kicker">Insights</span><h1>UAE property, explained in facts and figures.</h1>'
+            '<p class="lead">Guides on fees, visas, off-plan rules and the numbers behind Dubai and Abu Dhabi property. Every fact checked against official or primary sources.</p></div></section>\n'
+            '<section class="band"><div class="wrap"><div class="grid reveal">%s</div></div></section>\n') % cards
+    idx += FOOT
+    open(os.path.join(BLOG, "index.html"), "w", encoding="utf-8").write(idx)
+
+    home = os.path.join(ROOT, "index.html")
+    h = open(home, encoding="utf-8").read()
+    latest = "".join('<a class="card" href="blog/%s.html"><span class="tag">%s</span><h3>%s</h3><p>%s</p></a>' % (
+        p["slug"], html.escape(p.get("category", "Guide")), html.escape(p["title"]), html.escape(p["description"])) for p in posts[:3])
+    h = re.sub(r"<!--LATEST-->.*?<!--/LATEST-->", "<!--LATEST-->" + latest + "<!--/LATEST-->", h, flags=re.S)
+    open(home, "w", encoding="utf-8").write(h)
+
+    today = datetime.date.today().isoformat()
+    urls = ["<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, today) for u in PAGES]
+    urls += ["<url><loc>%s/blog/%s.html</loc><lastmod>%s</lastmod></url>" % (SITE, p["slug"], p.get("updated", p["date"])) for p in posts]
+    open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % "\n".join(urls))
+    print("built %d posts" % len(posts))
+
+if __name__ == "__main__":
+    build()
