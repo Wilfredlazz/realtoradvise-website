@@ -18,13 +18,12 @@ const AREAS = [
 const DEVS = [
  ['Emaar','Dubai','Developer of Burj Khalifa, Downtown Dubai, Dubai Hills Estate and Dubai Creek Harbour.'],
  ['Aldar','Abu Dhabi','Abu Dhabi\'s leading developer, behind major communities on Yas, Saadiyat and Al Raha.'],
- ['Alef Group','Sharjah','Sharjah-based developer of master-planned communities such as Al Mamsha.'],
- ['Symbolic','Dubai','Dubai developer whose residential projects I represent directly.'],
- ['Sobha Realty','Dubai','Known for in-house construction and the Sobha Hartland communities.'],
+ ['Binghatti','Dubai','Known for distinctive architecture and branded residences, including Bugatti Residences.'],
  ['Damac','Dubai','Large Dubai developer with branded residences and master communities.'],
+ ['Sobha Realty','Dubai','Known for in-house construction and the Sobha Hartland communities.'],
  ['Nakheel','Dubai','Master developer of Palm Jumeirah and Jumeirah Village.'],
- ['Ellington Properties','Dubai','Boutique, design-focused residential developer.'],
- ['Meraas','Dubai','Lifestyle destinations including City Walk and Bluewaters.']
+ ['Meraas','Dubai','Lifestyle destinations including City Walk and Bluewaters.'],
+ ['Ellington Properties','Dubai','Boutique, design-focused residential developer.']
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const art = i => { let x = 0, s = ''; const r = n => (Math.sin(i * 9.7 + n * 3.1) + 1) / 2;
