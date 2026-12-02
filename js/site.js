@@ -100,6 +100,12 @@ document.querySelectorAll('.calc').forEach(c => {
  ins.forEach(i => i.addEventListener('input', run)); run();
 });
 
+/* gallery arrows */
+document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {
+ const g = b.closest('.wrap').querySelector('.gallery'); if (!g) return;
+ const card = g.firstElementChild; const step = card ? card.getBoundingClientRect().width + 16 : 400;
+ g.scrollBy({ left: step * +b.dataset.g, behavior: 'smooth' });
+}));
 /* lead tracking: WhatsApp clicks and form sends */
 document.addEventListener('click', e => {
  const a = e.target.closest && e.target.closest('a[href*="wa.me/"]');

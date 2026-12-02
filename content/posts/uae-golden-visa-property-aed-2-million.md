@@ -3,6 +3,7 @@ title: The UAE Golden Visa through property: how the AED 2 million rule works
 description: A property worth AED 2 million or more can open the door to a 10-year UAE Golden Visa. Here is what counts, including off-plan and mortgaged homes.
 date: 2026-11-30
 category: Visas
+image: abroad
 sources: https://help.propertyfinder.ae/hc/en-us/articles/37816365548946-How-to-get-a-UAE-Golden-Visa-through-Dubai-property | https://www.agbi.com/real-estate/2024/01/uae-scraps-minimum-payment-for-property-golden-visa/ | https://www.modon.com/real-estate/blog/how-to-get-the-uae-golden-visa-by-property-investment
 ---
 For many international buyers, a UAE home is about more than returns. It can also be the route to **long-term residency for you and your family.**

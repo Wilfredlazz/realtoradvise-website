@@ -112,12 +112,12 @@ def build():
         cta = WA + urllib.parse.quote("Hi Wilfred, I read your article \"%s\" and have a question." % p["title"])
         page = HEAD.format(title=html.escape(p["title"]) + " — Realtor Advise", desc=html.escape(p["description"]), url=url, ogtype="article",
                            ld="".join('<script type="application/ld+json">%s</script>' % json.dumps(x) for x in lds))
-        page += ('<article>\n<section class="page-hero"><div class="wrap reveal"><span class="kicker"><a href="index.html">Insights</a> · %s</span><h1>%s</h1><p class="lead">%s</p>'
+        page += ('<article>\n<section class="page-hero ph"><img src="../img/photos/%s.jpg" alt="" fetchpriority="high"><div class="wrap reveal"><span class="kicker"><a href="index.html">Insights</a> · %s</span><h1>%s</h1><p class="lead">%s</p>'
                  '<p class="note">By Wilfred Panakkal, UAE Property Advisor · %s · %s min read</p></div></section>\n'
                  '<section class="band"><div class="wrap post">%s\n%s</div></section>\n</article>\n'
                  '<section class="band wine cta-band"><div class="wrap reveal"><h2>Questions about this?</h2><p class="lead">Message me and I\'ll walk you through the numbers for your situation.</p>'
                  '<div class="btns"><a class="btn solid" href="%s" target="_blank" rel="noopener">Ask me on WhatsApp</a><a class="btn ghost" href="index.html">More insights</a></div></div></section>\n') % (
-                     html.escape(p.get("category", "Guide")), html.escape(p["title"]), html.escape(p["description"]), nice(p["date"]),
+                     re.sub(r"[^a-z0-9-]", "", p.get("image", "blog")) or "blog", html.escape(p.get("category", "Guide")), html.escape(p["title"]), html.escape(p["description"]), nice(p["date"]),
                      max(1, round(len(p["body"].split()) / 200)), md(p["body"]),
                      ('<aside class="sources"><h4>Sources</h4><ul>%s</ul><p class="note">Facts checked on %s. Rules can change — confirm current requirements before you act.</p></aside>' % (src, nice(p.get("updated", p["date"])))) if src else "",
                      cta)
@@ -128,7 +128,7 @@ def build():
         p["slug"], html.escape(p.get("category", "Guide")), nice(p["date"]), html.escape(p["title"]), html.escape(p["description"])) for p in posts)
     idx = HEAD.format(title="Insights — UAE property guides by Wilfred Panakkal", desc="Plain-English guides to buying, investing and living in UAE property: fees, visas, off-plan rules and market data.",
                       url=SITE + "/blog/", ogtype="website", ld="")
-    idx += ('<section class="page-hero"><div class="wrap reveal"><span class="kicker">Insights</span><h1>UAE property, explained in facts and figures.</h1>'
+    idx += ('<section class="page-hero ph"><img src="../img/photos/blog.jpg" alt="Dubai skyline at night" fetchpriority="high"><div class="wrap reveal"><span class="kicker">Insights</span><h1>UAE property, explained in facts and figures.</h1>'
             '<p class="lead">Guides on fees, visas, off-plan rules and the numbers behind Dubai and Abu Dhabi property. Every fact checked against official or primary sources.</p></div></section>\n'
             '<section class="band"><div class="wrap"><div class="grid reveal">%s</div></div></section>\n') % cards
     idx += FOOT

@@ -1,4 +1,6 @@
 {
+const PH = {'Downtown Dubai':'downtown','Dubai Marina':'marina','Business Bay':'businessbay','Dubai Hills Estate':'hills','Jumeirah Village Circle':'jvc','Dubai Creek Harbour':'creek','Palm Jumeirah':'palm','Meydan':'meydan','Dubai South':'south','Yas Island':'yas','Saadiyat Island':'saadiyat','Al Reem Island':'reem','Al Raha Beach':'raha','Masdar City':'masdar'};
+const R0 = document.body.dataset.root || '';
 const AREAS = [
  ['Downtown Dubai','Dubai','Home of Burj Khalifa and The Dubai Mall; the city\'s central address for prime apartments.'],
  ['Dubai Marina','Dubai','Waterfront high-rises along a man-made canal, with strong short- and long-term rental demand.'],
@@ -30,7 +32,7 @@ const art = i => { let x = 0, s = ''; const r = n => (Math.sin(i * 9.7 + n * 3.1
  while (x < 400) { const w = 18 + r(x) * 26, h = 30 + r(x + 1) * 70; s += '<rect x="' + x.toFixed(0) + '" y="' + (120 - h).toFixed(0) + '" width="' + w.toFixed(0) + '" height="' + h.toFixed(0) + '" fill="#2f231d"/>'; x += w + 4; }
  const tx = 60 + r(7) * 280; s += '<path d="M' + tx + ' 120V' + (28 + r(3) * 20) + 'l9-12 9 12V120z" fill="#c9ab72" opacity=".85"/>';
  return '<svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="120" fill="#1d1513"/><circle cx="' + (330 - r(5) * 200) + '" cy="30" r="10" fill="#e6d3ad" opacity=".5"/>' + s + '<rect y="118" width="400" height="2" fill="#c9ab72" opacity=".5"/></svg>'; };
-const areaCard = (a, i) => '<a class="card area" data-wa-area="' + esc(a[0]) + '"><div class="art">' + art(i + 1) + '</div><div class="txt"><span class="tag">' + esc(a[1]) + '</span><h3>' + esc(a[0]) + '</h3><p>' + esc(a[2]) + '</p></div></a>';
+const areaCard = (a, i) => '<a class="card area" data-wa-area="' + esc(a[0]) + '"><div class="art">' + (PH[a[0]] ? '<img src="' + R0 + 'img/photos/' + PH[a[0]] + '.jpg" alt="' + esc(a[0]) + '" loading="lazy">' : art(i + 1)) + '</div><div class="txt"><span class="tag">' + esc(a[1]) + '</span><h3>' + esc(a[0]) + '</h3><p>' + esc(a[2]) + '</p></div></a>';
 const wa = t => 'https://wa.me/971568819090?text=' + encodeURIComponent(t + '\nBudget (AED): \nBased in: \nTimeline: ');
 const fill = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 fill('home-areas', AREAS.slice(0, 6).map(areaCard).join(''));

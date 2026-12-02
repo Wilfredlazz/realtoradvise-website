@@ -3,6 +3,7 @@ title: How escrow protects your money when you buy off-plan in Dubai
 description: Dubai law requires every off-plan project to have its own escrow account. Here is how it works and what to check before you pay a dirham.
 date: 2026-11-27
 category: Off-plan
+image: jvc
 sources: https://dlp.dubai.gov.ae/legislation%20reference/2007/law%20no.%20(8)%20of%202007.html | https://gulfnews.com/business/property/how-escrow-accounts-protect-off-plan-homebuyers-1.2199874 | https://tamimi.com/law-update-articles/key-issues-investors-need-know-buying-real-estate-off-plan-part-1-know-rights-real-estate-investors-dubai-guide
 ---
 Buying off-plan means paying for a home before it exists. Dubai answered the obvious question — *where does my money go?* — with one of the strongest buyer-protection frameworks in the region.
