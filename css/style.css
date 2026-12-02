@@ -247,3 +247,9 @@ footer a{color:var(--muted)}footer a:hover{color:var(--champ)}
 .devhead{text-align:center;margin:0 auto 18px;color:var(--gold);font-weight:600;font-size:15px;max-width:none}
 .devband .marquee{padding:34px 0}
 .devband .marquee .track span{font-size:clamp(30px,3.6vw,46px);letter-spacing:.02em;color:#e6d3ad}
+/* guide pages */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:28px}
+.grid2 .card{padding:28px;border:1px solid rgba(201,171,114,.35);border-radius:14px;background:rgba(255,255,255,.02)}
+.grid2 .card ul,.band ul.reveal{padding-left:1.1em;line-height:1.7}
+.grid2 .card li,.band ul.reveal li{margin:.45em 0}
+.band .wrap > p a,.grid2 a{color:#c9ab72;text-decoration:underline}

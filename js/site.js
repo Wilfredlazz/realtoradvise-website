@@ -31,6 +31,7 @@ const footer = document.createElement('footer');
 footer.innerHTML = '<div class="wrap"><div class="fgrid">'
  + '<div><a class="brand" href="' + R + 'index.html">' + mono + '<span><b>Realtor Advise</b></span></a><p style="margin-top:14px">The personal advisory brand of Wilfred Panakkal, Business Development Partner at <a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">Lovino Real Estate</a>. Facts and figures for buying, selling and investing in UAE property.</p></div>'
  + '<div><h4>Explore</h4><ul>' + links.slice(1).map(l => '<li><a href="' + R + l[0] + '">' + l[1] + '</a></li>').join('') + '<li><a href="' + R + 'international.html">Buying from abroad</a></li></ul></div>'
+ + '<div><h4>Guides</h4><ul><li><a href="' + R + 'buy-property-in-dubai-from-india.html">Buy in Dubai from India</a></li><li><a href="' + R + 'dubai-property-buying-costs-calculator.html">Buying costs calculator</a></li><li><a href="' + R + 'golden-visa-property-dubai.html">Golden Visa through property</a></li></ul></div>'
  + '<div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/realtoradvise/" target="_blank" rel="noopener">Instagram · @realtoradvise</a></li><li><a href="https://x.com/realtor_advise" target="_blank" rel="noopener">X · @realtor_advise</a></li><li><a href="https://www.youtube.com/@realtoradvise" target="_blank" rel="noopener">YouTube · Realtor Advise</a></li><li><a href="https://www.linkedin.com/in/wilfredpanakkal/" target="_blank" rel="noopener">LinkedIn · Wilfred Panakkal</a></li><li><a href="https://www.tiktok.com/@realtoradvise" target="_blank" rel="noopener">TikTok · @realtoradvise</a></li><li><a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">lovinorealestate.com</a></li></ul></div>'
  + '<div><h4>Contact</h4><ul><li><a href="' + waLink('Hi Wilfred') + '" target="_blank" rel="noopener">WhatsApp +971 56 881 9090</a></li><li><a href="mailto:wilfred@lovinorealestate.com">wilfred@lovinorealestate.com</a></li><li>908 Apricot Tower, Dubai Silicon Oasis, Dubai</li><li>Office +971 4 235 8433</li></ul></div>'
  + '</div><div class="legal"><span>Wilfred Panakkal · RERA broker BRN 99506 · a Lovino For Realestate Brokerage LLC advisor</span><span>© ' + yr + ' Realtor Advise. Figures on this site are illustrative, not financial advice.</span></div></div>';
@@ -96,6 +97,20 @@ document.querySelectorAll('.calc').forEach(c => {
    const P = v('e-price'), paid = P * v('e-paid') / 100, dld = P * .04, g = v('e-growth') / 100, yrs = v('e-years');
    const sale = P * (1 + g) ** yrs, profit = sale - P, eq = paid + dld, roe = (profit - dld) / eq * 100;
    set('e-out', pct(roe)); set('e-sale', aed(sale)); set('e-profit', aed(profit - dld)); set('e-eq', aed(eq)); set('e-yr', pct(yrs ? roe / yrs : 0));
+  }
+  if (k === 'cost') {
+   const P = v('c-price'), ltv = v('c-ltv') / 100, ag = v('c-agency') / 100, L = P * ltv;
+   const dld = P * .04, trustee = (P >= 500000 ? 4000 : 2000) * 1.05, deed = 250, agency = P * ag * 1.05;
+   const mort = L > 0 ? L * .0025 + 290 : 0, val = L > 0 ? 3000 : 0, fees = dld + trustee + deed + agency + mort + val;
+   set('c-out', aed(fees)); set('c-pct', pct(fees / P * 100) + ' of the price'); set('c-dld', aed(dld)); set('c-trustee', aed(trustee)); set('c-deed', aed(deed));
+   set('c-agency-o', aed(agency)); set('c-mort', aed(mort)); set('c-val', aed(val)); set('c-cash', aed(P - L + fees));
+  }
+  if (k === 'gv') {
+   const P = v('g-value'), sh = v('g-share') / 100, mine = P * sh;
+   set('g-mine', aed(mine));
+   if (mine >= 2000000) { set('g-out', 'Golden Visa range'); set('g-note', 'Your share is AED 2 million or more, so you can apply for the 10-year Golden Visa, subject to the official valuation and current documents.'); }
+   else if (sh >= 1 || mine >= 400000) { set('g-out', '2-year investor visa range'); set('g-note', 'Below AED 2 million you may still qualify for the 2-year property investor visa. You need ' + aed(2000000 - mine) + ' more in property value for the Golden Visa.'); }
+   else { set('g-out', 'Below the visa thresholds'); set('g-note', 'Joint owners need a share of at least AED 400,000 for the 2-year investor visa, and AED 2 million for the Golden Visa.'); }
   }
  };
  ins.forEach(i => i.addEventListener('input', run)); run();
