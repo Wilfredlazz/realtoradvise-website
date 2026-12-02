@@ -1,4 +1,13 @@
 {
+/* Google Analytics 4 — set the Measurement ID (G-XXXXXXX) to switch tracking on */
+const GA_ID = '';
+window.dataLayer = window.dataLayer || [];
+window.gtag = function(){ dataLayer.push(arguments); };
+if (GA_ID) {
+ const gs = document.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.append(gs);
+ gtag('js', new Date()); gtag('config', GA_ID);
+}
+const track = (name, params) => { try { if (GA_ID) gtag('event', name, params || {}); } catch (e) {} };
 const WA = '971568819090';
 const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
 const page = document.body.dataset.page || '';
@@ -90,4 +99,14 @@ document.querySelectorAll('.calc').forEach(c => {
  };
  ins.forEach(i => i.addEventListener('input', run)); run();
 });
+
+/* lead tracking: WhatsApp clicks and form sends */
+document.addEventListener('click', e => {
+ const a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+ if (a) track('whatsapp_click', { link_text: (a.textContent || 'floating button').trim().slice(0, 60), page_path: location.pathname });
+});
+document.querySelectorAll('form[data-wa-form]').forEach(f => f.addEventListener('submit', () => {
+ const g = n => (f.elements[n] && f.elements[n].value) || '';
+ track('generate_lead', { form_name: f.dataset.waForm, budget: g('Budget'), based_in: g('Based in'), timeline: g('Timeline'), page_path: location.pathname });
+}));
 }
