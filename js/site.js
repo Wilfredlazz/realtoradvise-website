@@ -1,6 +1,6 @@
 {
 /* Google Analytics 4 — set the Measurement ID (G-XXXXXXX) to switch tracking on */
-const GA_ID = '';
+const GA_ID = 'G-LTVSV30V09';
 window.dataLayer = window.dataLayer || [];
 window.gtag = function(){ dataLayer.push(arguments); };
 if (GA_ID) {
