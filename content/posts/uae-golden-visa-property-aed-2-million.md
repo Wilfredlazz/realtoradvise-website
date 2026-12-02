@@ -26,6 +26,17 @@ The figure that matters is the **official valuation**, not just your agreed pric
 
 If you buy with a partner, each owner's share is assessed. Structure the purchase with the visa in mind from day one.
 
+## Frequently asked questions
+
+### How much property do I need to buy for a UAE Golden Visa?
+Property worth AED 2 million or more, based on the official valuation, can qualify you to apply for the 10-year Golden Visa.
+
+### Does an off-plan property qualify for the Golden Visa?
+Yes, when it is bought from an approved developer and registered with the Dubai Land Department, and its value meets the AED 2 million threshold.
+
+### Can I get a Golden Visa with a mortgaged property?
+Yes. Since early 2024 a property worth AED 2 million can qualify whether or not it is mortgaged, subject to the current documents required.
+
 ## The bottom line
 
 The AED 2 million rule has made UAE property one of the clearest paths to long-term residency anywhere. Rules and documents do change, so always confirm the latest requirements before you apply — and if you are shortlisting homes near the threshold, [message me](../contact.html) and I'll check which options qualify.

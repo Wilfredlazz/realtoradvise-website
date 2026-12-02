@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(ROOT, "content", "posts")
 BLOG = os.path.join(ROOT, "blog")
 WA = "https://wa.me/971568819090?text="
-PAGES = ["", "about.html", "properties.html", "areas.html", "developers.html", "tools.html", "contact.html", "blog/"]
+PAGES = ["", "about.html", "properties.html", "international.html", "areas.html", "developers.html", "tools.html", "contact.html", "blog/"]
 
 HEAD = """<!DOCTYPE html>
 <html lang="en">
@@ -26,7 +26,8 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{ogtype}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Realtor Advise">
-<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@realtor_advise">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@realtor_advise">
+<meta property="og:image" content="https://www.realtoradvise.com/img/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://www.realtoradvise.com/img/og-cover.jpg"><link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
@@ -97,10 +98,20 @@ def build():
               "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "mainEntityOfPage": url,
               "author": {"@type": "Person", "name": "Wilfred Panakkal", "url": SITE + "/about.html"},
               "publisher": {"@type": "Organization", "name": "Lovino For Realestate Brokerage LLC", "url": "https://www.lovinorealestate.com"}}
+        lds = [ld, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Insights", "item": SITE + "/blog/"},
+            {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]}]
+        fm = re.search(r"^##\s+Frequently asked questions\s*$(.*?)(?=^##\s|\Z)", p["body"], re.S | re.M | re.I)
+        if fm:
+            qa = re.findall(r"^###\s+(.+?)\s*$\n+(.+?)(?=^###\s|\Z)", fm.group(1), re.S | re.M)
+            if qa:
+                lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                    {"@type": "Question", "name": q.strip(), "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"[*\[\]]|\(.*?\)", "", " ".join(a.split())).strip()}} for q, a in qa]})
         src = "".join('<li><a href="%s" target="_blank" rel="noopener nofollow">%s</a></li>' % (html.escape(s), html.escape(re.sub(r"^https?://(www\.)?", "", s).split("/")[0])) for s in p["sources"])
         cta = WA + urllib.parse.quote("Hi Wilfred, I read your article \"%s\" and have a question." % p["title"])
         page = HEAD.format(title=html.escape(p["title"]) + " — Realtor Advise", desc=html.escape(p["description"]), url=url, ogtype="article",
-                           ld='<script type="application/ld+json">%s</script>' % json.dumps(ld))
+                           ld="".join('<script type="application/ld+json">%s</script>' % json.dumps(x) for x in lds))
         page += ('<article>\n<section class="page-hero"><div class="wrap reveal"><span class="kicker"><a href="index.html">Insights</a> · %s</span><h1>%s</h1><p class="lead">%s</p>'
                  '<p class="note">By Wilfred Panakkal, UAE Property Advisor · %s · %s min read</p></div></section>\n'
                  '<section class="band"><div class="wrap post">%s\n%s</div></section>\n</article>\n'

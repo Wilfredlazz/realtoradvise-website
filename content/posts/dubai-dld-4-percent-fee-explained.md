@@ -29,6 +29,17 @@ On top of this come smaller fixed charges: trustee office fees, the title deed f
 
 When you buy off-plan, the unit is registered on the DLD's interim register (Oqood), and the 4% is due at that stage. Some developers run launch offers that cover all or part of the DLD fee. That can save tens of thousands of dirhams, so always ask.
 
+## Frequently asked questions
+
+### How much is the DLD fee in Dubai?
+The Dubai Land Department transfer fee is 4% of the property value, paid once when ownership is registered.
+
+### Who pays the 4% DLD fee, buyer or seller?
+The law allows it to be split as the sale agreement says, but in today's market it is usually paid by the buyer.
+
+### Do off-plan buyers pay the DLD fee?
+Yes. It is due when the unit is registered on the DLD's interim register (Oqood), though some developers cover part or all of it in launch offers.
+
 ## The bottom line
 
 Budget for the price, plus 4%, plus a small cushion for fixed fees. Knowing the full figure upfront means no surprises at transfer, and a clean, fully registered title in one of the world's most transparent property markets. Try the numbers yourself on the [investment tools page](../tools.html).

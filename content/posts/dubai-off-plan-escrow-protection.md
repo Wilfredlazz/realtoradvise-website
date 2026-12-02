@@ -26,6 +26,14 @@ Buying off-plan means paying for a home before it exists. Dubai answered the obv
 3. Every payment goes **directly into that escrow account**, never to a personal or general company account.
 4. Your agreement is registered on the DLD's interim register (Oqood).
 
+## Frequently asked questions
+
+### Is my off-plan payment safe in Dubai?
+Dubai Law No. 8 of 2007 requires every off-plan project to have its own escrow account with a DLD-accredited bank, and buyer payments must go into it.
+
+### How do I find a project's escrow account?
+Ask the developer for the escrow account number and bank name in writing, and pay only into that account.
+
 ## The bottom line
 
 Escrow is a big reason global investors are comfortable buying off-plan in Dubai. Follow the checklist above, and your money is protected by law from the first payment to handover. Want me to check a project you're considering? [Send me the name](../contact.html).
