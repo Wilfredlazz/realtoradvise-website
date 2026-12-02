@@ -31,7 +31,7 @@ const art = i => { let x = 0, s = ''; const r = n => (Math.sin(i * 9.7 + n * 3.1
  const tx = 60 + r(7) * 280; s += '<path d="M' + tx + ' 120V' + (28 + r(3) * 20) + 'l9-12 9 12V120z" fill="#c9ab72" opacity=".85"/>';
  return '<svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="120" fill="#1d1513"/><circle cx="' + (330 - r(5) * 200) + '" cy="30" r="10" fill="#e6d3ad" opacity=".5"/>' + s + '<rect y="118" width="400" height="2" fill="#c9ab72" opacity=".5"/></svg>'; };
 const areaCard = (a, i) => '<a class="card area" data-wa-area="' + esc(a[0]) + '"><div class="art">' + art(i + 1) + '</div><div class="txt"><span class="tag">' + esc(a[1]) + '</span><h3>' + esc(a[0]) + '</h3><p>' + esc(a[2]) + '</p></div></a>';
-const wa = t => 'https://wa.me/971568819090?text=' + encodeURIComponent(t);
+const wa = t => 'https://wa.me/971568819090?text=' + encodeURIComponent(t + '\nBudget (AED): \nBased in: \nTimeline: ');
 const fill = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 fill('home-areas', AREAS.slice(0, 6).map(areaCard).join(''));
 fill('dubai-areas', AREAS.filter(a => a[1] === 'Dubai').map(areaCard).join(''));

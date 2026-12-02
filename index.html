@@ -166,8 +166,9 @@
   <form data-wa-form="Off-plan launch alerts request" style="max-width:720px;margin:24px auto 0;text-align:left">
    <div class="row2">
     <label>Your name<input name="Name" required autocomplete="name"></label>
-    <label>Budget (AED)<select name="Budget"><option>Under 1M</option><option>1M – 2M</option><option>2M – 5M</option><option>5M+</option></select></label>
+    <label>Budget (AED)<select name="Budget" required><option value="">Select budget</option><option>AED 1M – 2M</option><option>AED 2M – 5M</option><option>AED 5M – 10M</option><option>AED 10M+</option></select></label>
    </div>
+   <div class="row2"><label>Where are you based?<input name="Based in" required placeholder="e.g. Dubai, Kochi, London, Riyadh" autocomplete="country-name"></label><label>When do you plan to buy?<select name="Timeline" required><option value="">Select timeline</option><option>Within 1 month</option><option>1 – 3 months</option><option>3 – 6 months</option><option>6 – 12 months</option><option>Just researching</option></select></label></div>
    <label>Preferred areas<input name="Areas" placeholder="e.g. Dubai Hills, Yas Island"></label>
    <button class="btn solid" type="submit">Request launch alerts on WhatsApp</button>
    <p class="note">Your details go straight to my WhatsApp — nothing is stored on this site.</p>

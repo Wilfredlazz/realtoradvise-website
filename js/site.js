@@ -12,7 +12,7 @@ const header = document.createElement('header');
 header.className = 'top';
 header.innerHTML = '<div class="wrap"><a class="brand" href="' + R + 'index.html">' + mono + '<span><b>Realtor Advise</b><small>Wilfred Panakkal · UAE Property Advisor · Lovino</small></span></a>'
  + '<nav class="nav" id="nav" aria-label="Main">' + links.map(l => '<a href="' + R + l[0] + '"' + (l[2] === page ? ' aria-current="page"' : '') + '>' + l[1] + '</a>').join('') + '</nav>'
- + '<a class="btn solid cta" href="' + waLink('Hi Wilfred, I would like a free consultation.') + '" target="_blank" rel="noopener">Free consultation</a>'
+ + '<a class="btn solid cta" href="' + waLink('Hi Wilfred, I would like a free consultation.\nBudget (AED): \nArea / project: \nBased in: \nTimeline: ') + '" target="_blank" rel="noopener">Free consultation</a>'
  + '<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button></div>';
 document.body.prepend(header);
 
@@ -27,14 +27,15 @@ footer.innerHTML = '<div class="wrap"><div class="fgrid">'
 document.body.append(footer);
 
 const fl = document.createElement('a');
-fl.className = 'wa-float'; fl.href = waLink('Hi Wilfred, I found you on realtoradvise.com'); fl.target = '_blank'; fl.rel = 'noopener';
+fl.className = 'wa-float'; fl.href = waLink('Hi Wilfred, I found you on realtoradvise.com.\nBudget (AED): \nArea / project: \nBased in: \nTimeline: '); fl.target = '_blank'; fl.rel = 'noopener';
 fl.setAttribute('aria-label', 'Chat on WhatsApp'); fl.innerHTML = waIcon;
 document.body.append(fl);
 
 const menu = document.getElementById('menu'), nav = document.getElementById('nav');
 menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
 
-document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+const QUAL = '\nBudget (AED): \nBased in: \nTimeline: ';
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa + QUAL); a.target = '_blank'; a.rel = 'noopener'; });
 
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
