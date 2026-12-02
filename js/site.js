@@ -19,7 +19,8 @@ const links = [['index.html','Home','home'],['about.html','About','about'],['pro
 if (!document.querySelector('link[rel=icon]')) { const fi = document.createElement('link'); fi.rel = 'icon'; fi.href = R + 'favicon.svg'; document.head.append(fi); }
 const header = document.createElement('header');
 header.className = 'top';
-header.innerHTML = '<div class="wrap"><a class="brand" href="' + R + 'index.html">' + mono + '<span><b>Realtor Advise</b><small>Wilfred Panakkal · UAE Property Advisor · Lovino</small></span></a>'
+const coin = '<span class="logo3d" aria-hidden="true"><span class="coin"><span class="face front">' + mono + '</span><span class="edge"></span><span class="face back">' + mono.replace(/id="mg"/,'id="mg2"').replace(/url\(#mg\)/g,'url(#mg2)') + '</span></span><span class="sheen"></span></span>';
+header.innerHTML = '<div class="wrap"><a class="brand" href="' + R + 'index.html">' + coin + '<span><b>Realtor Advise</b><small>Wilfred Panakkal · UAE Property Advisor · Lovino</small></span></a>'
  + '<nav class="nav" id="nav" aria-label="Main">' + links.map(l => '<a href="' + R + l[0] + '"' + (l[2] === page ? ' aria-current="page"' : '') + '>' + l[1] + '</a>').join('') + '</nav>'
  + '<a class="btn solid cta" href="' + waLink('Hi Wilfred, I would like a free consultation.\nBudget (AED): \nArea / project: \nBased in: \nTimeline: ') + '" target="_blank" rel="noopener">Free consultation</a>'
  + '<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button></div>';
