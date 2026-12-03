@@ -15,7 +15,7 @@ Our edge: a RERA-licensed advisor who speaks Malayalam, Hindi, Tamil and Kannada
 
 ## Blog targets (pick unused ones, highest first). Write each as the exact question a buyer types
 India / NRI (at least every other post):
-1. TCS on buying property in Dubai from India: how the 20% is claimed back
+1. TCS on buying property in Dubai from India: how the 20% is claimed back (done: blog/tcs-on-buying-property-in-dubai-from-india.html)
 2. LRS limit for buying property abroad: pooling family limits for one Dubai home
 3. Schedule FA: how residents of India report a Dubai property
 4. Home loan for Indians buying in Dubai: resident vs non-resident mortgages
