@@ -286,3 +286,9 @@ img.sm.sm-in{transform:none;filter:none;transition:opacity .9s,transform 1.4s cu
 .stagger > *{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .stagger.in > *{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.stagger > *{opacity:1;transform:none;transition:none}}
+/* homepage guides band: make the three lead guides stand out */
+.guides-band .grid2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.guides-band .card{position:relative;transition:transform .25s,border-color .25s}
+.guides-band .card::after{content:"→";position:absolute;right:22px;bottom:18px;font-size:22px;color:var(--gold);transition:transform .25s}
+.guides-band .card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.guides-band .card:hover::after{transform:translateX(4px)}
