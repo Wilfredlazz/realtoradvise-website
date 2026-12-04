@@ -126,7 +126,7 @@ input[type=range]{padding:0;min-height:28px;background:none;border:0;accent-colo
 
 /* footer */
 footer{background:#080707;border-top:1px solid var(--line);padding:56px max(5vw,18px) 28px;color:var(--muted);font-size:15px}
-.fgrid{display:grid;gap:32px;grid-template-columns:1.4fr repeat(3,1fr)}
+.fgrid{display:grid;gap:32px;grid-template-columns:1.4fr repeat(4,1fr)}
 footer h4{font:600 14px var(--sans);color:var(--champ);margin:0 0 12px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer a{color:var(--muted)}footer a:hover{color:var(--champ)}
@@ -273,3 +273,16 @@ h2{letter-spacing:-.01em}
 .tk small{color:var(--muted);font-size:11px}
 @media (max-width:720px){.tk-head{padding:0 10px;font-size:10px}.tk{padding:7px 18px}.tk small{display:none}}
 @media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto}}
+/* scroll moments */
+.scroll-progress{position:fixed;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--champ));transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none}
+.top{transition:box-shadow .3s,background .3s}
+.top.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.45);background:rgba(10,9,8,.96)}
+.hero.hphoto .bgimg,.page-hero.ph > img{will-change:transform}
+.sm{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.sm-in{opacity:1;transform:none}
+img.sm{transform:scale(1.04);filter:saturate(.85)}
+img.sm.sm-in{transform:none;filter:none;transition:opacity .9s,transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+@media (prefers-reduced-motion:reduce){.sm{opacity:1;transform:none;transition:none}.scroll-progress{display:none}}
+.stagger > *{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.stagger.in > *{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.stagger > *{opacity:1;transform:none;transition:none}}

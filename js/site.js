@@ -143,3 +143,43 @@ document.querySelectorAll('form[data-wa-form]').forEach(f => f.addEventListener(
  track('generate_lead', { form_name: f.dataset.waForm, budget: g('Budget'), based_in: g('Based in'), timeline: g('Timeline'), page_path: location.pathname });
 }));
 }
+
+/* scroll moments (4 Dec 2026): progress bar, header shadow, staggered reveals, hero parallax, count-up stats */
+(() => {
+ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const bar = document.createElement('div'); bar.className = 'scroll-progress'; document.body.append(bar);
+ const hero = document.querySelector('.hero.hphoto .bgimg, .page-hero.ph > img');
+ const top = document.querySelector('header.top');
+ let ticking = false;
+ const onScroll = () => {
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight, y = h.scrollTop;
+  bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+  if (top) top.classList.toggle('scrolled', y > 40);
+  if (hero && !calm && y < innerHeight * 1.2) hero.style.transform = 'translate3d(0,' + (y * 0.25) + 'px,0) scale(1.06)';
+  ticking = false;
+ };
+ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+ onScroll();
+ if (calm || !('IntersectionObserver' in window)) return;
+ // reveal headings, cards, images and list items that were not already marked, with a small stagger inside groups
+ const targets = document.querySelectorAll('main .band h2, main .band .lead, main .card, main .imgcard, main .area, main .faq details, main .steps li, main .stat, main .split-photo img, main .gallery > *');
+ targets.forEach(el => {
+  if (el.closest('.reveal') || el.classList.contains('reveal')) return;
+  el.classList.add('sm');
+  const sibs = [...el.parentElement.children].filter(c => c.classList.contains('sm'));
+  el.style.transitionDelay = Math.min(sibs.indexOf(el), 6) * 80 + 'ms';
+ });
+ const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('sm-in'); io2.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+ document.querySelectorAll('.sm').forEach(el => io2.observe(el));
+ // groups (cards, steps, stats, galleries) already marked .reveal: let their items arrive one after another
+ document.querySelectorAll('.reveal').forEach(g => { const kids = [...g.children]; if (kids.length >= 3 && !g.matches('p,h1,h2,ul.reveal')) { g.classList.add('stagger'); kids.forEach((k, i) => k.style.transitionDelay = Math.min(i, 7) * 90 + 'ms'); } });
+ // count up small whole numbers such as "16+" or "5+" when they come into view
+ const cu = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cu.unobserve(e.target);
+  const el = e.target, m = el.textContent.trim().match(/^(\d{1,3})(\+?)$/); if (!m) return;
+  const end = +m[1], t0 = performance.now(), dur = 1100;
+  const step = t => { const p = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = v + m[2]; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+ }), { threshold: .6 });
+ document.querySelectorAll('.stat b').forEach(b => cu.observe(b));
+})();
