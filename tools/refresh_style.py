@@ -21,7 +21,7 @@ HEADLINES = {
     "Hear about new launches first.": "New launches, straight to your WhatsApp",
     "Start with the numbers.": "Start here if you're buying",
     "Wilfred Panakkal, UAE property advisor.": "Hi, I'm Wilfred",
-    "From showrooms to skylines.": "From car showrooms to property",
+    "From showrooms to skylines.": "From showrooms to skylines",
     "Four principles.": "How I work with you",
     "Personal advice, company strength.": "Why I work through Lovino",
     "Let's talk about your next property.": "Tell me what you're looking for",
