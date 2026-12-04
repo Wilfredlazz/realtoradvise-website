@@ -2,13 +2,13 @@
 VOICE: private-bank calm — a UAE property advisor who talks in facts and figures.
 IDEA: an evening brochure from a members' club: onyx paper, champagne foil, wine-velvet bands.
 PICTURE: a layered night skyline in champagne light, Dubai to Abu Dhabi, under a low moon.
-COLOUR and TYPE: onyx dominant, champagne support, wine accent bands; Cormorant Garamond + Manrope.
+COLOUR and TYPE: onyx dominant, champagne support, wine accent bands; Gambetta + General Sans.
 LAYOUT: full-width bands, content to 1240px, stacked single column under 600px.
 */
 :root{color-scheme:dark;
 --bg:#0c0b0a;--bg2:#141210;--card:#1a1715;--line:rgba(230,211,173,.16);
 --ink:#f3ece0;--muted:#b9ad97;--champ:#e6d3ad;--gold:#c9ab72;--wine:#5b1a2a;--wine2:#7a2538;
---serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Manrope,"Segoe UI",system-ui,sans-serif}
+--serif:"Gambetta",Georgia,"Times New Roman",serif;--sans:"General Sans","Segoe UI",system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -253,3 +253,9 @@ footer a{color:var(--muted)}footer a:hover{color:var(--champ)}
 .grid2 .card ul,.band ul.reveal{padding-left:1.1em;line-height:1.7}
 .grid2 .card li,.band ul.reveal li{margin:.45em 0}
 .band .wrap > p a,.grid2 a{color:#c9ab72;text-decoration:underline}
+
+/* refresh 4 Dec 2026: calmer type, less template feel */
+h1{letter-spacing:-.015em;font-weight:500}
+h2{letter-spacing:-.01em}
+.kicker{letter-spacing:.06em;text-transform:none;font-weight:500;opacity:.9}
+.band:nth-of-type(even) h2{max-width:22ch}

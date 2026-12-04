@@ -28,8 +28,8 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:type" content="{ogtype}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Realtor Advise">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@realtor_advise">
 <meta property="og:image" content="https://www.realtoradvise.com/img/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://www.realtoradvise.com/img/og-cover.jpg"><link rel="icon" href="../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 {ld}
 </head>
@@ -128,7 +128,7 @@ def build():
         p["slug"], html.escape(p.get("category", "Guide")), nice(p["date"]), html.escape(p["title"]), html.escape(p["description"])) for p in posts)
     idx = HEAD.format(title="Insights — UAE property guides by Wilfred Panakkal", desc="Plain-English guides to buying, investing and living in UAE property: fees, visas, off-plan rules and market data.",
                       url=SITE + "/blog/", ogtype="website", ld="")
-    idx += ('<section class="page-hero ph"><img src="../img/photos/blog.jpg" alt="Dubai skyline at night" fetchpriority="high"><div class="wrap reveal"><span class="kicker">Insights</span><h1>UAE property, explained in facts and figures.</h1>'
+    idx += ('<section class="page-hero ph"><img src="../img/photos/blog.jpg" alt="Dubai skyline at night" fetchpriority="high"><div class="wrap reveal"><span class="kicker">Insights</span><h1>UAE property, explained in facts and figures</h1>'
             '<p class="lead">Guides on fees, visas, off-plan rules and the numbers behind Dubai and Abu Dhabi property. Every fact checked against official or primary sources.</p></div></section>\n'
             '<section class="band"><div class="wrap"><div class="grid reveal">%s</div></div></section>\n') % cards
     idx += FOOT

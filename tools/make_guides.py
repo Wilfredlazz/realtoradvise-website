@@ -32,12 +32,12 @@ def page(slug, title, desc, img, img_alt, kicker, h1, lead, wa, body, faqs, chec
 <div class="btns"><a class="btn solid" data-wa="%s">Talk to me on WhatsApp</a><a class="btn ghost" href="tools.html">Run the numbers</a></div></div></section>
 %s
 <section class="band"><div class="wrap">
- <span class="kicker">FAQ</span><h2>Frequently asked questions.</h2>
+ <span class="kicker">FAQ</span><h2>The questions that come up most</h2>
  <div class="faq reveal">
 %s </div>
  <p class="note" style="margin-top:20px">By Wilfred Panakkal, RERA BRN 99506, Lovino For Realestate Brokerage LLC. %s Rules change, so I confirm current requirements for every client before they commit. This is general information, not legal or tax advice.</p>
 </div></section>
-<section class="band wine cta-band"><div class="wrap reveal"><h2>Want this worked out for you?</h2><p class="lead">Tell me your budget, where you live and your timeline. I'll reply with a shortlist and the full numbers, in English, Hindi, Malayalam, Tamil or Kannada.</p><div class="btns"><a class="btn solid" data-wa="%s">Message me on WhatsApp</a><a class="btn ghost" href="contact.html">Other ways to reach me</a></div></div></section>
+<section class="band wine cta-band"><div class="wrap reveal"><h2>Want me to work this out for you?</h2><p class="lead">Tell me your budget, where you live and your timeline. I'll reply with a shortlist and the full numbers, in English, Hindi, Malayalam, Tamil or Kannada.</p><div class="btns"><a class="btn solid" data-wa="%s">Message me on WhatsApp</a><a class="btn ghost" href="contact.html">Other ways to reach me</a></div></div></section>
 </main>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
@@ -113,7 +113,7 @@ INDIA_BODY = """<section class="band"><div class="wrap">
 page("buy-property-in-dubai-from-india.html",
      "How to Buy Property in Dubai from India: 2026 Guide",
      "How Indians and NRIs buy Dubai property: the LRS limit, 20% TCS, documents, the 4% DLD fee and the AED 2M Golden Visa, with advice in Malayalam, Hindi and Tamil.",
-     "abroad", "View of a city from an aeroplane window", "Buyers from India and NRIs", "Buying property in Dubai from India.",
+     "abroad", "View of a city from an aeroplane window", "Buyers from India and NRIs", "Buying property in Dubai from India",
      "Clear rules for residents of India and NRIs in the Gulf: how to send the money, what it costs, and how to register your home without leaving India.",
      "Hi Wilfred, I'm from India and would like to buy property in Dubai.", INDIA_BODY, INDIA_FAQ,
      "Facts checked December 2026 against RBI, Income Tax Department, Dubai Land Department and bank TCS schedules.")
@@ -155,7 +155,7 @@ COST_BODY = """<section class="band"><div class="wrap">
 page("dubai-property-buying-costs-calculator.html",
      "Dubai Property Buying Costs Calculator: DLD Fee & More",
      "Free calculator for the full cost of buying property in Dubai: the 4% DLD fee, trustee and title deed fees, agency and mortgage registration. Updated for 2026.",
-     "keys", "House keys on a table", "Free calculator", "Dubai buying costs calculator.",
+     "keys", "House keys on a table", "Free calculator", "Dubai buying costs calculator",
      "Move the sliders to see every fee on a Dubai purchase, and the cash you need on the day, before you commit.",
      "Hi Wilfred, please confirm the full buying costs for a property I'm considering.", COST_BODY, COST_FAQ,
      "Fees checked December 2026 against Dubai Land Department schedules and published fee guides.")
@@ -197,7 +197,7 @@ GV_BODY = """<section class="band"><div class="wrap">
 page("golden-visa-property-dubai.html",
      "UAE Golden Visa Through Property: Eligibility Checker",
      "Check if your Dubai property qualifies for the 10-year UAE Golden Visa: the AED 2 million rule, off-plan and mortgaged homes, joint owners and the 2-year visa.",
-     "downtown", "Downtown Dubai skyline", "Residency through property", "Golden Visa through property.",
+     "downtown", "Downtown Dubai skyline", "Residency through property", "Golden Visa through property",
      "A home worth AED 2 million or more can open 10-year UAE residency for you and your family. Check where your budget lands.",
      "Hi Wilfred, I'd like to check Golden Visa eligibility for my budget.", GV_BODY, GV_FAQ,
      "Rules checked December 2026 against Dubai Land Department and published Golden Visa guidance.")
