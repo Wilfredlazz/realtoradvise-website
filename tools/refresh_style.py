@@ -7,7 +7,7 @@ os.chdir(ROOT)
 OLD_PRE = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
 NEW_PRE = '<link rel="preconnect" href="https://api.fontshare.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>'
 OLD_FONT = '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">'
-NEW_FONT = '<link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">'
+NEW_FONT = '<link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">'
 
 HEADLINES = {
     "UAE property, decided on facts and figures.": "Buy in the UAE with every number in front of you",
