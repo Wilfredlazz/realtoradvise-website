@@ -26,6 +26,17 @@ header.innerHTML = '<div class="wrap"><a class="brand" href="' + R + 'index.html
  + '<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button></div>';
 document.body.prepend(header);
 
+/* market pulse ticker: slim bar above the header on every page, fed by data/market.json */
+fetch(R + 'data/market.json').then(r => r.ok ? r.json() : null).then(d => {
+ if (!d || !d.items || !d.items.length) return;
+ const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const row = d.items.map(i => '<a class="tk" href="' + esc(i.url) + '" target="_blank" rel="noopener nofollow" title="Source: ' + esc(i.source) + ' (' + esc(i.period) + ')"><em class="tk-place">' + esc(i.place) + '</em><b>' + esc(i.figure) + '</b> ' + esc(i.text) + ' <small>' + esc(i.period) + ' · ' + esc(i.source) + '</small></a>').join('');
+ const bar = document.createElement('div');
+ bar.className = 'ticker'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'UAE property market figures');
+ bar.innerHTML = '<div class="tk-head">UAE market pulse</div><div class="tk-view"><div class="tk-track">' + row + '<span class="tk-dup" aria-hidden="true">' + row + '</span></div></div>';
+ document.body.prepend(bar);
+}).catch(() => {});
+
 const yr = new Date().getFullYear();
 const footer = document.createElement('footer');
 footer.innerHTML = '<div class="wrap"><div class="fgrid">'
