@@ -20,7 +20,7 @@ if (!document.querySelector('link[rel=icon]')) { const fi = document.createEleme
 const header = document.createElement('header');
 header.className = 'top';
 const coin = '<span class="logo3d" aria-hidden="true"><span class="coin">' + [6,5,4,3,2,1].map(z => '<span class="face sl" style="transform:translateZ(-' + z + 'px)">' + mono + '</span>').join('') + '<span class="face front">' + mono + '</span></span><span class="sheen"></span></span>';
-header.innerHTML = '<div class="wrap"><a class="brand" href="' + R + 'index.html">' + coin + '<span class="wm"><b>Realtor <i>Advise</i></b><small>Wilfred Panakkal · UAE Property Advisor · Lovino</small></span></a>'
+header.innerHTML = '<div class="wrap"><a class="brand" href="' + R + 'index.html">' + coin + '<span class="wm"><img src="' + R + 'img/brand/wordmark.png" alt="Realtor Advise" width="160" height="34" decoding="async"><small>Wilfred Panakkal · Lovino</small></span></a>'
  + '<nav class="nav" id="nav" aria-label="Main">' + links.map(l => '<a href="' + R + l[0] + '"' + (l[2] === page ? ' aria-current="page"' : '') + '>' + l[1] + '</a>').join('') + '</nav>'
  + '<a class="btn solid cta" href="' + waLink('Hi Wilfred, I would like a free consultation.\nBudget (AED): \nArea / project: \nBased in: \nTimeline: ') + '" target="_blank" rel="noopener">Free consultation</a>'
  + '<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button></div>';

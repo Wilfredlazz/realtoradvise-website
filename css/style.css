@@ -241,10 +241,10 @@ footer a{color:var(--muted)}footer a:hover{color:var(--champ)}
 @keyframes coinSpin{0%,60%{transform:rotateY(0) rotateX(0)}70%{transform:rotateY(-38deg) rotateX(6deg)}80%{transform:rotateY(24deg) rotateX(-3deg)}88%,100%{transform:rotateY(0) rotateX(0)}}
 @keyframes coinSheen{0%,88%{left:-60%}100%{left:130%}}
 @media(prefers-reduced-motion:reduce){.logo3d .coin,.logo3d .sheen::after{animation:none}}
-/* wordmark echoes the logo: REALTOR white, ADVISE champagne */
-.brand .wm b{font:600 19px/1.1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff}
-.brand .wm b i{font-style:normal;font-weight:500;color:var(--gold);margin-left:.15em}
-.brand .wm small{letter-spacing:.02em;margin-top:4px}
+/* header wordmark: exact lettering from the logo, with name line */
+.brand .wm img{height:34px;width:auto;display:block}
+.brand .wm small{display:block;font-size:11px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:5px;white-space:nowrap}
+@media(max-width:380px){.brand{gap:8px}.logo3d{width:44px;height:37px}.logo3d .face .mono{width:44px;height:37px}.brand .wm img{height:27px}.brand .wm small{font-size:9.5px;letter-spacing:.08em}}
 .flogo{display:inline-block}.flogo img{width:min(300px,100%);height:auto}
 
 /* brand film */
