@@ -12,15 +12,15 @@ const WA = '971568819090';
 const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
 const page = document.body.dataset.page || '';
 const R = document.body.dataset.root || '';
-const mono = '<svg class="mono" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e4c1"/><stop offset=".55" stop-color="#d2b27a"/><stop offset="1" stop-color="#9c7a43"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#mg)"/><path d="M11 21.5 24 11l13 10.5" fill="none" stroke="#0c0b0a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="14.5" y="28" width="5" height="9" rx="1.6" fill="#0c0b0a"/><rect x="21.5" y="24" width="5" height="13" rx="1.6" fill="#0c0b0a"/><rect x="28.5" y="20.5" width="5" height="16.5" rx="1.6" fill="#0c0b0a"/></svg>';
+const mono = '<img class="mono" src="' + R + 'img/brand/r-mark.png" alt="" width="53" height="44" decoding="async">';
 const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a1410" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.4-.3Z"/></svg>';
 const links = [['index.html','Home','home'],['about.html','About','about'],['properties.html','Properties','properties'],['areas.html','Areas','areas'],['developers.html','Developers','developers'],['tools.html','Tools','tools'],['blog/index.html','Insights','blog'],['contact.html','Contact','contact']];
 
 if (!document.querySelector('link[rel=icon]')) { const fi = document.createElement('link'); fi.rel = 'icon'; fi.href = R + 'favicon.svg'; document.head.append(fi); }
 const header = document.createElement('header');
 header.className = 'top';
-const coin = '<span class="logo3d" aria-hidden="true"><span class="coin"><span class="face front">' + mono + '</span><span class="edge"></span><span class="face back">' + mono.replace(/id="mg"/,'id="mg2"').replace(/url\(#mg\)/g,'url(#mg2)') + '</span></span><span class="sheen"></span></span>';
-header.innerHTML = '<div class="wrap"><a class="brand" href="' + R + 'index.html">' + coin + '<span><b>Realtor Advise</b><small>Wilfred Panakkal · UAE Property Advisor · Lovino</small></span></a>'
+const coin = '<span class="logo3d" aria-hidden="true"><span class="coin">' + [6,5,4,3,2,1].map(z => '<span class="face sl" style="transform:translateZ(-' + z + 'px)">' + mono + '</span>').join('') + '<span class="face front">' + mono + '</span></span><span class="sheen"></span></span>';
+header.innerHTML = '<div class="wrap"><a class="brand" href="' + R + 'index.html">' + coin + '<span class="wm"><b>Realtor <i>Advise</i></b><small>Wilfred Panakkal · UAE Property Advisor · Lovino</small></span></a>'
  + '<nav class="nav" id="nav" aria-label="Main">' + links.map(l => '<a href="' + R + l[0] + '"' + (l[2] === page ? ' aria-current="page"' : '') + '>' + l[1] + '</a>').join('') + '</nav>'
  + '<a class="btn solid cta" href="' + waLink('Hi Wilfred, I would like a free consultation.\nBudget (AED): \nArea / project: \nBased in: \nTimeline: ') + '" target="_blank" rel="noopener">Free consultation</a>'
  + '<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button></div>';
@@ -40,7 +40,7 @@ fetch(R + 'data/market.json').then(r => r.ok ? r.json() : null).then(d => {
 const yr = new Date().getFullYear();
 const footer = document.createElement('footer');
 footer.innerHTML = '<div class="wrap"><div class="fgrid">'
- + '<div><a class="brand" href="' + R + 'index.html">' + mono + '<span><b>Realtor Advise</b></span></a><p style="margin-top:14px">The personal advisory brand of Wilfred Panakkal, Business Development Partner at <a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">Lovino Real Estate</a>. Facts and figures for buying, selling and investing in UAE property.</p></div>'
+ + '<div><a class="flogo" href="' + R + 'index.html"><img src="' + R + 'img/brand/logo.webp" alt="Realtor Advise by Wilfred Panakkal" width="300" height="156" loading="lazy" decoding="async"></a><p style="margin-top:14px">The personal advisory brand of Wilfred Panakkal, Business Development Partner at <a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">Lovino Real Estate</a>. Facts and figures for buying, selling and investing in UAE property.</p></div>'
  + '<div><h4>Explore</h4><ul>' + links.slice(1).map(l => '<li><a href="' + R + l[0] + '">' + l[1] + '</a></li>').join('') + '<li><a href="' + R + 'international.html">Buying from abroad</a></li></ul></div>'
  + '<div><h4>Guides</h4><ul><li><a href="' + R + 'buy-property-in-dubai-from-india.html">Buy in Dubai from India</a></li><li><a href="' + R + 'dubai-property-buying-costs-calculator.html">Buying costs calculator</a></li><li><a href="' + R + 'golden-visa-property-dubai.html">Golden Visa through property</a></li></ul></div>'
  + '<div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/realtoradvise/" target="_blank" rel="noopener">Instagram · @realtoradvise</a></li><li><a href="https://x.com/realtor_advise" target="_blank" rel="noopener">X · @realtor_advise</a></li><li><a href="https://www.youtube.com/@realtoradvise" target="_blank" rel="noopener">YouTube · Realtor Advise</a></li><li><a href="https://www.linkedin.com/in/wilfredpanakkal/" target="_blank" rel="noopener">LinkedIn · Wilfred Panakkal</a></li><li><a href="https://www.tiktok.com/@realtoradvise" target="_blank" rel="noopener">TikTok · @realtoradvise</a></li><li><a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">lovinorealestate.com</a></li></ul></div>'
@@ -61,6 +61,30 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.
 
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+/* brand film: loads only when scrolled into view, plays muted, sound on request, rests on the logo */
+document.querySelectorAll('video.bfv').forEach(v => {
+ const btn = v.parentElement.querySelector('.snd'), lb = btn && btn.querySelector('.lb');
+ const REST = 13;
+ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const load = () => { if (!v.src) { v.src = v.dataset.src; } };
+ const setBtn = () => { if (!btn) return; btn.setAttribute('aria-pressed', !v.muted && !v.paused); lb.textContent = (!v.muted && !v.paused) ? 'Sound off' : 'Play with sound'; };
+ v.addEventListener('ended', () => { v.currentTime = REST; v.pause(); setBtn(); });
+ v.addEventListener('pause', setBtn); v.addEventListener('play', setBtn);
+ if (btn) btn.addEventListener('click', () => {
+  load();
+  if (!v.muted && !v.paused) { v.muted = true; setBtn(); return; }
+  v.muted = false; if (v.ended || v.currentTime >= REST) v.currentTime = 0;
+  v.play().catch(() => {}); track('brand_film_sound', {});
+ });
+ if (still || !('IntersectionObserver' in window)) { setBtn(); return; }
+ let played = false;
+ new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && e.intersectionRatio >= .5) { load(); if (!played) { played = true; v.play().catch(() => {}); } else if (v.currentTime > 0 && v.currentTime < REST) v.play().catch(() => {}); }
+  else if (!v.paused) v.pause();
+ }), { threshold: [0, .5] }).observe(v);
+ setBtn();
+});
 
 /* tabs */
 document.querySelectorAll('.tabs').forEach(tl => {
