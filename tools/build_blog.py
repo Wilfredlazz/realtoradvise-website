@@ -88,6 +88,15 @@ def read_post(path):
 def nice(d):
     return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
 
+CALC = ("dubai-property-buying-costs-calculator.html", "Calculator", "Dubai buying costs calculator", "Every fee on your purchase, including the 4% DLD fee, in seconds.")
+INDIA = ("buy-property-in-dubai-from-india.html", "India / NRI", "Buying in Dubai from India", "LRS limit, TCS, documents and the steps, in one guide.")
+GV = ("golden-visa-property-dubai.html", "Checker", "Golden Visa eligibility checker", "See whether your budget reaches the AED 2 million 10-year visa.")
+TOOLS = ("tools.html", "Calculators", "Mortgage, yield and off-plan ROI", "Run the numbers on any unit before you view it.")
+AREAS = ("areas.html", "Areas", "Dubai and Abu Dhabi, area by area", "Who each community suits, with price and rent context.")
+DEVS = ("developers.html", "Developers", "Emaar, Aldar, Sobha and more", "Projects from the UAE's leading developers.")
+NEXT = {"India / NRI": [INDIA, CALC], "Visas": [GV, CALC], "Buying costs": [CALC, TOOLS], "Off-plan": [DEVS, TOOLS],
+        "Market data": [AREAS, TOOLS], "_": [CALC, TOOLS]}
+
 def build():
     os.makedirs(BLOG, exist_ok=True)
     posts = sorted((read_post(os.path.join(POSTS, f)) for f in os.listdir(POSTS) if f.endswith(".md")),
@@ -95,7 +104,7 @@ def build():
     for p in posts:
         url = "%s/blog/%s.html" % (SITE, p["slug"])
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
-              "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "mainEntityOfPage": url,
+              "image": "%s/img/photos/%s.jpg" % (SITE, re.sub(r"[^a-z0-9-]", "", p.get("image", "blog")) or "blog"), "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "mainEntityOfPage": url,
               "author": {"@type": "Person", "name": "Wilfred Panakkal", "url": SITE + "/about.html"},
               "publisher": {"@type": "Organization", "name": "Lovino For Realestate Brokerage LLC", "url": "https://www.lovinorealestate.com"}}
         lds = [ld, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -110,7 +119,7 @@ def build():
                     {"@type": "Question", "name": q.strip(), "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"[*\[\]]|\(.*?\)", "", " ".join(a.split())).strip()}} for q, a in qa]})
         src = "".join('<li><a href="%s" target="_blank" rel="noopener nofollow">%s</a></li>' % (html.escape(s), html.escape(re.sub(r"^https?://(www\.)?", "", s).split("/")[0])) for s in p["sources"])
         cta = WA + urllib.parse.quote("Hi Wilfred, I read your article \"%s\" and have a question." % p["title"])
-        page = HEAD.format(title=html.escape(p["title"]) + " — Realtor Advise", desc=html.escape(p["description"]), url=url, ogtype="article",
+        page = HEAD.format(title=html.escape(p["title"]) + (" — Realtor Advise" if len(p["title"]) <= 44 else ""), desc=html.escape(p["description"]), url=url, ogtype="article",
                            ld="".join('<script type="application/ld+json">%s</script>' % json.dumps(x) for x in lds))
         page += ('<article>\n<section class="page-hero ph"><img src="../img/photos/%s.jpg" alt="" fetchpriority="high"><div class="wrap reveal"><span class="kicker"><a href="index.html">Insights</a> · %s</span><h1>%s</h1><p class="lead">%s</p>'
                  '<p class="note">By Wilfred Panakkal, UAE Property Advisor · %s · %s min read</p></div></section>\n'
@@ -121,13 +130,19 @@ def build():
                      max(1, round(len(p["body"].split()) / 200)), md(p["body"]),
                      ('<aside class="sources"><h4>Sources</h4><ul>%s</ul><p class="note">Facts checked on %s. Rules can change — confirm current requirements before you act.</p></aside>' % (src, nice(p.get("updated", p["date"])))) if src else "",
                      cta)
+        tools_for = NEXT.get(p.get("category", ""), NEXT["_"])
+        rel = [q for q in posts if q is not p][:2]
+        nxt = "".join('<a class="card" href="../%s"><span class="tag">%s</span><h3>%s</h3><p>%s</p></a>' % t for t in tools_for)
+        nxt += "".join('<a class="card" href="%s.html"><span class="tag">%s</span><h3>%s</h3><p>%s</p></a>' % (
+            q["slug"], html.escape(q.get("category", "Guide")), html.escape(q["title"]), html.escape(q["description"])) for q in rel)
+        page = page.replace('<section class="band wine cta-band">', '<section class="band alt"><div class="wrap"><h2>Your next step</h2><div class="grid reveal" style="margin-top:24px">%s</div></div></section>\n<section class="band wine cta-band">' % nxt, 1)
         page += FOOT
         open(os.path.join(BLOG, p["slug"] + ".html"), "w", encoding="utf-8").write(page)
 
     cards = "".join('<a class="card" href="%s.html"><span class="tag">%s · %s</span><h3>%s</h3><p>%s</p></a>' % (
         p["slug"], html.escape(p.get("category", "Guide")), nice(p["date"]), html.escape(p["title"]), html.escape(p["description"])) for p in posts)
     idx = HEAD.format(title="Insights — UAE property guides by Wilfred Panakkal", desc="Plain-English guides to buying, investing and living in UAE property: fees, visas, off-plan rules and market data.",
-                      url=SITE + "/blog/", ogtype="website", ld="")
+                      url=SITE + "/blog/", ogtype="website", ld='<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Insights", "url": SITE + "/blog/", "about": "UAE property buying, investing and market data", "author": {"@type": "Person", "name": "Wilfred Panakkal", "url": SITE + "/about.html"}, "hasPart": [{"@type": "BlogPosting", "headline": q["title"], "url": "%s/blog/%s.html" % (SITE, q["slug"])} for q in posts]}))
     idx += ('<section class="page-hero ph"><img src="../img/photos/blog.jpg" alt="Dubai skyline at night" fetchpriority="high"><div class="wrap reveal"><span class="kicker">Insights</span><h1>UAE property, explained in facts and figures</h1>'
             '<p class="lead">Guides on fees, visas, off-plan rules and the numbers behind Dubai and Abu Dhabi property. Every fact checked against official or primary sources.</p></div></section>\n'
             '<section class="band"><div class="wrap"><div class="grid reveal">%s</div></div></section>\n') % cards
@@ -140,6 +155,13 @@ def build():
         p["slug"], html.escape(p.get("category", "Guide")), html.escape(p["title"]), html.escape(p["description"])) for p in posts[:3])
     h = re.sub(r"<!--LATEST-->.*?<!--/LATEST-->", "<!--LATEST-->" + latest + "<!--/LATEST-->", h, flags=re.S)
     open(home, "w", encoding="utf-8").write(h)
+
+    llms = os.path.join(ROOT, "llms.txt")
+    if os.path.exists(llms):
+        t = open(llms, encoding="utf-8").read()
+        block = "<!-- guides -->\n## Latest guides\n" + "".join("- [%s](%s/blog/%s.html): %s\n" % (q["title"], SITE, q["slug"], q["description"]) for q in posts) + "<!-- /guides -->"
+        t = re.sub(r"<!-- guides -->.*?<!-- /guides -->", block, t, flags=re.S) if "<!-- guides -->" in t else t.rstrip() + "\n\n" + block + "\n"
+        open(llms, "w", encoding="utf-8").write(t)
 
     today = datetime.date.today().isoformat()
     urls = ["<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, today) for u in PAGES]

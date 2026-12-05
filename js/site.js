@@ -44,7 +44,7 @@ footer.innerHTML = '<div class="wrap"><div class="fgrid">'
  + '<div><h4>Explore</h4><ul>' + links.slice(1).map(l => '<li><a href="' + R + l[0] + '">' + l[1] + '</a></li>').join('') + '<li><a href="' + R + 'international.html">Buying from abroad</a></li></ul></div>'
  + '<div><h4>Guides</h4><ul><li><a href="' + R + 'buy-property-in-dubai-from-india.html">Buy in Dubai from India</a></li><li><a href="' + R + 'dubai-property-buying-costs-calculator.html">Buying costs calculator</a></li><li><a href="' + R + 'golden-visa-property-dubai.html">Golden Visa through property</a></li></ul></div>'
  + '<div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/realtoradvise/" target="_blank" rel="noopener">Instagram · @realtoradvise</a></li><li><a href="https://x.com/realtor_advise" target="_blank" rel="noopener">X · @realtor_advise</a></li><li><a href="https://www.youtube.com/@realtoradvise" target="_blank" rel="noopener">YouTube · Realtor Advise</a></li><li><a href="https://www.linkedin.com/in/wilfredpanakkal/" target="_blank" rel="noopener">LinkedIn · Wilfred Panakkal</a></li><li><a href="https://www.tiktok.com/@realtoradvise" target="_blank" rel="noopener">TikTok · @realtoradvise</a></li><li><a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">lovinorealestate.com</a></li></ul></div>'
- + '<div><h4>Contact</h4><ul><li><a href="' + waLink('Hi Wilfred') + '" target="_blank" rel="noopener">WhatsApp +971 56 881 9090</a></li><li><a href="mailto:wilfred@lovinorealestate.com">wilfred@lovinorealestate.com</a></li><li>908 Apricot Tower, Dubai Silicon Oasis, Dubai</li><li>Office +971 4 235 8433</li></ul></div>'
+ + '<div><h4>Contact</h4><ul><li><a href="' + waLink('Hi Wilfred') + '" target="_blank" rel="noopener">WhatsApp +971 56 881 9090</a></li><li><a href="mailto:wilfred@lovinorealestate.com">wilfred@lovinorealestate.com</a></li><li>908 Apricot Tower, Dubai Silicon Oasis, Dubai</li><li><a href="tel:+97142358433">Office +971 4 235 8433</a></li></ul></div>'
  + '</div><div class="legal"><span>Wilfred Panakkal · RERA broker BRN 99506 · a Lovino For Realestate Brokerage LLC advisor</span><span>© ' + yr + ' Realtor Advise. Figures on this site are illustrative, not financial advice.</span></div></div>';
 document.body.append(footer);
 
@@ -159,6 +159,8 @@ document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', (
 }));
 /* lead tracking: WhatsApp clicks and form sends */
 document.addEventListener('click', e => {
+ const o = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="mailto:"]');
+ if (o) track(o.href.startsWith('tel:') ? 'phone_click' : 'email_click', { page_path: location.pathname });
  const a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
  if (a) track('whatsapp_click', { link_text: (a.textContent || 'floating button').trim().slice(0, 60), page_path: location.pathname });
 });
