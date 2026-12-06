@@ -42,7 +42,7 @@ const footer = document.createElement('footer');
 footer.innerHTML = '<div class="wrap"><div class="fgrid">'
  + '<div><a class="flogo" href="' + R + 'index.html"><img src="' + R + 'img/brand/logo.webp" alt="Realtor Advise by Wilfred Panakkal" width="300" height="156" loading="lazy" decoding="async"></a><p style="margin-top:14px">The personal advisory brand of Wilfred Panakkal, Business Development Partner at <a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">Lovino Real Estate</a>. Facts and figures for buying, selling and investing in UAE property.</p></div>'
  + '<div><h4>Explore</h4><ul>' + links.slice(1).map(l => '<li><a href="' + R + l[0] + '">' + l[1] + '</a></li>').join('') + '<li><a href="' + R + 'international.html">Buying from abroad</a></li></ul></div>'
- + '<div><h4>Guides</h4><ul><li><a href="' + R + 'buy-property-in-dubai-from-india.html">Buy in Dubai from India</a></li><li><a href="' + R + 'dubai-property-buying-costs-calculator.html">Buying costs calculator</a></li><li><a href="' + R + 'golden-visa-property-dubai.html">Golden Visa through property</a></li></ul></div>'
+ + '<div><h4>Guides</h4><ul><li><a href="' + R + 'buy-property-in-dubai-from-india.html">Buy in Dubai from India</a></li><li><a href="' + R + 'dubai-property-buying-costs-calculator.html">Buying costs calculator</a></li><li><a href="' + R + 'tools.html#payplan">Off-plan payment plan calculator</a></li><li><a href="' + R + 'golden-visa-property-dubai.html">Golden Visa through property</a></li></ul></div>'
  + '<div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/realtoradvise/" target="_blank" rel="noopener">Instagram · @realtoradvise</a></li><li><a href="https://x.com/realtor_advise" target="_blank" rel="noopener">X · @realtor_advise</a></li><li><a href="https://www.youtube.com/@realtoradvise" target="_blank" rel="noopener">YouTube · Realtor Advise</a></li><li><a href="https://www.linkedin.com/in/wilfredpanakkal/" target="_blank" rel="noopener">LinkedIn · Wilfred Panakkal</a></li><li><a href="https://www.tiktok.com/@realtoradvise" target="_blank" rel="noopener">TikTok · @realtoradvise</a></li><li><a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">lovinorealestate.com</a></li></ul></div>'
  + '<div><h4>Contact</h4><ul><li><a href="' + waLink('Hi Wilfred') + '" target="_blank" rel="noopener">WhatsApp +971 56 881 9090</a></li><li><a href="mailto:wilfred@lovinorealestate.com">wilfred@lovinorealestate.com</a></li><li>908 Apricot Tower, Dubai Silicon Oasis, Dubai</li><li>Office <a href="tel:+97142358433">+971 4 235 8433</a> · <a href="tel:+97143357651">+971 4 335 7651</a></li></ul></div>'
  + '</div><div class="legal"><span>Wilfred Panakkal · RERA broker BRN 99506 · a Lovino For Realestate Brokerage LLC advisor</span><span>© ' + yr + ' Realtor Advise. Figures on this site are illustrative, not financial advice.</span></div></div>';
@@ -153,6 +153,11 @@ const loadFx = (i = 0) => { if (i >= fxUrls.length) return; fetch(fxUrls[i]).the
  calcRuns.forEach(f => f());
 }).catch(() => loadFx(i + 1)); };
 
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mIdx = v => { const m = /^(\d{4})-(\d{2})$/.exec(v || ''); return m ? +m[1] * 12 + (+m[2] - 1) : null; };
+const mVal = i => Math.floor(i / 12) + '-' + String(i % 12 + 1).padStart(2, '0');
+const mTxt = i => MON[i % 12] + ' ' + Math.floor(i / 12);
+const FREQ = { 1: 'monthly', 3: 'quarterly', 6: 'every 6 months', 12: 'annual' };
 /* calculators */
 const aed = n => money(n, 'AED') + (cur !== 'AED' && n ? ' <span class="fx2">≈ ' + money(n) + '</span>' : '');
 const aedText = n => money(n, 'AED') + (cur !== 'AED' && n ? ' (≈ ' + money(n) + ')' : '');
@@ -195,6 +200,7 @@ document.querySelectorAll('.calc').forEach(c => {
    else if (sh >= 1 || mine >= 400000) { set('g-out', '2-year investor visa range'); set('g-note', 'Below AED 2 million you may still qualify for the 2-year property investor visa. You need ' + aedText(2000000 - mine) + ' more in property value for the Golden Visa.'); }
    else { set('g-out', 'Below the visa thresholds'); set('g-note', 'Joint owners need a share of at least AED 400,000 for the 2-year investor visa, and AED 2 million for the Golden Visa.'); }
   }
+  if (k === 'plan') runPlan(c, set);
  };
  // currency picker, rate note, PDF download and "check it with Wilfred" button
  const inBox = c.querySelector('.in'), outBox = c.querySelector('.out');
@@ -214,6 +220,9 @@ document.querySelectorAll('.calc').forEach(c => {
   ins.forEach(i => i.addEventListener('input', refreshWa));
   calcRuns.push(run2);
  }
+ // calculators built from fields rather than sliders (the payment plan) recalculate on any field change
+ const rerun = (inBox && outBox) ? calcRuns[calcRuns.length - 1] : run;
+ ['input', 'change'].forEach(ev => c.addEventListener(ev, e => { if (e.target.type !== 'range' && !e.target.matches('.cur-pick')) rerun(); }));
  ins.forEach(i => i.addEventListener('input', run)); run();
  if (inBox && outBox) { calcRuns[calcRuns.length - 1](); }
 });
@@ -225,18 +234,87 @@ budgetSels.forEach(s => {
 });
 if (calcRuns.length) loadFx();
 
+
+/* off-plan payment plan (6 Dec 2026): inputs in AED, results in AED plus the chosen currency */
+function planInit(c) {
+ if (c._planReady) return; c._planReady = true;
+ const now = new Date(), n0 = now.getFullYear() * 12 + now.getMonth();
+ const st = c.querySelector('#p-start'), ho = c.querySelector('#p-ho');
+ if (!st.value) st.value = mVal(n0); if (!ho.value) ho.value = mVal(n0 + 36);
+ const box = c.querySelector('#p-bullets');
+ const addRow = () => {
+  if (box.children.length >= 6) return;
+  const s = mIdx(st.value) || n0, h = mIdx(ho.value) || n0 + 36;
+  const row = document.createElement('div'); row.className = 'pp-b';
+  row.innerHTML = '<select aria-label="Lump-sum share">' + [5, 10, 15, 20, 25, 30].map(v => '<option value="' + v + '"' + (v === 10 ? ' selected' : '') + '>' + v + '%</option>').join('') + '</select><input type="month" aria-label="Lump-sum month" value="' + mVal(Math.min(s + 12 * (box.children.length + 1), h - 1)) + '"><button type="button" aria-label="Remove this payment">×</button>';
+  row.querySelector('button').addEventListener('click', () => { row.remove(); c.dispatchEvent(new Event('input')); });
+  box.append(row); c.dispatchEvent(new Event('input'));
+ };
+ c.querySelector('#p-addb').addEventListener('click', addRow);
+ c._inLines = () => {
+  const g = id => c.querySelector('#' + id), sel = id => g(id).options[g(id).selectedIndex].text;
+  const L = [];
+  if (g('p-name').value.trim()) L.push(['Project', g('p-name').value.trim()]);
+  L.push(['Unit type', sel('p-type')], ['Property price', money(+g('p-price').value || 0, 'AED')], ['DLD registration fee', sel('p-dld')], ['Booking month', mTxt(mIdx(st.value))], ['Handover', mTxt(mIdx(ho.value))]);
+  return L;
+ };
+}
+function runPlan(c, set) {
+ planInit(c);
+ const g = id => c.querySelector('#' + id), num = id => +g(id).value || 0;
+ const P = Math.max(0, num('p-price')), book = num('p-book'), dldP = num('p-dld'), con = num('p-con'), cf = num('p-cfreq'), post = num('p-post'), pyrs = num('p-pyrs'), pf = num('p-pfreq');
+ const s = mIdx(g('p-start').value), h = mIdx(g('p-ho').value);
+ const bullets = [...c.querySelectorAll('.pp-b')].map(r => ({ p: +r.querySelector('select').value, m: mIdx(r.querySelector('input').value) })).filter(b => b.p > 0 && b.m != null);
+ const bTot = bullets.reduce((a, b) => a + b.p, 0);
+ const hoP = 100 - book - con - bTot - post;
+ c.querySelector('.pp-postf').hidden = post === 0; g('p-pyrs').disabled = post === 0;
+ g('p-hopct').textContent = hoP + '%';
+ const warn = g('p-warn'); const W = [];
+ if (s == null || h == null) W.push('Choose the booking month and the handover month.');
+ else if (h <= s) W.push('The handover month must be after the booking month.');
+ if (hoP < 0) W.push('The plan adds up to ' + (100 - hoP) + '%. Lower one of the shares so the total is 100%.');
+ if (P < 100000) W.push('Enter the property price in AED.');
+ warn.hidden = !W.length; warn.textContent = W.join(' ');
+ if (W.length) { set('p-out', '—'); set('p-plan', ''); g('p-dl').innerHTML = ''; document.getElementById('p-rows').innerHTML = ''; c._table = null; return; }
+ const rows = [], dld = P * dldP / 100;
+ rows.push({ m: s, t: 'Booking' + (dld ? ' + DLD fee (' + dldP + '%)' : ''), p: book, a: P * book / 100, x: dld });
+ const cm = []; for (let m = s + cf; m < h; m += cf) cm.push(m);
+ if (con > 0 && !cm.length) cm.push(Math.max(s, h - 1));
+ const cAmt = con > 0 ? P * con / 100 / cm.length : 0;
+ if (con > 0) cm.forEach((m, i) => rows.push({ m, t: 'Instalment ' + (i + 1) + ' of ' + cm.length, p: con / cm.length, a: cAmt, x: 0 }));
+ bullets.forEach(b => rows.push({ m: b.m, t: 'Lump-sum payment', p: b.p, a: P * b.p / 100, x: 0 }));
+ if (hoP > 0) rows.push({ m: h, t: 'On handover', p: hoP, a: P * hoP / 100, x: 0, ho: 1 });
+ const pn = post > 0 ? Math.round(pyrs * 12 / pf) : 0, pAmt = pn ? P * post / 100 / pn : 0;
+ for (let i = 1; i <= pn; i++) rows.push({ m: h + i * pf, t: 'Post-handover ' + i + ' of ' + pn, p: post / pn, a: pAmt, x: 0 });
+ rows.sort((a, b) => a.m - b.m || (a.ho ? 1 : 0) - (b.ho ? 1 : 0));
+ let cum = 0; const fp = v => (+v.toFixed(2)) + '%';
+ document.getElementById('p-rows').innerHTML = rows.map(r => { cum += r.p; return '<tr' + (r.ho ? ' class="ho"' : '') + '><td>' + mTxt(r.m) + '</td><td>' + r.t + '</td><td>' + fp(r.p) + '</td><td>' + aed(r.a + r.x) + '</td><td>' + fp(cum) + '</td></tr>'; }).join('');
+ document.getElementById('p-sum').textContent = 'See the full payment schedule (' + rows.length + ' payments)';
+ c._table = rows.map(r => [mTxt(r.m), r.t, fp(r.p), r.a + r.x]);
+ const before = book + con + bTot;
+ set('p-out', aed(P * book / 100 + dld));
+ set('p-plan', (post ? before + '/' + hoP + '/' + post + ' plan: ' + before + '% before handover, ' + hoP + '% on handover, ' + post + '% after' : before + '/' + hoP + ' plan: ' + before + '% before handover, ' + hoP + '% on handover') + '. ' + (h - s) + ' months to handover.');
+ const d = [['Booking amount (' + book + '%)', aed(P * book / 100)], ['DLD registration fee (' + dldP + '%)', aed(dld)]];
+ if (con) d.push([cm.length + ' ' + FREQ[cf] + ' instalments (' + con + '% in total), each', aed(cAmt)]);
+ if (bTot) d.push([bullets.length + ' lump-sum payment' + (bullets.length > 1 ? 's' : '') + ' (' + bTot + '%)', aed(P * bTot / 100)]);
+ d.push(['On handover, ' + mTxt(h) + ' (' + hoP + '%)', aed(P * hoP / 100)]);
+ if (pn) d.push([pn + ' ' + FREQ[pf] + ' post-handover payments (' + post + '%), each', aed(pAmt)]);
+ d.push(['Paid by handover, incl. DLD', aed(P * (before + hoP) / 100 + dld)], ['Total cost incl. DLD', aed(P + dld)]);
+ g('p-dl').innerHTML = d.map(x => '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>').join('');
+}
+
 /* calculator summary, used by the PDF and the WhatsApp message */
-function calcTitle(c) { return ({ mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Buying costs calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
+function calcTitle(c) { return ({ plan: 'Off-plan payment plan', mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Buying costs calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
 function calcLines(c) {
  const t = el => (el ? el.textContent : '').replace(/\s+/g, ' ').trim();
- const L = [];
+ const L = c._inLines ? c._inLines() : [];
  c.querySelectorAll('.slider').forEach(s => L.push([t(s.querySelector('label')), t(s.querySelector('output'))]));
  const head = c.querySelector('.out > span'), big = c.querySelector('.out .big');
  const extra = c.querySelector('.out .note'), pctNote = extra && /-pct$/.test(extra.id);
  if (head && big) L.push([t(head), t(big).replace(/ ≈ (.+)$/, ' (≈ $1)')]);
  if (pctNote && t(extra)) L.push(['Share of the property price', t(extra).replace(/ of the price$/, '')]);
  c.querySelectorAll('.out dl dt').forEach(dt => L.push([t(dt), t(dt.nextElementSibling).replace(/ ≈ (.+)$/, ' (≈ $1)')]));
- if (extra && !pctNote && t(extra)) L.push(['What this means', t(extra)]);
+ if (extra && !pctNote && t(extra)) L.push([c.dataset.calc === 'plan' ? 'Plan structure' : 'What this means', t(extra)]);
  return L.filter(l => l[0] && l[1]);
 }
 function makePdf(c) {
@@ -260,7 +338,22 @@ function makePdf(c) {
    doc.setTextColor(26, 20, 16); doc.setFont('helvetica', 'bold'); doc.text(vl, W - M, y, { align: 'right' });
    y += h;
   });
-  y += 14; doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110, 100, 90);
+  if (c._table && c._table.length) {
+   y += 18; if (y > 700) { doc.addPage(); y = 60; }
+   doc.setFont('times', 'normal'); doc.setFontSize(14); doc.setTextColor(26, 20, 16); doc.text('Payment schedule', M, y); y += 18;
+   const cols = [M, M + 70, M + 230, M + 275, W - M], two = cur !== 'AED';
+   const head = () => { doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(91, 26, 42); doc.text('Date', cols[0], y); doc.text('Payment', cols[1], y); doc.text('Share', cols[2], y); doc.text('AED', cols[3] + 70, y, { align: 'right' }); if (two) doc.text(cur, cols[4], y, { align: 'right' }); y += 14; };
+   head();
+   c._table.forEach((r, i) => {
+    if (y > 770) { doc.addPage(); y = 60; head(); }
+    if (i % 2 === 0) { doc.setFillColor(246, 241, 232); doc.rect(M - 6, y - 10, W - M * 2 + 12, 14, 'F'); }
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(40, 34, 30);
+    doc.text(r[0], cols[0], y); doc.text(safe(r[1]), cols[1], y); doc.text(r[2], cols[2], y);
+    doc.text(Math.round(r[3]).toLocaleString('en-US'), cols[3] + 70, y, { align: 'right' }); if (two) doc.text(safe(money(r[3]).replace(/^[^0-9]+/, '')), cols[4], y, { align: 'right' });
+    y += 14;
+   });
+  }
+  y += 14; if (y > 740) { doc.addPage(); y = 60; } doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110, 100, 90);
   doc.text(doc.splitTextToSize(safe(fxNote() + ' These are estimates for guidance only, not financial advice. Wilfred confirms the exact figures for any property you are considering.'), W - M * 2), M, y);
   y += 52; if (y > 700) { doc.addPage(); y = 80; }
   doc.setFillColor(26, 20, 16); doc.rect(M - 8, y - 16, W - M * 2 + 16, 74, 'F');
