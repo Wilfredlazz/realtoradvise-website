@@ -408,31 +408,27 @@ document.querySelectorAll('form[data-wa-form]').forEach(f => f.addEventListener(
  track('generate_lead', { form_name: f.dataset.waForm, budget: g('Budget'), based_in: g('Based in'), timeline: g('Timeline'), page_path: location.pathname });
 }));
 
-/* "Talk to Wilfred" assistant (6 Dec 2026): tap-to-answer questions in 5 languages, then a ready-written WhatsApp lead.
-   It gives no advice of its own; Wilfred answers personally. The WhatsApp summary is always in English. */
+/* "Talk to Wilfred" assistant (6 Dec 2026): tap-to-answer questions in English, then a ready-written WhatsApp lead.
+   The last question asks which language the visitor wants to talk in (calls / voice notes). It gives no advice of its own. */
 const T = {
- en: { name: 'English', hi: 'Hi! A few quick questions, then Wilfred continues with you personally on WhatsApp.', goal: 'What are you looking for?', goals: ['A home to live in', 'An investment', 'Golden Visa', 'Selling a property', 'Just some questions'], budget: 'Budget / price range?', unsure: 'Not sure yet', city: 'Which city?', cities: ['Dubai', 'Abu Dhabi', 'Either', 'Not sure'], based: 'Where do you live now?', baseds: ['UAE', 'India', 'Another Gulf country', 'Elsewhere'], when: 'What is your timeline?', whens: ['Within 3 months', '3–6 months', '6–12 months', 'Just exploring'], nm: 'Your name (optional)', next: 'Continue', done: 'Thank you! Tap below to send this to Wilfred on WhatsApp. He replies personally, in your language.', send: 'Send on WhatsApp', again: 'Start again', back: 'Back', read: 'Worth reading meanwhile', skip: 'Skip and chat on WhatsApp now' },
- hi: { name: 'हिंदी', hi: 'नमस्ते! कुछ आसान सवाल, फिर विल्फ्रेड WhatsApp पर आपसे खुद बात करेंगे।', goal: 'आप क्या ढूंढ रहे हैं?', goals: ['रहने के लिए घर', 'निवेश', 'गोल्डन वीज़ा', 'प्रॉपर्टी बेचना', 'बस कुछ सवाल'], budget: 'बजट / कीमत की सीमा?', unsure: 'अभी तय नहीं', city: 'कौन सा शहर?', cities: ['दुबई', 'अबू धाबी', 'कोई भी', 'अभी तय नहीं'], based: 'आप अभी कहाँ रहते हैं?', baseds: ['यूएई', 'भारत', 'दूसरा खाड़ी देश', 'कहीं और'], when: 'आपकी समय-सीमा क्या है?', whens: ['3 महीने के अंदर', '3–6 महीने', '6–12 महीने', 'अभी सिर्फ़ देख रहे हैं'], nm: 'आपका नाम (वैकल्पिक)', next: 'आगे बढ़ें', done: 'धन्यवाद! नीचे टैप करके यह जानकारी विल्फ्रेड को WhatsApp पर भेजें। वह आपको खुद आपकी भाषा में जवाब देंगे।', send: 'WhatsApp पर भेजें', again: 'फिर से शुरू करें', back: 'पीछे', read: 'इस बीच पढ़ने के लिए', skip: 'सीधे WhatsApp पर बात करें' },
- ml: { name: 'മലയാളം', hi: 'നമസ്കാരം! കുറച്ച് ലളിതമായ ചോദ്യങ്ങൾ, ശേഷം വിൽഫ്രഡ് WhatsApp-ൽ നേരിട്ട് നിങ്ങളോട് സംസാരിക്കും.', goal: 'നിങ്ങൾ എന്താണ് അന്വേഷിക്കുന്നത്?', goals: ['താമസിക്കാൻ ഒരു വീട്', 'നിക്ഷേപം', 'ഗോൾഡൻ വിസ', 'പ്രോപ്പർട്ടി വിൽക്കാൻ', 'ചില സംശയങ്ങൾ മാത്രം'], budget: 'ബജറ്റ് / വില പരിധി?', unsure: 'ഇതുവരെ തീരുമാനിച്ചിട്ടില്ല', city: 'ഏത് നഗരം?', cities: ['ദുബായ്', 'അബുദാബി', 'ഏതായാലും മതി', 'ഉറപ്പില്ല'], based: 'ഇപ്പോൾ എവിടെയാണ് താമസം?', baseds: ['യുഎഇ', 'ഇന്ത്യ', 'മറ്റൊരു ഗൾഫ് രാജ്യം', 'മറ്റെവിടെയെങ്കിലും'], when: 'എപ്പോഴേക്കാണ് പ്ലാൻ?', whens: ['3 മാസത്തിനുള്ളിൽ', '3–6 മാസം', '6–12 മാസം', 'ഇപ്പോൾ നോക്കുന്നതേയുള്ളൂ'], nm: 'നിങ്ങളുടെ പേര് (നിർബന്ധമില്ല)', next: 'തുടരുക', done: 'നന്ദി! താഴെ ടാപ്പ് ചെയ്ത് ഈ വിവരങ്ങൾ WhatsApp-ൽ വിൽഫ്രഡിന് അയക്കൂ. അദ്ദേഹം നിങ്ങളുടെ ഭാഷയിൽ നേരിട്ട് മറുപടി നൽകും.', send: 'WhatsApp-ൽ അയക്കുക', again: 'വീണ്ടും തുടങ്ങുക', back: 'പിന്നോട്ട്', read: 'അതിനിടയിൽ വായിക്കാൻ', skip: 'നേരിട്ട് WhatsApp-ൽ സംസാരിക്കുക' },
- ta: { name: 'தமிழ்', hi: 'வணக்கம்! சில எளிய கேள்விகள், பிறகு வில்ஃப்ரெட் WhatsApp-இல் உங்களுடன் நேரடியாகப் பேசுவார்.', goal: 'நீங்கள் எதைத் தேடுகிறீர்கள்?', goals: ['குடியிருக்க ஒரு வீடு', 'முதலீடு', 'கோல்டன் விசா', 'சொத்தை விற்க', 'சில கேள்விகள் மட்டும்'], budget: 'பட்ஜெட் / விலை வரம்பு?', unsure: 'இன்னும் முடிவு செய்யவில்லை', city: 'எந்த நகரம்?', cities: ['துபாய்', 'அபுதாபி', 'எதுவானாலும் சரி', 'உறுதியாகத் தெரியவில்லை'], based: 'இப்போது எங்கே வசிக்கிறீர்கள்?', baseds: ['ஐக்கிய அரபு அமீரகம்', 'இந்தியா', 'வேறு வளைகுடா நாடு', 'வேறு எங்காவது'], when: 'உங்கள் காலக்கெடு என்ன?', whens: ['3 மாதங்களுக்குள்', '3–6 மாதங்கள்', '6–12 மாதங்கள்', 'இப்போது பார்த்துக்கொண்டிருக்கிறேன்'], nm: 'உங்கள் பெயர் (விருப்பம்)', next: 'தொடரவும்', done: 'நன்றி! கீழே தட்டி இந்த விவரங்களை WhatsApp-இல் வில்ஃப்ரெட்டுக்கு அனுப்புங்கள். அவர் உங்கள் மொழியிலேயே நேரடியாகப் பதில் அளிப்பார்.', send: 'WhatsApp-இல் அனுப்பு', again: 'மீண்டும் தொடங்கு', back: 'பின்செல்', read: 'இதற்கிடையில் படிக்க', skip: 'நேரடியாக WhatsApp-இல் பேசுங்கள்' },
- kn: { name: 'ಕನ್ನಡ', hi: 'ನಮಸ್ಕಾರ! ಕೆಲವು ಸರಳ ಪ್ರಶ್ನೆಗಳು, ನಂತರ ವಿಲ್‌ಫ್ರೆಡ್ WhatsApp‌ನಲ್ಲಿ ನಿಮ್ಮೊಂದಿಗೆ ನೇರವಾಗಿ ಮಾತನಾಡುತ್ತಾರೆ.', goal: 'ನೀವು ಏನನ್ನು ಹುಡುಕುತ್ತಿದ್ದೀರಿ?', goals: ['ವಾಸಿಸಲು ಮನೆ', 'ಹೂಡಿಕೆ', 'ಗೋಲ್ಡನ್ ವೀಸಾ', 'ಆಸ್ತಿ ಮಾರಾಟ', 'ಕೆಲವು ಪ್ರಶ್ನೆಗಳು ಮಾತ್ರ'], budget: 'ಬಜೆಟ್ / ಬೆಲೆ ಶ್ರೇಣಿ?', unsure: 'ಇನ್ನೂ ನಿರ್ಧರಿಸಿಲ್ಲ', city: 'ಯಾವ ನಗರ?', cities: ['ದುಬೈ', 'ಅಬುಧಾಬಿ', 'ಯಾವುದಾದರೂ ಸರಿ', 'ಖಚಿತವಿಲ್ಲ'], based: 'ನೀವು ಈಗ ಎಲ್ಲಿ ವಾಸಿಸುತ್ತಿದ್ದೀರಿ?', baseds: ['ಯುಎಇ', 'ಭಾರತ', 'ಇನ್ನೊಂದು ಗಲ್ಫ್ ದೇಶ', 'ಬೇರೆಡೆ'], when: 'ನಿಮ್ಮ ಸಮಯಮಿತಿ ಏನು?', whens: ['3 ತಿಂಗಳೊಳಗೆ', '3–6 ತಿಂಗಳು', '6–12 ತಿಂಗಳು', 'ಈಗ ಸುಮ್ಮನೆ ನೋಡುತ್ತಿದ್ದೇನೆ'], nm: 'ನಿಮ್ಮ ಹೆಸರು (ಐಚ್ಛಿಕ)', next: 'ಮುಂದುವರಿಸಿ', done: 'ಧನ್ಯವಾದಗಳು! ಕೆಳಗೆ ಟ್ಯಾಪ್ ಮಾಡಿ ಈ ವಿವರಗಳನ್ನು WhatsApp‌ನಲ್ಲಿ ವಿಲ್‌ಫ್ರೆಡ್‌ಗೆ ಕಳುಹಿಸಿ. ಅವರು ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲೇ ನೇರವಾಗಿ ಉತ್ತರಿಸುತ್ತಾರೆ.', send: 'WhatsApp‌ನಲ್ಲಿ ಕಳುಹಿಸಿ', again: 'ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ', back: 'ಹಿಂದೆ', read: 'ಈ ಮಧ್ಯೆ ಓದಲು', skip: 'ನೇರವಾಗಿ WhatsApp‌ನಲ್ಲಿ ಮಾತನಾಡಿ' }
+ en: { name: 'English', hi: 'Hi! A few quick questions, then Wilfred continues with you personally on WhatsApp.', goal: 'What are you looking for?', goals: ['A home to live in', 'An investment', 'Golden Visa', 'Selling a property', 'Just some questions'], budget: 'Budget / price range?', unsure: 'Not sure yet', city: 'Which city?', cities: ['Dubai', 'Abu Dhabi', 'Either', 'Not sure'], based: 'Where do you live now?', baseds: ['UAE', 'India', 'Another Gulf country', 'Elsewhere'], when: 'What is your timeline?', whens: ['Within 3 months', '3–6 months', '6–12 months', 'Just exploring'], nm: 'Your name (optional)', next: 'Continue', pref: 'Which language would you like to talk in?', prefs: ['English', 'Malayalam', 'Hindi', 'Tamil', 'Kannada', 'Telugu'], prefNote: 'Wilfred speaks with you personally, on a call or a WhatsApp voice note.', done: 'Thank you! Tap below to send this to Wilfred on WhatsApp. He will get back to you personally.', send: 'Send on WhatsApp', again: 'Start again', back: 'Back', read: 'Worth reading meanwhile', skip: 'Skip and chat on WhatsApp now' },
 };
 const BANDS = [[0, 1e6], [1e6, 2e6], [2e6, 5e6], [5e6, 0]];
 const bandText = (b, code, plain) => { const f = n => code === 'AED' ? 'AED ' + (n / 1e6) + 'M' : money(n, code, plain).replace(/\.00 /, ' '); return b[1] === 0 ? (code === 'AED' ? 'AED 5M+' : f(b[0]) + '+') : b[0] === 0 ? (code === 'AED' ? 'Under AED 1M' : '< ' + f(b[1])) : (code === 'AED' ? 'AED ' + b[0] / 1e6 + '–' + b[1] / 1e6 + 'M' : f(b[0]) + ' – ' + f(b[1])); };
 const ast = document.createElement('div'); ast.className = 'ast'; ast.hidden = true; ast.setAttribute('role', 'dialog'); ast.setAttribute('aria-label', 'Talk to Wilfred');
 document.body.append(ast);
 let A = {}, step = 0, lang = 'en';
-const STEPS = ['lang', 'goal', 'budget', 'city', 'based', 'when', 'name', 'done'];
-const second = () => cur !== 'AED' ? cur : (lang !== 'en' ? 'INR' : null);
+const STEPS = ['goal', 'budget', 'city', 'based', 'when', 'name', 'pref', 'done'];
+const second = () => cur !== 'AED' ? cur : null;
 const opts = (list, key) => '<div class="ast-opts">' + list.map((o, i) => '<button type="button" data-k="' + key + '" data-i="' + i + '">' + o + '</button>').join('') + '</div>';
 const draw = () => {
  const t = T[lang], s = STEPS[step]; let body = '';
- if (s === 'lang') body = '<p class="ast-q">Choose your language · भाषा · ഭാഷ · மொழி · ಭಾಷೆ</p><div class="ast-opts">' + Object.keys(T).map(k => '<button type="button" data-lang="' + k + '" lang="' + k + '">' + T[k].name + '</button>').join('') + '</div>';
  if (s === 'goal') body = '<p class="ast-hi">' + t.hi + '</p><p class="ast-q">' + t.goal + '</p>' + opts(t.goals, 'goal');
  if (s === 'budget') { const sc = second(); body = '<p class="ast-q">' + t.budget + '</p>' + opts(BANDS.map(b => bandText(b, 'AED') + (sc ? ' <small>≈ ' + bandText(b, sc) + '</small>' : '')).concat(t.unsure), 'budget'); }
  if (s === 'city') body = '<p class="ast-q">' + t.city + '</p>' + opts(t.cities, 'city');
  if (s === 'based') body = '<p class="ast-q">' + t.based + '</p>' + opts(t.baseds, 'based');
  if (s === 'when') body = '<p class="ast-q">' + t.when + '</p>' + opts(t.whens, 'when');
+ if (s === 'pref') body = '<p class="ast-q">' + t.pref + '</p><p class="ast-read">' + t.prefNote + '</p>' + opts(t.prefs, 'pref');
  if (s === 'name') body = '<form class="ast-name"><label class="ast-q" for="ast-nm">' + t.nm + '</label><input id="ast-nm" name="nm" autocomplete="name" maxlength="60" value="' + (A.name || '').replace(/"/g, '&quot;') + '"><button type="submit" class="btn solid">' + t.next + '</button></form>';
  if (s === 'done') {
   const reads = [];
@@ -442,13 +438,13 @@ const draw = () => {
   body = '<p class="ast-hi">' + t.done + '</p><a class="btn solid ast-send" target="_blank" rel="noopener" href="' + leadLink() + '">' + t.send + '</a><p class="ast-read">' + t.read + ':</p><ul class="ast-links">' + reads.map(r => '<li><a href="' + R + r[0] + '">' + r[1] + ' →</a></li>').join('') + '</ul>';
  }
  ast.innerHTML = '<div class="ast-head"><div><b>Talk to Wilfred</b><small>UAE Property Advisor · RERA BRN 99506</small></div><button type="button" class="ast-x" aria-label="Close">×</button></div>'
-  + '<div class="ast-body" lang="' + lang + '">' + (step > 0 && s !== 'done' ? '<div class="ast-prog"><i style="width:' + (step / (STEPS.length - 1) * 100) + '%"></i></div>' : '') + body + '</div>'
+  + '<div class="ast-body" lang="' + lang + '">' + (s !== 'done' ? '<div class="ast-prog"><i style="width:' + ((step + 1) / (STEPS.length - 1) * 100) + '%"></i></div>' : '') + body + '</div>'
   + '<div class="ast-foot" lang="' + lang + '">' + (step > 0 ? '<button type="button" class="ast-back">' + (s === 'done' ? t.again : t.back) + '</button>' : '<span></span>') + '<a class="ast-skip" target="_blank" rel="noopener" href="' + waLink('Hi Wilfred, I found you on realtoradvise.com.\nBudget (AED): \nArea / project: \nBased in: \nTimeline: ') + '">' + t.skip + '</a></div>';
 };
 const leadLink = () => {
  const e = T.en, sc = second();
  const bud = A.budget == null ? '' : A.budget === 4 ? e.unsure : bandText(BANDS[A.budget], 'AED') + (sc ? ' (about ' + bandText(BANDS[A.budget], sc) + ')' : '');
- const lines = ['Hi Wilfred, I came from realtoradvise.com.', 'Name: ' + (A.name || ''), 'Looking for: ' + (e.goals[A.goal] || ''), 'Budget: ' + bud, 'City: ' + (e.cities[A.city] || ''), 'Living in: ' + (e.baseds[A.based] || ''), 'Timeline: ' + (e.whens[A.when] || ''), 'Preferred language: ' + ({ en: 'English', hi: 'Hindi', ml: 'Malayalam', ta: 'Tamil', kn: 'Kannada' })[lang]];
+ const lines = ['Hi Wilfred, I came from realtoradvise.com.', 'Name: ' + (A.name || ''), 'Looking for: ' + (e.goals[A.goal] || ''), 'Budget: ' + bud, 'City: ' + (e.cities[A.city] || ''), 'Living in: ' + (e.baseds[A.based] || ''), 'Timeline: ' + (e.whens[A.when] || ''), 'Preferred language to talk in: ' + (e.prefs[A.pref] || 'English')];
  return waLink(lines.join('\n'));
 };
 const openAst = () => { ast.hidden = false; document.body.classList.add('ast-on'); if (!ast.innerHTML) draw(); track('assistant_open', { page_path: location.pathname }); const f = ast.querySelector('button, a'); if (f) f.focus(); };
@@ -457,8 +453,7 @@ ast.addEventListener('click', e => {
  const b = e.target.closest('button, a'); if (!b) return;
  if (b.classList.contains('ast-x')) return closeAst();
  if (b.classList.contains('ast-back')) { if (STEPS[step] === 'done') { A = {}; step = 0; } else step--; return draw(); }
- if (b.classList.contains('ast-send')) { track('generate_lead', { form_name: 'assistant', language: lang, goal: T.en.goals[A.goal], based_in: T.en.baseds[A.based], timeline: T.en.whens[A.when], page_path: location.pathname }); return; }
- if (b.dataset.lang) { lang = b.dataset.lang; store.set('ra_lang', lang); step = 1; return draw(); }
+ if (b.classList.contains('ast-send')) { track('generate_lead', { form_name: 'assistant', language: T.en.prefs[A.pref], goal: T.en.goals[A.goal], based_in: T.en.baseds[A.based], timeline: T.en.whens[A.when], page_path: location.pathname }); return; }
  if (b.dataset.k) { A[b.dataset.k] = +b.dataset.i; step++; return draw(); }
 });
 ast.addEventListener('submit', e => { e.preventDefault(); A.name = (ast.querySelector('#ast-nm').value || '').trim().slice(0, 60); step++; draw(); });
@@ -466,7 +461,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ast.hidde
 fl.addEventListener('click', e => { e.preventDefault(); ast.hidden ? openAst() : closeAst(); });
 fl.setAttribute('aria-label', 'Talk to Wilfred'); fl.setAttribute('aria-haspopup', 'dialog');
 document.querySelectorAll('[data-assistant]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openAst(); }));
-if (T[store.get('ra_lang')]) lang = store.get('ra_lang');
 /* gentle nudge once per visit, after 25 seconds, never over an open panel */
 try { if (!sessionStorage.getItem('ra_nudge')) setTimeout(() => { if (!ast.hidden) return; sessionStorage.setItem('ra_nudge', '1'); const n = document.createElement('button'); n.type = 'button'; n.className = 'ast-nudge'; n.textContent = 'Questions? Talk to Wilfred'; n.addEventListener('click', () => { n.remove(); openAst(); }); document.body.append(n); setTimeout(() => n.remove(), 12000); }, 25000); } catch (e) {}
 }
