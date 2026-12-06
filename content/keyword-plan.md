@@ -12,8 +12,12 @@ Our edge: a RERA-licensed advisor who speaks Malayalam, Hindi, Tamil and Kannada
 - /buy-property-in-dubai-from-india.html: "how to buy property in Dubai from India", "can Indians buy property in Dubai", "NRI buy property Dubai"
 - /dubai-property-buying-costs-calculator.html: "Dubai property buying costs", "DLD fee calculator", "cost of buying property in Dubai"
 - /golden-visa-property-dubai.html: "golden visa through property Dubai", "AED 2 million golden visa", "golden visa eligibility property"
+- /tools.html#payplan: "off-plan payment plan calculator", "Dubai payment plan 60/40", "post-handover payment plan Dubai"
+- /dubai-price-per-sq-ft-service-charge-calculator.html: "Dubai service charges", "service charge calculator Dubai", "price per square foot Dubai"
+- Rule (6 Dec 2026): every post that mentions a cost, payment plan, size or yield ends with one line linking to the matching calculator, e.g. "Work out your own schedule with the free off-plan payment plan calculator."
 
 ## Blog targets (pick unused ones, highest first). Write each as the exact question a buyer types
+PRIORITY NEXT (6 Dec 2026): write 16 (payment plans) and 11 (service charges) first, each linking to its new calculator, then continue with the India / NRI list.
 India / NRI (at least every other post):
 1. TCS on buying property in Dubai from India: how the 20% is claimed back (done: blog/tcs-on-buying-property-in-dubai-from-india.html)
 2. LRS limit for buying property abroad: pooling family limits for one Dubai home
@@ -39,6 +43,7 @@ Off-plan:
 Areas (one per post, verified data only):
 19. Best areas in Dubai to buy for a Golden Visa at AED 2 million
 20. Dubai Hills Estate vs Dubai Creek Harbour for families
+20b. Price per square foot in Dubai: how to compare a unit with recent sales in the building (link the sq ft calculator)
 21. Saadiyat vs Yas Island for Abu Dhabi buyers
 Other nationalities:
 22. Buying property in Dubai from the UK
