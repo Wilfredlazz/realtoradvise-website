@@ -411,14 +411,46 @@ document.querySelectorAll('form[data-wa-form]').forEach(f => f.addEventListener(
 /* "Talk to Wilfred" assistant (6 Dec 2026): tap-to-answer questions in English, then a ready-written WhatsApp lead.
    The last question asks which language the visitor wants to talk in (calls / voice notes). It gives no advice of its own. */
 const T = {
- en: { name: 'English', hi: 'Hi! A few quick questions, then Wilfred continues with you personally on WhatsApp.', goal: 'What are you looking for?', goals: ['A home to live in', 'An investment', 'Golden Visa', 'Selling a property', 'Just some questions'], budget: 'Budget / price range?', unsure: 'Not sure yet', city: 'Which city?', cities: ['Dubai', 'Abu Dhabi', 'Either', 'Not sure'], based: 'Where do you live now?', baseds: ['UAE', 'India', 'Another Gulf country', 'Elsewhere'], when: 'What is your timeline?', whens: ['Within 3 months', '3–6 months', '6–12 months', 'Just exploring'], nm: 'Your name (optional)', next: 'Continue', pref: 'Which language would you like to talk in?', prefs: ['English', 'Malayalam', 'Hindi', 'Tamil', 'Kannada', 'Telugu'], prefNote: 'Wilfred speaks with you personally, on a call or a WhatsApp voice note.', done: 'Thank you! Tap below to send this to Wilfred on WhatsApp. He will get back to you personally.', send: 'Send on WhatsApp', again: 'Start again', back: 'Back', read: 'Worth reading meanwhile', skip: 'Skip and chat on WhatsApp now' },
+ en: { name: 'English', hi: 'Hi! A few quick questions, then Wilfred continues with you personally on WhatsApp.', goal: 'What are you looking for?', goals: ['A home to live in', 'An investment', 'Golden Visa', 'Selling a property', 'Just some questions'], budget: 'Budget / price range?', unsure: 'Not sure yet', city: 'Which city?', cities: ['Dubai', 'Abu Dhabi', 'Either', 'Not sure'], based: 'Where do you live now?', baseds: ['UAE', 'India', 'Another Gulf country', 'Elsewhere'], when: 'What is your timeline?', whens: ['Within 3 months', '3–6 months', '6–12 months', 'Just exploring'], nm: 'Your name (optional)', next: 'Continue', pref: 'Which language would you like to talk in?', prefs: ['English', 'Malayalam', 'Hindi', 'Tamil', 'Kannada', 'Telugu'], prefNote: 'Wilfred speaks with you personally, on a call or a WhatsApp voice note.', day: 'Which day suits you for a call?', slot: 'What time suits you?', slots: ['Morning, 9 AM – 12 PM', 'Afternoon, 12 – 4 PM', 'Evening, 4 – 8 PM', 'Any time'], anyDay: 'Any day this week', done: 'Thank you! Tap below to send this to Wilfred on WhatsApp. He will get back to you personally.', send: 'Send on WhatsApp', again: 'Start again', back: 'Back', read: 'Worth reading meanwhile', skip: 'Skip and chat on WhatsApp now' },
 };
 const BANDS = [[0, 1e6], [1e6, 2e6], [2e6, 5e6], [5e6, 0]];
 const bandText = (b, code, plain) => { const f = n => code === 'AED' ? 'AED ' + (n / 1e6) + 'M' : money(n, code, plain).replace(/\.00 /, ' '); return b[1] === 0 ? (code === 'AED' ? 'AED 5M+' : f(b[0]) + '+') : b[0] === 0 ? (code === 'AED' ? 'Under AED 1M' : '< ' + f(b[1])) : (code === 'AED' ? 'AED ' + b[0] / 1e6 + '–' + b[1] / 1e6 + 'M' : f(b[0]) + ' – ' + f(b[1])); };
+
+/* best time to call: visitor picks a day and slot in their own time zone; the lead shows it in their time and in Dubai time */
+const SLOTH = [[9, 12], [12, 16], [16, 20]];
+const tzName = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
+const gmt = dt => { const o = -dt.getTimezoneOffset(), h = Math.floor(Math.abs(o) / 60), m = Math.abs(o) % 60; return 'GMT' + (o < 0 ? '-' : '+') + h + (m ? ':' + String(m).padStart(2, '0') : ''); };
+const tzLabel = () => { const n = tzName(), city = n.split('/').pop().replace(/_/g, ' '), nice = ({ Calcutta: 'India', Kolkata: 'India', Dubai: 'UAE' })[city] || city; return (n ? nice + ', ' : '') + gmt(new Date()); };
+const callDays = () => {
+ const now = new Date(), out = [];
+ for (let i = 0; i < 4 && out.length < 3; i++) {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+  if (i === 0 && now.getHours() >= 19) continue;
+  const nm = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  out.push({ d, label: (i === 0 ? 'Today, ' : i === 1 ? 'Tomorrow, ' : '') + nm });
+ }
+ out.push({ d: null, label: T.en.anyDay });
+ return out;
+};
+const fmtT = (dt, tz) => dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: tz }).replace(':00', '');
+const fmtD = (dt, tz) => dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz });
+const callLines = () => {
+ if (A.day == null || A.slot == null) return [];
+ const day = (A._days || callDays())[A.day], sl = SLOTH[A.slot], here = tzName() || undefined;
+ const their = 'their time, ' + tzLabel();
+ if (!sl) return ['Best time to call: ' + (day && day.d ? fmtD(day.d, here) + ', any time' : 'any day, any time') + ' (' + their + ')'];
+ if (!day || !day.d) {
+  const ref = new Date(); const a = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate(), sl[0]), b = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate(), sl[1]);
+  return ['Best time to call: any day, ' + T.en.slots[A.slot].split(', ')[1] + ' (' + their + ')', 'In Dubai time: ' + fmtT(a, 'Asia/Dubai') + ' – ' + fmtT(b, 'Asia/Dubai')];
+ }
+ const a = new Date(day.d.getFullYear(), day.d.getMonth(), day.d.getDate(), sl[0]), b = new Date(day.d.getFullYear(), day.d.getMonth(), day.d.getDate(), sl[1]);
+ const dub = fmtD(a, 'Asia/Dubai') + ', ' + fmtT(a, 'Asia/Dubai') + ' – ' + fmtT(b, 'Asia/Dubai');
+ return ['Best time to call: ' + fmtD(a, here) + ', ' + fmtT(a, here) + ' – ' + fmtT(b, here) + ' (' + their + ')', 'In Dubai time: ' + dub];
+};
 const ast = document.createElement('div'); ast.className = 'ast'; ast.hidden = true; ast.setAttribute('role', 'dialog'); ast.setAttribute('aria-label', 'Talk to Wilfred');
 document.body.append(ast);
 let A = {}, step = 0, lang = 'en';
-const STEPS = ['goal', 'budget', 'city', 'based', 'when', 'name', 'pref', 'done'];
+const STEPS = ['goal', 'budget', 'city', 'based', 'when', 'name', 'pref', 'day', 'slot', 'done'];
 const second = () => cur !== 'AED' ? cur : null;
 const opts = (list, key) => '<div class="ast-opts">' + list.map((o, i) => '<button type="button" data-k="' + key + '" data-i="' + i + '">' + o + '</button>').join('') + '</div>';
 const draw = () => {
@@ -428,6 +460,8 @@ const draw = () => {
  if (s === 'city') body = '<p class="ast-q">' + t.city + '</p>' + opts(t.cities, 'city');
  if (s === 'based') body = '<p class="ast-q">' + t.based + '</p>' + opts(t.baseds, 'based');
  if (s === 'when') body = '<p class="ast-q">' + t.when + '</p>' + opts(t.whens, 'when');
+ if (s === 'day') body = '<p class="ast-q">' + t.day + '</p><p class="ast-read">In your local time (' + tzLabel() + ').</p>' + opts(callDays().map(d => d.label), 'day');
+ if (s === 'slot') body = '<p class="ast-q">' + t.slot + '</p><p class="ast-read">In your local time (' + tzLabel() + ').</p>' + opts(t.slots, 'slot');
  if (s === 'pref') body = '<p class="ast-q">' + t.pref + '</p><p class="ast-read">' + t.prefNote + '</p>' + opts(t.prefs, 'pref');
  if (s === 'name') body = '<form class="ast-name"><label class="ast-q" for="ast-nm">' + t.nm + '</label><input id="ast-nm" name="nm" autocomplete="name" maxlength="60" value="' + (A.name || '').replace(/"/g, '&quot;') + '"><button type="submit" class="btn solid">' + t.next + '</button></form>';
  if (s === 'done') {
@@ -444,7 +478,7 @@ const draw = () => {
 const leadLink = () => {
  const e = T.en, sc = second();
  const bud = A.budget == null ? '' : A.budget === 4 ? e.unsure : bandText(BANDS[A.budget], 'AED') + (sc ? ' (about ' + bandText(BANDS[A.budget], sc) + ')' : '');
- const lines = ['Hi Wilfred, I came from realtoradvise.com.', 'Name: ' + (A.name || ''), 'Looking for: ' + (e.goals[A.goal] || ''), 'Budget: ' + bud, 'City: ' + (e.cities[A.city] || ''), 'Living in: ' + (e.baseds[A.based] || ''), 'Timeline: ' + (e.whens[A.when] || ''), 'Preferred language to talk in: ' + (e.prefs[A.pref] || 'English')];
+ const lines = ['Hi Wilfred, I came from realtoradvise.com.', 'Name: ' + (A.name || ''), 'Looking for: ' + (e.goals[A.goal] || ''), 'Budget: ' + bud, 'City: ' + (e.cities[A.city] || ''), 'Living in: ' + (e.baseds[A.based] || ''), 'Timeline: ' + (e.whens[A.when] || ''), 'Preferred language to talk in: ' + (e.prefs[A.pref] || 'English')].concat(callLines());
  return waLink(lines.join('\n'));
 };
 const openAst = () => { ast.hidden = false; document.body.classList.add('ast-on'); if (!ast.innerHTML) draw(); track('assistant_open', { page_path: location.pathname }); const f = ast.querySelector('button, a'); if (f) f.focus(); };
@@ -454,7 +488,7 @@ ast.addEventListener('click', e => {
  if (b.classList.contains('ast-x')) return closeAst();
  if (b.classList.contains('ast-back')) { if (STEPS[step] === 'done') { A = {}; step = 0; } else step--; return draw(); }
  if (b.classList.contains('ast-send')) { track('generate_lead', { form_name: 'assistant', language: T.en.prefs[A.pref], goal: T.en.goals[A.goal], based_in: T.en.baseds[A.based], timeline: T.en.whens[A.when], page_path: location.pathname }); return; }
- if (b.dataset.k) { A[b.dataset.k] = +b.dataset.i; step++; return draw(); }
+ if (b.dataset.k) { if (b.dataset.k === 'day') A._days = callDays(); A[b.dataset.k] = +b.dataset.i; step++; return draw(); }
 });
 ast.addEventListener('submit', e => { e.preventDefault(); A.name = (ast.querySelector('#ast-nm').value || '').trim().slice(0, 60); step++; draw(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ast.hidden) closeAst(); });
