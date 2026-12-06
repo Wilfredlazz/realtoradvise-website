@@ -154,9 +154,12 @@ const loadFx = (i = 0) => { if (i >= fxUrls.length) return; fetch(fxUrls[i]).the
 }).catch(() => loadFx(i + 1)); };
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const mIdx = v => { const m = /^(\d{4})-(\d{2})$/.exec(v || ''); return m ? +m[1] * 12 + (+m[2] - 1) : null; };
-const mVal = i => Math.floor(i / 12) + '-' + String(i % 12 + 1).padStart(2, '0');
-const mTxt = i => MON[i % 12] + ' ' + Math.floor(i / 12);
+const mIdx = v => { const m = /^(\d{4})-(\d{2})/.exec(v || ''); return m ? +m[1] * 12 + (+m[2] - 1) : null; };
+const dDay = v => { const m = /^\d{4}-\d{2}-(\d{2})$/.exec(v || ''); return m ? +m[1] : 1; };
+const dim = i => new Date(Date.UTC(Math.floor(i / 12), i % 12 + 1, 0)).getUTCDate();
+const cDay = (i, d) => Math.min(d || 1, dim(i));
+const mVal = (i, d) => Math.floor(i / 12) + '-' + String(i % 12 + 1).padStart(2, '0') + '-' + String(cDay(i, d)).padStart(2, '0');
+const mTxt = (i, d) => (d ? cDay(i, d) + ' ' : '') + MON[i % 12] + ' ' + Math.floor(i / 12);
 const FREQ = { 1: 'monthly', 3: 'quarterly', 6: 'every 6 months', 12: 'annual' };
 /* calculators */
 const aed = n => money(n, 'AED') + (cur !== 'AED' && n ? ' <span class="fx2">≈ ' + money(n) + '</span>' : '');
@@ -238,15 +241,15 @@ if (calcRuns.length) loadFx();
 /* off-plan payment plan (6 Dec 2026): inputs in AED, results in AED plus the chosen currency */
 function planInit(c) {
  if (c._planReady) return; c._planReady = true;
- const now = new Date(), n0 = now.getFullYear() * 12 + now.getMonth();
+ const now = new Date(), n0 = now.getFullYear() * 12 + now.getMonth(), d0 = now.getDate();
  const st = c.querySelector('#p-start'), ho = c.querySelector('#p-ho');
- if (!st.value) st.value = mVal(n0); if (!ho.value) ho.value = mVal(n0 + 36);
+ if (!st.value) st.value = mVal(n0, d0); if (!ho.value) ho.value = mVal(n0 + 36, 1);
  const box = c.querySelector('#p-bullets');
  const addRow = () => {
   if (box.children.length >= 6) return;
   const s = mIdx(st.value) || n0, h = mIdx(ho.value) || n0 + 36;
   const row = document.createElement('div'); row.className = 'pp-b';
-  row.innerHTML = '<select aria-label="Lump-sum share">' + [5, 10, 15, 20, 25, 30].map(v => '<option value="' + v + '"' + (v === 10 ? ' selected' : '') + '>' + v + '%</option>').join('') + '</select><input type="month" aria-label="Lump-sum month" value="' + mVal(Math.min(s + 12 * (box.children.length + 1), h - 1)) + '"><button type="button" aria-label="Remove this payment">×</button>';
+  row.innerHTML = '<select aria-label="Lump-sum share">' + [5, 10, 15, 20, 25, 30].map(v => '<option value="' + v + '"' + (v === 10 ? ' selected' : '') + '>' + v + '%</option>').join('') + '</select><input type="date" aria-label="Lump-sum date" value="' + mVal(Math.min(s + 12 * (box.children.length + 1), h - 1), dDay(st.value)) + '"><button type="button" aria-label="Remove this payment">×</button>';
   row.querySelector('button').addEventListener('click', () => { row.remove(); c.dispatchEvent(new Event('input')); });
   box.append(row); c.dispatchEvent(new Event('input'));
  };
@@ -255,7 +258,7 @@ function planInit(c) {
   const g = id => c.querySelector('#' + id), sel = id => g(id).options[g(id).selectedIndex].text;
   const L = [];
   if (g('p-name').value.trim()) L.push(['Project', g('p-name').value.trim()]);
-  L.push(['Unit type', sel('p-type')], ['Property price', money(+g('p-price').value || 0, 'AED')], ['DLD registration fee', sel('p-dld')], ['Booking month', mTxt(mIdx(st.value))], ['Handover', mTxt(mIdx(ho.value))]);
+  L.push(['Unit type', sel('p-type')], ['Property price', money(+g('p-price').value || 0, 'AED')], ['DLD registration fee', sel('p-dld')], ['Booking date', mTxt(mIdx(st.value), dDay(st.value))], ['Expected handover', mTxt(mIdx(ho.value), dDay(ho.value))]);
   return L;
  };
 }
@@ -263,41 +266,41 @@ function runPlan(c, set) {
  planInit(c);
  const g = id => c.querySelector('#' + id), num = id => +g(id).value || 0;
  const P = Math.max(0, num('p-price')), book = num('p-book'), dldP = num('p-dld'), con = num('p-con'), cf = num('p-cfreq'), post = num('p-post'), pyrs = num('p-pyrs'), pf = num('p-pfreq');
- const s = mIdx(g('p-start').value), h = mIdx(g('p-ho').value);
- const bullets = [...c.querySelectorAll('.pp-b')].map(r => ({ p: +r.querySelector('select').value, m: mIdx(r.querySelector('input').value) })).filter(b => b.p > 0 && b.m != null);
+ const s = mIdx(g('p-start').value), h = mIdx(g('p-ho').value), sd = dDay(g('p-start').value), hd = dDay(g('p-ho').value);
+ const bullets = [...c.querySelectorAll('.pp-b')].map(r => ({ p: +r.querySelector('select').value, m: mIdx(r.querySelector('input').value), d: dDay(r.querySelector('input').value) })).filter(b => b.p > 0 && b.m != null);
  const bTot = bullets.reduce((a, b) => a + b.p, 0);
  const hoP = 100 - book - con - bTot - post;
  c.querySelector('.pp-postf').hidden = post === 0; g('p-pyrs').disabled = post === 0;
  g('p-hopct').textContent = hoP + '%';
  const warn = g('p-warn'); const W = [];
- if (s == null || h == null) W.push('Choose the booking month and the handover month.');
- else if (h <= s) W.push('The handover month must be after the booking month.');
+ if (s == null || h == null) W.push('Choose the booking date and the expected handover date.');
+ else if (h * 40 + hd <= s * 40 + sd) W.push('The handover date must be after the booking date.');
  if (hoP < 0) W.push('The plan adds up to ' + (100 - hoP) + '%. Lower one of the shares so the total is 100%.');
  if (P < 100000) W.push('Enter the property price in AED.');
  warn.hidden = !W.length; warn.textContent = W.join(' ');
  if (W.length) { set('p-out', '—'); set('p-plan', ''); g('p-dl').innerHTML = ''; document.getElementById('p-rows').innerHTML = ''; c._table = null; return; }
  const rows = [], dld = P * dldP / 100;
- rows.push({ m: s, t: 'Booking' + (dld ? ' + DLD fee (' + dldP + '%)' : ''), p: book, a: P * book / 100, x: dld });
- const cm = []; for (let m = s + cf; m < h; m += cf) cm.push(m);
+ rows.push({ m: s, d: sd, t: 'Booking' + (dld ? ' + DLD fee (' + dldP + '%)' : ''), p: book, a: P * book / 100, x: dld });
+ const cm = []; for (let m = s + cf; m * 40 + sd < h * 40 + hd; m += cf) cm.push(m);
  if (con > 0 && !cm.length) cm.push(Math.max(s, h - 1));
  const cAmt = con > 0 ? P * con / 100 / cm.length : 0;
- if (con > 0) cm.forEach((m, i) => rows.push({ m, t: 'Instalment ' + (i + 1) + ' of ' + cm.length, p: con / cm.length, a: cAmt, x: 0 }));
- bullets.forEach(b => rows.push({ m: b.m, t: 'Lump-sum payment', p: b.p, a: P * b.p / 100, x: 0 }));
- if (hoP > 0) rows.push({ m: h, t: 'On handover', p: hoP, a: P * hoP / 100, x: 0, ho: 1 });
+ if (con > 0) cm.forEach((m, i) => rows.push({ m, d: sd, t: 'Instalment ' + (i + 1) + ' of ' + cm.length, p: con / cm.length, a: cAmt, x: 0 }));
+ bullets.forEach(b => rows.push({ m: b.m, d: b.d, t: 'Lump-sum payment', p: b.p, a: P * b.p / 100, x: 0 }));
+ if (hoP > 0) rows.push({ m: h, d: hd, t: 'On handover', p: hoP, a: P * hoP / 100, x: 0, ho: 1 });
  const pn = post > 0 ? Math.round(pyrs * 12 / pf) : 0, pAmt = pn ? P * post / 100 / pn : 0;
- for (let i = 1; i <= pn; i++) rows.push({ m: h + i * pf, t: 'Post-handover ' + i + ' of ' + pn, p: post / pn, a: pAmt, x: 0 });
- rows.sort((a, b) => a.m - b.m || (a.ho ? 1 : 0) - (b.ho ? 1 : 0));
+ for (let i = 1; i <= pn; i++) rows.push({ m: h + i * pf, d: hd, t: 'Post-handover ' + i + ' of ' + pn, p: post / pn, a: pAmt, x: 0 });
+ rows.sort((a, b) => a.m - b.m || cDay(a.m, a.d) - cDay(b.m, b.d) || (a.ho ? 1 : 0) - (b.ho ? 1 : 0));
  let cum = 0; const fp = v => (+v.toFixed(2)) + '%';
- document.getElementById('p-rows').innerHTML = rows.map(r => { cum += r.p; return '<tr' + (r.ho ? ' class="ho"' : '') + '><td>' + mTxt(r.m) + '</td><td>' + r.t + '</td><td>' + fp(r.p) + '</td><td>' + aed(r.a + r.x) + '</td><td>' + fp(cum) + '</td></tr>'; }).join('');
+ document.getElementById('p-rows').innerHTML = rows.map(r => { cum += r.p; return '<tr' + (r.ho ? ' class="ho"' : '') + '><td>' + mTxt(r.m, r.d) + '</td><td>' + r.t + '</td><td>' + fp(r.p) + '</td><td>' + aed(r.a + r.x) + '</td><td>' + fp(cum) + '</td></tr>'; }).join('');
  document.getElementById('p-sum').textContent = 'See the full payment schedule (' + rows.length + ' payments)';
- c._table = rows.map(r => [mTxt(r.m), r.t, fp(r.p), r.a + r.x]);
+ c._table = rows.map(r => [mTxt(r.m, r.d), r.t, fp(r.p), r.a + r.x]);
  const before = book + con + bTot;
  set('p-out', aed(P * book / 100 + dld));
  set('p-plan', (post ? before + '/' + hoP + '/' + post + ' plan: ' + before + '% before handover, ' + hoP + '% on handover, ' + post + '% after' : before + '/' + hoP + ' plan: ' + before + '% before handover, ' + hoP + '% on handover') + '. ' + (h - s) + ' months to handover.');
  const d = [['Booking amount (' + book + '%)', aed(P * book / 100)], ['DLD registration fee (' + dldP + '%)', aed(dld)]];
  if (con) d.push([cm.length + ' ' + FREQ[cf] + ' instalments (' + con + '% in total), each', aed(cAmt)]);
  if (bTot) d.push([bullets.length + ' lump-sum payment' + (bullets.length > 1 ? 's' : '') + ' (' + bTot + '%)', aed(P * bTot / 100)]);
- d.push(['On handover, ' + mTxt(h) + ' (' + hoP + '%)', aed(P * hoP / 100)]);
+ d.push(['On handover, ' + mTxt(h, hd) + ' (' + hoP + '%)', aed(P * hoP / 100)]);
  if (pn) d.push([pn + ' ' + FREQ[pf] + ' post-handover payments (' + post + '%), each', aed(pAmt)]);
  d.push(['Paid by handover, incl. DLD', aed(P * (before + hoP) / 100 + dld)], ['Total cost incl. DLD', aed(P + dld)]);
  g('p-dl').innerHTML = d.map(x => '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>').join('');
