@@ -305,3 +305,38 @@ img.sm.sm-in{transform:none;filter:none;transition:opacity .9s,transform 1.4s cu
 .guides-band .card::after{content:"→";position:absolute;right:22px;bottom:18px;font-size:22px;color:var(--gold);transition:transform .25s}
 .guides-band .card:hover{transform:translateY(-4px);border-color:var(--gold)}
 .guides-band .card:hover::after{transform:translateX(4px)}
+
+/* currency picker, calculator actions (6 Dec 2026) */
+.cur-bar{display:flex;margin-bottom:-4px}
+.cur-bar label{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:10px;white-space:nowrap;flex-wrap:wrap}
+.cur-pick{background:var(--bg2);color:var(--ink);border:1px solid var(--line);padding:6px 10px;font:inherit;font-size:.85rem;border-radius:2px;max-width:220px}
+.fx-note{font-size:.76rem;color:#d9c3b0;margin:0;line-height:1.5}
+.calc-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.calc-acts .btn{font-size:.85rem;padding:10px 16px;cursor:pointer}
+/* Talk to Wilfred assistant */
+.ast{position:fixed;right:18px;bottom:86px;z-index:40;width:min(380px,calc(100vw - 28px));max-height:min(620px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.6);animation:astIn .22s ease-out}
+.ast[hidden]{display:none}
+@keyframes astIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ast-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(160deg,#3d1220,var(--wine))}
+.ast-head b{font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--champ);display:block}
+.ast-head small{color:#e2cfc0;font-size:.72rem}
+.ast-x{background:none;border:0;color:var(--champ);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px}
+.ast-body{padding:16px;overflow:auto;flex:1}
+.ast-prog{height:3px;background:var(--line);margin-bottom:14px}.ast-prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.ast-hi{color:var(--ink);margin:0 0 12px;font-size:.95rem}
+.ast-q{display:block;color:var(--champ);font-weight:500;margin:0 0 10px}
+.ast-opts{display:grid;gap:8px}
+.ast-opts button{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:11px 14px;font:inherit;font-size:.92rem;cursor:pointer;transition:border-color .15s,background .15s}
+.ast-opts button:hover,.ast-opts button:focus-visible{border-color:var(--gold);background:#221d19}
+.ast-opts small{color:var(--muted);margin-left:4px}
+.ast-name{display:grid;gap:10px}
+.ast-name input{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:11px 12px;font:inherit}
+.ast-send{display:block;text-align:center;margin:4px 0 14px}
+.ast-read{color:var(--muted);font-size:.85rem;margin:0 0 6px}
+.ast-links{margin:0;padding-left:18px;font-size:.9rem}
+.ast-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);font-size:.8rem}
+.ast-back{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;padding:4px 0}
+.ast-skip{color:var(--gold)}
+.ast-nudge{position:fixed;right:84px;bottom:30px;z-index:31;background:var(--champ);color:#1a1410;border:0;padding:9px 14px;font:inherit;font-size:.85rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:astIn .3s ease-out}
+@media(max-width:600px){.ast{right:14px;bottom:76px}.ast-nudge{right:74px;bottom:24px}}
+@media(prefers-reduced-motion:reduce){.ast,.ast-nudge{animation:none}}

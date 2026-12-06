@@ -106,8 +106,55 @@ document.querySelectorAll('form[data-wa-form]').forEach(f => f.addEventListener(
  try { window.open(url, '_blank', 'noopener'); } catch (err) {}
 }));
 
+/* currency picker (6 Dec 2026): amounts are worked out in AED, then shown in the visitor's currency.
+   USD, SAR, QAR, OMR and BHD use their fixed pegs; the others use a daily rate, with built-in rates as a fallback. */
+const CUR = {
+ AED: { s: 'AED ', n: 'UAE dirham', r: 1 },
+ INR: { s: '₹', n: 'Indian rupee', r: 25.3155 },
+ USD: { s: 'US$', n: 'US dollar', r: 1 / 3.6725, peg: 1 },
+ GBP: { s: '£', n: 'British pound', r: 0.207836 },
+ EUR: { s: '€', n: 'Euro', r: 0.248716 },
+ SAR: { s: 'SAR ', n: 'Saudi riyal', r: 3.75 / 3.6725, peg: 1 },
+ QAR: { s: 'QAR ', n: 'Qatari riyal', r: 3.64 / 3.6725, peg: 1 },
+ KWD: { s: 'KWD ', n: 'Kuwaiti dinar', r: 0.0850564 },
+ OMR: { s: 'OMR ', n: 'Omani rial', r: 0.3845 / 3.6725, peg: 1 },
+ BHD: { s: 'BHD ', n: 'Bahraini dinar', r: 0.376 / 3.6725, peg: 1 },
+ SGD: { s: 'S$', n: 'Singapore dollar', r: 0.351347 },
+ CAD: { s: 'C$', n: 'Canadian dollar', r: 0.388373 },
+ AUD: { s: 'A$', n: 'Australian dollar', r: 0.409336 }
+};
+let fxDate = '29 Nov 2026';
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const guessCur = () => {
+ let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+ const m = { 'Asia/Kolkata': 'INR', 'Asia/Calcutta': 'INR', 'Asia/Riyadh': 'SAR', 'Asia/Qatar': 'QAR', 'Asia/Kuwait': 'KWD', 'Asia/Muscat': 'OMR', 'Asia/Bahrain': 'BHD', 'Europe/London': 'GBP', 'Asia/Singapore': 'SGD', 'America/Toronto': 'CAD', 'America/Vancouver': 'CAD', 'America/Edmonton': 'CAD', 'America/Winnipeg': 'CAD', 'America/Halifax': 'CAD' };
+ if (m[tz]) return m[tz];
+ if (tz.startsWith('Australia/')) return 'AUD';
+ if (tz.startsWith('America/')) return 'USD';
+ if (tz.startsWith('Europe/')) return 'EUR';
+ return 'AED';
+};
+let cur = CUR[store.get('ra_cur')] ? store.get('ra_cur') : guessCur();
+const money = (n, code, plain) => {
+ code = code || cur; const c = CUR[code]; const v = n * c.r; const sym = plain ? code + ' ' : c.s;
+ if (code === 'INR' && Math.abs(v) >= 1e5) { const cr = Math.abs(v) >= 1e7; return sym + (v / (cr ? 1e7 : 1e5)).toFixed(2) + (cr ? ' crore' : ' lakh'); }
+ if (code === 'INR') return sym + Math.round(v).toLocaleString('en-IN');
+ return sym + Math.round(v).toLocaleString('en-US');
+};
+const calcRuns = [];
+const fxNote = () => cur === 'AED' ? 'Amounts in UAE dirhams (AED). Government and bank fees are paid in AED.'
+ : 'Shown in ' + CUR[cur].n + 's at ' + (CUR[cur].peg ? 'the fixed rate' : 'an indicative rate (' + fxDate + ')') + ': AED 1 = ' + cur + ' ' + CUR[cur].r.toFixed(cur === 'INR' ? 2 : 4) + '. Fees are paid in AED.';
+const setCur = code => { cur = code; store.set('ra_cur', code); document.querySelectorAll('select.cur-pick').forEach(s => s.value = code); calcRuns.forEach(f => f()); track('currency_change', { currency: code }); };
+const fxUrls = ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/aed.json', 'https://latest.currency-api.pages.dev/v1/currencies/aed.json'];
+const loadFx = (i = 0) => { if (i >= fxUrls.length) return; fetch(fxUrls[i]).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+ const r = d && d.aed; if (!r) throw 0;
+ Object.keys(CUR).forEach(k => { const x = r[k.toLowerCase()]; if (!CUR[k].peg && k !== 'AED' && x > 0) CUR[k].r = x; });
+ if (d.date) { const dt = new Date(d.date + 'T00:00:00Z'); if (!isNaN(dt)) fxDate = dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
+ calcRuns.forEach(f => f());
+}).catch(() => loadFx(i + 1)); };
+
 /* calculators */
-const aed = n => 'AED ' + Math.round(n).toLocaleString('en-US');
+const aed = n => money(n);
 const pct = n => (isFinite(n) ? n.toFixed(1) : '0.0') + '%';
 document.querySelectorAll('.calc').forEach(c => {
  const ins = [...c.querySelectorAll('input[type=range]')];
@@ -148,8 +195,81 @@ document.querySelectorAll('.calc').forEach(c => {
    else { set('g-out', 'Below the visa thresholds'); set('g-note', 'Joint owners need a share of at least AED 400,000 for the 2-year investor visa, and AED 2 million for the Golden Visa.'); }
   }
  };
+ // currency picker, rate note, PDF download and "check it with Wilfred" button
+ const inBox = c.querySelector('.in'), outBox = c.querySelector('.out');
+ if (inBox && outBox) {
+  const bar = document.createElement('div'); bar.className = 'cur-bar';
+  bar.innerHTML = '<label>Show amounts in <select class="cur-pick" aria-label="Currency">' + Object.keys(CUR).map(k => '<option value="' + k + '">' + k + ' · ' + CUR[k].n + '</option>').join('') + '</select></label>';
+  inBox.prepend(bar);
+  const sel = bar.querySelector('select'); sel.value = cur; sel.addEventListener('change', () => setCur(sel.value));
+  const note = document.createElement('p'); note.className = 'fx-note'; outBox.append(note);
+  const acts = document.createElement('div'); acts.className = 'calc-acts';
+  acts.innerHTML = '<button type="button" class="btn solid pdf-btn">Download as PDF</button><a class="btn ghost wa-check" target="_blank" rel="noopener">Get Wilfred to check this</a>';
+  outBox.append(acts);
+  acts.querySelector('.pdf-btn').addEventListener('click', () => makePdf(c));
+  const wa = acts.querySelector('.wa-check');
+  const refreshWa = () => { wa.href = waLink('Hi Wilfred, I used the ' + calcTitle(c).toLowerCase() + ' on realtoradvise.com.\n' + calcLines(c).map(l => l[0] + ': ' + l[1]).join('\n') + '\nPlease check this for me.\nName: \nBased in: \nTimeline: '); };
+  const run2 = () => { run(); note.textContent = fxNote(); refreshWa(); };
+  ins.forEach(i => i.addEventListener('input', refreshWa));
+  calcRuns.push(run2);
+ }
  ins.forEach(i => i.addEventListener('input', run)); run();
+ if (inBox && outBox) { calcRuns[calcRuns.length - 1](); }
 });
+if (calcRuns.length) loadFx();
+
+/* calculator summary, used by the PDF and the WhatsApp message */
+function calcTitle(c) { return ({ mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Buying costs calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
+function calcLines(c) {
+ const t = el => (el ? el.textContent : '').replace(/\s+/g, ' ').trim();
+ const L = [];
+ c.querySelectorAll('.slider').forEach(s => L.push([t(s.querySelector('label')), t(s.querySelector('output'))]));
+ const head = c.querySelector('.out > span'), big = c.querySelector('.out .big');
+ const extra = c.querySelector('.out .note'), pctNote = extra && /-pct$/.test(extra.id);
+ if (head && big) L.push([t(head), t(big) + (pctNote && t(extra) ? ' (' + t(extra) + ')' : '')]);
+ c.querySelectorAll('.out dl dt').forEach(dt => L.push([t(dt), t(dt.nextElementSibling)]));
+ if (extra && !pctNote && t(extra)) L.push(['What this means', t(extra)]);
+ return L.filter(l => l[0] && l[1]);
+}
+function makePdf(c) {
+ const go = () => {
+  const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+  const safe = s => String(s).replace(/US\$/g, 'USD ').replace(/S\$/g, 'SGD ').replace(/C\$/g, 'CAD ').replace(/A\$/g, 'AUD ').replace(/₹/g, 'INR ').replace(/£/g, 'GBP ').replace(/€/g, 'EUR ').replace(/[—–]/g, '-').replace(/[^\x20-\x7E]/g, '');
+  const W = 595, M = 48; let y = 0;
+  doc.setFillColor(91, 26, 42); doc.rect(0, 0, W, 96, 'F');
+  doc.setTextColor(230, 211, 173); doc.setFont('times', 'normal'); doc.setFontSize(24); doc.text('Realtor Advise', M, 46);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text('Wilfred Panakkal  |  UAE Property Advisor  |  Lovino  |  RERA BRN 99506', M, 68);
+  y = 136; doc.setTextColor(26, 20, 16); doc.setFont('times', 'normal'); doc.setFontSize(20); doc.text(calcTitle(c), M, y);
+  y += 18; doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110, 100, 90);
+  doc.text('Prepared on www.realtoradvise.com on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, y);
+  y += 28;
+  calcLines(c).forEach(([k, v], i) => {
+   const kl = doc.splitTextToSize(safe(k), 300), vl = doc.splitTextToSize(safe(v), W - M * 2 - 320);
+   const h = Math.max(kl.length, vl.length) * 13 + 10;
+   if (y + h > 740) { doc.addPage(); y = 60; }
+   if (i % 2 === 0) { doc.setFillColor(246, 241, 232); doc.rect(M - 8, y - 12, W - M * 2 + 16, h, 'F'); }
+   doc.setFontSize(10.5); doc.setTextColor(60, 52, 45); doc.setFont('helvetica', 'normal'); doc.text(kl, M, y);
+   doc.setTextColor(26, 20, 16); doc.setFont('helvetica', 'bold'); doc.text(vl, W - M, y, { align: 'right' });
+   y += h;
+  });
+  y += 14; doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110, 100, 90);
+  doc.text(doc.splitTextToSize(safe(fxNote() + ' These are estimates for guidance only, not financial advice. Wilfred confirms the exact figures for any property you are considering.'), W - M * 2), M, y);
+  y += 52; if (y > 700) { doc.addPage(); y = 80; }
+  doc.setFillColor(26, 20, 16); doc.rect(M - 8, y - 16, W - M * 2 + 16, 74, 'F');
+  doc.setTextColor(230, 211, 173); doc.setFont('times', 'normal'); doc.setFontSize(14); doc.text('Free consultation with Wilfred', M + 6, y + 6);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(243, 236, 224);
+  doc.textWithLink('WhatsApp +971 56 881 9090', M + 6, y + 26, { url: 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Wilfred, I have your ' + calcTitle(c).toLowerCase() + ' PDF and would like a free consultation.') });
+  doc.textWithLink('www.realtoradvise.com', M + 6, y + 42, { url: 'https://www.realtoradvise.com' });
+  doc.text('English, Hindi, Malayalam, Tamil, Kannada', W - M - 6, y + 26, { align: 'right' });
+  doc.text('wilfred@lovinorealestate.com', W - M - 6, y + 42, { align: 'right' });
+  doc.save('realtoradvise-' + (c.dataset.calc || 'calculator') + '.pdf');
+  track('pdf_download', { calculator: c.dataset.calc, currency: cur, page_path: location.pathname });
+ };
+ if (window.jspdf) return go();
+ const s = document.createElement('script'); s.src = R + 'js/vendor/jspdf.umd.min.js'; s.onload = go;
+ s.onerror = () => alert('The PDF could not be prepared. Please check your connection and try again.');
+ document.head.append(s);
+}
 
 /* gallery arrows */
 document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {
@@ -161,13 +281,75 @@ document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', (
 document.addEventListener('click', e => {
  const o = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="mailto:"]');
  if (o) track(o.href.startsWith('tel:') ? 'phone_click' : 'email_click', { page_path: location.pathname });
- const a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+ const a = e.target.closest && e.target.closest('a[href*="wa.me/"]:not(.wa-float)');
  if (a) track('whatsapp_click', { link_text: (a.textContent || 'floating button').trim().slice(0, 60), page_path: location.pathname });
 });
 document.querySelectorAll('form[data-wa-form]').forEach(f => f.addEventListener('submit', () => {
  const g = n => (f.elements[n] && f.elements[n].value) || '';
  track('generate_lead', { form_name: f.dataset.waForm, budget: g('Budget'), based_in: g('Based in'), timeline: g('Timeline'), page_path: location.pathname });
 }));
+
+/* "Talk to Wilfred" assistant (6 Dec 2026): tap-to-answer questions in 5 languages, then a ready-written WhatsApp lead.
+   It gives no advice of its own; Wilfred answers personally. The WhatsApp summary is always in English. */
+const T = {
+ en: { name: 'English', hi: 'Hi! A few quick questions, then Wilfred continues with you personally on WhatsApp.', goal: 'What are you looking for?', goals: ['A home to live in', 'An investment', 'Golden Visa', 'Selling a property', 'Just some questions'], budget: 'Budget / price range?', unsure: 'Not sure yet', city: 'Which city?', cities: ['Dubai', 'Abu Dhabi', 'Either', 'Not sure'], based: 'Where do you live now?', baseds: ['UAE', 'India', 'Another Gulf country', 'Elsewhere'], when: 'What is your timeline?', whens: ['Within 3 months', '3–6 months', '6–12 months', 'Just exploring'], nm: 'Your name (optional)', next: 'Continue', done: 'Thank you! Tap below to send this to Wilfred on WhatsApp. He replies personally, in your language.', send: 'Send on WhatsApp', again: 'Start again', back: 'Back', read: 'Worth reading meanwhile', skip: 'Skip and chat on WhatsApp now' },
+ hi: { name: 'हिंदी', hi: 'नमस्ते! कुछ आसान सवाल, फिर विल्फ्रेड WhatsApp पर आपसे खुद बात करेंगे।', goal: 'आप क्या ढूंढ रहे हैं?', goals: ['रहने के लिए घर', 'निवेश', 'गोल्डन वीज़ा', 'प्रॉपर्टी बेचना', 'बस कुछ सवाल'], budget: 'बजट / कीमत की सीमा?', unsure: 'अभी तय नहीं', city: 'कौन सा शहर?', cities: ['दुबई', 'अबू धाबी', 'कोई भी', 'अभी तय नहीं'], based: 'आप अभी कहाँ रहते हैं?', baseds: ['यूएई', 'भारत', 'दूसरा खाड़ी देश', 'कहीं और'], when: 'आपकी समय-सीमा क्या है?', whens: ['3 महीने के अंदर', '3–6 महीने', '6–12 महीने', 'अभी सिर्फ़ देख रहे हैं'], nm: 'आपका नाम (वैकल्पिक)', next: 'आगे बढ़ें', done: 'धन्यवाद! नीचे टैप करके यह जानकारी विल्फ्रेड को WhatsApp पर भेजें। वह आपको खुद आपकी भाषा में जवाब देंगे।', send: 'WhatsApp पर भेजें', again: 'फिर से शुरू करें', back: 'पीछे', read: 'इस बीच पढ़ने के लिए', skip: 'सीधे WhatsApp पर बात करें' },
+ ml: { name: 'മലയാളം', hi: 'നമസ്കാരം! കുറച്ച് ലളിതമായ ചോദ്യങ്ങൾ, ശേഷം വിൽഫ്രഡ് WhatsApp-ൽ നേരിട്ട് നിങ്ങളോട് സംസാരിക്കും.', goal: 'നിങ്ങൾ എന്താണ് അന്വേഷിക്കുന്നത്?', goals: ['താമസിക്കാൻ ഒരു വീട്', 'നിക്ഷേപം', 'ഗോൾഡൻ വിസ', 'പ്രോപ്പർട്ടി വിൽക്കാൻ', 'ചില സംശയങ്ങൾ മാത്രം'], budget: 'ബജറ്റ് / വില പരിധി?', unsure: 'ഇതുവരെ തീരുമാനിച്ചിട്ടില്ല', city: 'ഏത് നഗരം?', cities: ['ദുബായ്', 'അബുദാബി', 'ഏതായാലും മതി', 'ഉറപ്പില്ല'], based: 'ഇപ്പോൾ എവിടെയാണ് താമസം?', baseds: ['യുഎഇ', 'ഇന്ത്യ', 'മറ്റൊരു ഗൾഫ് രാജ്യം', 'മറ്റെവിടെയെങ്കിലും'], when: 'എപ്പോഴേക്കാണ് പ്ലാൻ?', whens: ['3 മാസത്തിനുള്ളിൽ', '3–6 മാസം', '6–12 മാസം', 'ഇപ്പോൾ നോക്കുന്നതേയുള്ളൂ'], nm: 'നിങ്ങളുടെ പേര് (നിർബന്ധമില്ല)', next: 'തുടരുക', done: 'നന്ദി! താഴെ ടാപ്പ് ചെയ്ത് ഈ വിവരങ്ങൾ WhatsApp-ൽ വിൽഫ്രഡിന് അയക്കൂ. അദ്ദേഹം നിങ്ങളുടെ ഭാഷയിൽ നേരിട്ട് മറുപടി നൽകും.', send: 'WhatsApp-ൽ അയക്കുക', again: 'വീണ്ടും തുടങ്ങുക', back: 'പിന്നോട്ട്', read: 'അതിനിടയിൽ വായിക്കാൻ', skip: 'നേരിട്ട് WhatsApp-ൽ സംസാരിക്കുക' },
+ ta: { name: 'தமிழ்', hi: 'வணக்கம்! சில எளிய கேள்விகள், பிறகு வில்ஃப்ரெட் WhatsApp-இல் உங்களுடன் நேரடியாகப் பேசுவார்.', goal: 'நீங்கள் எதைத் தேடுகிறீர்கள்?', goals: ['குடியிருக்க ஒரு வீடு', 'முதலீடு', 'கோல்டன் விசா', 'சொத்தை விற்க', 'சில கேள்விகள் மட்டும்'], budget: 'பட்ஜெட் / விலை வரம்பு?', unsure: 'இன்னும் முடிவு செய்யவில்லை', city: 'எந்த நகரம்?', cities: ['துபாய்', 'அபுதாபி', 'எதுவானாலும் சரி', 'உறுதியாகத் தெரியவில்லை'], based: 'இப்போது எங்கே வசிக்கிறீர்கள்?', baseds: ['ஐக்கிய அரபு அமீரகம்', 'இந்தியா', 'வேறு வளைகுடா நாடு', 'வேறு எங்காவது'], when: 'உங்கள் காலக்கெடு என்ன?', whens: ['3 மாதங்களுக்குள்', '3–6 மாதங்கள்', '6–12 மாதங்கள்', 'இப்போது பார்த்துக்கொண்டிருக்கிறேன்'], nm: 'உங்கள் பெயர் (விருப்பம்)', next: 'தொடரவும்', done: 'நன்றி! கீழே தட்டி இந்த விவரங்களை WhatsApp-இல் வில்ஃப்ரெட்டுக்கு அனுப்புங்கள். அவர் உங்கள் மொழியிலேயே நேரடியாகப் பதில் அளிப்பார்.', send: 'WhatsApp-இல் அனுப்பு', again: 'மீண்டும் தொடங்கு', back: 'பின்செல்', read: 'இதற்கிடையில் படிக்க', skip: 'நேரடியாக WhatsApp-இல் பேசுங்கள்' },
+ kn: { name: 'ಕನ್ನಡ', hi: 'ನಮಸ್ಕಾರ! ಕೆಲವು ಸರಳ ಪ್ರಶ್ನೆಗಳು, ನಂತರ ವಿಲ್‌ಫ್ರೆಡ್ WhatsApp‌ನಲ್ಲಿ ನಿಮ್ಮೊಂದಿಗೆ ನೇರವಾಗಿ ಮಾತನಾಡುತ್ತಾರೆ.', goal: 'ನೀವು ಏನನ್ನು ಹುಡುಕುತ್ತಿದ್ದೀರಿ?', goals: ['ವಾಸಿಸಲು ಮನೆ', 'ಹೂಡಿಕೆ', 'ಗೋಲ್ಡನ್ ವೀಸಾ', 'ಆಸ್ತಿ ಮಾರಾಟ', 'ಕೆಲವು ಪ್ರಶ್ನೆಗಳು ಮಾತ್ರ'], budget: 'ಬಜೆಟ್ / ಬೆಲೆ ಶ್ರೇಣಿ?', unsure: 'ಇನ್ನೂ ನಿರ್ಧರಿಸಿಲ್ಲ', city: 'ಯಾವ ನಗರ?', cities: ['ದುಬೈ', 'ಅಬುಧಾಬಿ', 'ಯಾವುದಾದರೂ ಸರಿ', 'ಖಚಿತವಿಲ್ಲ'], based: 'ನೀವು ಈಗ ಎಲ್ಲಿ ವಾಸಿಸುತ್ತಿದ್ದೀರಿ?', baseds: ['ಯುಎಇ', 'ಭಾರತ', 'ಇನ್ನೊಂದು ಗಲ್ಫ್ ದೇಶ', 'ಬೇರೆಡೆ'], when: 'ನಿಮ್ಮ ಸಮಯಮಿತಿ ಏನು?', whens: ['3 ತಿಂಗಳೊಳಗೆ', '3–6 ತಿಂಗಳು', '6–12 ತಿಂಗಳು', 'ಈಗ ಸುಮ್ಮನೆ ನೋಡುತ್ತಿದ್ದೇನೆ'], nm: 'ನಿಮ್ಮ ಹೆಸರು (ಐಚ್ಛಿಕ)', next: 'ಮುಂದುವರಿಸಿ', done: 'ಧನ್ಯವಾದಗಳು! ಕೆಳಗೆ ಟ್ಯಾಪ್ ಮಾಡಿ ಈ ವಿವರಗಳನ್ನು WhatsApp‌ನಲ್ಲಿ ವಿಲ್‌ಫ್ರೆಡ್‌ಗೆ ಕಳುಹಿಸಿ. ಅವರು ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲೇ ನೇರವಾಗಿ ಉತ್ತರಿಸುತ್ತಾರೆ.', send: 'WhatsApp‌ನಲ್ಲಿ ಕಳುಹಿಸಿ', again: 'ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ', back: 'ಹಿಂದೆ', read: 'ಈ ಮಧ್ಯೆ ಓದಲು', skip: 'ನೇರವಾಗಿ WhatsApp‌ನಲ್ಲಿ ಮಾತನಾಡಿ' }
+};
+const BANDS = [[0, 1e6], [1e6, 2e6], [2e6, 5e6], [5e6, 0]];
+const bandText = (b, code, plain) => { const f = n => code === 'AED' ? 'AED ' + (n / 1e6) + 'M' : money(n, code, plain).replace(/\.00 /, ' '); return b[1] === 0 ? (code === 'AED' ? 'AED 5M+' : f(b[0]) + '+') : b[0] === 0 ? (code === 'AED' ? 'Under AED 1M' : '< ' + f(b[1])) : (code === 'AED' ? 'AED ' + b[0] / 1e6 + '–' + b[1] / 1e6 + 'M' : f(b[0]) + ' – ' + f(b[1])); };
+const ast = document.createElement('div'); ast.className = 'ast'; ast.hidden = true; ast.setAttribute('role', 'dialog'); ast.setAttribute('aria-label', 'Talk to Wilfred');
+document.body.append(ast);
+let A = {}, step = 0, lang = 'en';
+const STEPS = ['lang', 'goal', 'budget', 'city', 'based', 'when', 'name', 'done'];
+const second = () => cur !== 'AED' ? cur : (lang !== 'en' ? 'INR' : null);
+const opts = (list, key) => '<div class="ast-opts">' + list.map((o, i) => '<button type="button" data-k="' + key + '" data-i="' + i + '">' + o + '</button>').join('') + '</div>';
+const draw = () => {
+ const t = T[lang], s = STEPS[step]; let body = '';
+ if (s === 'lang') body = '<p class="ast-q">Choose your language · भाषा · ഭാഷ · மொழி · ಭಾಷೆ</p><div class="ast-opts">' + Object.keys(T).map(k => '<button type="button" data-lang="' + k + '" lang="' + k + '">' + T[k].name + '</button>').join('') + '</div>';
+ if (s === 'goal') body = '<p class="ast-hi">' + t.hi + '</p><p class="ast-q">' + t.goal + '</p>' + opts(t.goals, 'goal');
+ if (s === 'budget') { const sc = second(); body = '<p class="ast-q">' + t.budget + '</p>' + opts(BANDS.map(b => bandText(b, 'AED') + (sc ? ' <small>≈ ' + bandText(b, sc) + '</small>' : '')).concat(t.unsure), 'budget'); }
+ if (s === 'city') body = '<p class="ast-q">' + t.city + '</p>' + opts(t.cities, 'city');
+ if (s === 'based') body = '<p class="ast-q">' + t.based + '</p>' + opts(t.baseds, 'based');
+ if (s === 'when') body = '<p class="ast-q">' + t.when + '</p>' + opts(t.whens, 'when');
+ if (s === 'name') body = '<form class="ast-name"><label class="ast-q" for="ast-nm">' + t.nm + '</label><input id="ast-nm" name="nm" autocomplete="name" maxlength="60" value="' + (A.name || '').replace(/"/g, '&quot;') + '"><button type="submit" class="btn solid">' + t.next + '</button></form>';
+ if (s === 'done') {
+  const reads = [];
+  if (A.based === 1) reads.push(['buy-property-in-dubai-from-india.html', 'Buy in Dubai from India']);
+  if (A.goal === 2 || A.budget === 2 || A.budget === 3) reads.push(['golden-visa-property-dubai.html', 'Golden Visa through property']);
+  reads.push(['dubai-property-buying-costs-calculator.html', 'Buying costs calculator']);
+  body = '<p class="ast-hi">' + t.done + '</p><a class="btn solid ast-send" target="_blank" rel="noopener" href="' + leadLink() + '">' + t.send + '</a><p class="ast-read">' + t.read + ':</p><ul class="ast-links">' + reads.map(r => '<li><a href="' + R + r[0] + '">' + r[1] + ' →</a></li>').join('') + '</ul>';
+ }
+ ast.innerHTML = '<div class="ast-head"><div><b>Talk to Wilfred</b><small>UAE Property Advisor · RERA BRN 99506</small></div><button type="button" class="ast-x" aria-label="Close">×</button></div>'
+  + '<div class="ast-body" lang="' + lang + '">' + (step > 0 && s !== 'done' ? '<div class="ast-prog"><i style="width:' + (step / (STEPS.length - 1) * 100) + '%"></i></div>' : '') + body + '</div>'
+  + '<div class="ast-foot" lang="' + lang + '">' + (step > 0 ? '<button type="button" class="ast-back">' + (s === 'done' ? t.again : t.back) + '</button>' : '<span></span>') + '<a class="ast-skip" target="_blank" rel="noopener" href="' + waLink('Hi Wilfred, I found you on realtoradvise.com.\nBudget (AED): \nArea / project: \nBased in: \nTimeline: ') + '">' + t.skip + '</a></div>';
+};
+const leadLink = () => {
+ const e = T.en, sc = second();
+ const bud = A.budget == null ? '' : A.budget === 4 ? e.unsure : bandText(BANDS[A.budget], 'AED') + (sc ? ' (about ' + bandText(BANDS[A.budget], sc) + ')' : '');
+ const lines = ['Hi Wilfred, I came from realtoradvise.com.', 'Name: ' + (A.name || ''), 'Looking for: ' + (e.goals[A.goal] || ''), 'Budget: ' + bud, 'City: ' + (e.cities[A.city] || ''), 'Living in: ' + (e.baseds[A.based] || ''), 'Timeline: ' + (e.whens[A.when] || ''), 'Preferred language: ' + ({ en: 'English', hi: 'Hindi', ml: 'Malayalam', ta: 'Tamil', kn: 'Kannada' })[lang]];
+ return waLink(lines.join('\n'));
+};
+const openAst = () => { ast.hidden = false; document.body.classList.add('ast-on'); if (!ast.innerHTML) draw(); track('assistant_open', { page_path: location.pathname }); const f = ast.querySelector('button, a'); if (f) f.focus(); };
+const closeAst = () => { ast.hidden = true; document.body.classList.remove('ast-on'); fl.focus(); };
+ast.addEventListener('click', e => {
+ const b = e.target.closest('button, a'); if (!b) return;
+ if (b.classList.contains('ast-x')) return closeAst();
+ if (b.classList.contains('ast-back')) { if (STEPS[step] === 'done') { A = {}; step = 0; } else step--; return draw(); }
+ if (b.classList.contains('ast-send')) { track('generate_lead', { form_name: 'assistant', language: lang, goal: T.en.goals[A.goal], based_in: T.en.baseds[A.based], timeline: T.en.whens[A.when], page_path: location.pathname }); return; }
+ if (b.dataset.lang) { lang = b.dataset.lang; store.set('ra_lang', lang); step = 1; return draw(); }
+ if (b.dataset.k) { A[b.dataset.k] = +b.dataset.i; step++; return draw(); }
+});
+ast.addEventListener('submit', e => { e.preventDefault(); A.name = (ast.querySelector('#ast-nm').value || '').trim().slice(0, 60); step++; draw(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ast.hidden) closeAst(); });
+fl.addEventListener('click', e => { e.preventDefault(); ast.hidden ? openAst() : closeAst(); });
+fl.setAttribute('aria-label', 'Talk to Wilfred'); fl.setAttribute('aria-haspopup', 'dialog');
+document.querySelectorAll('[data-assistant]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openAst(); }));
+if (T[store.get('ra_lang')]) lang = store.get('ra_lang');
+/* gentle nudge once per visit, after 25 seconds, never over an open panel */
+try { if (!sessionStorage.getItem('ra_nudge')) setTimeout(() => { if (!ast.hidden) return; sessionStorage.setItem('ra_nudge', '1'); const n = document.createElement('button'); n.type = 'button'; n.className = 'ast-nudge'; n.textContent = 'Questions? Talk to Wilfred'; n.addEventListener('click', () => { n.remove(); openAst(); }); document.body.append(n); setTimeout(() => n.remove(), 12000); }, 25000); } catch (e) {}
 }
 
 /* scroll moments (4 Dec 2026): progress bar, header shadow, staggered reveals, hero parallax, count-up stats */
