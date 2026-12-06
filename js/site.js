@@ -216,6 +216,21 @@ document.querySelectorAll('.calc').forEach(c => {
  ins.forEach(i => i.addEventListener('input', run)); run();
  if (inBox && outBox) { calcRuns[calcRuns.length - 1](); }
 });
+/* enquiry-form budgets: add "Under AED 1M" and show the visitor's currency next to each range */
+const budgetSels = [...document.querySelectorAll('select[name="Budget"]')];
+budgetSels.forEach(s => {
+ const first = [...s.options].find(o => /AED 1M/.test(o.text));
+ if (first && ![...s.options].some(o => /Under/.test(o.text))) s.insertBefore(new Option('Under AED 1M'), first);
+ [...s.options].forEach(o => { if (/AED/.test(o.text)) o.dataset.aed = o.text; });
+});
+const budgetConv = () => budgetSels.forEach(s => [...s.options].forEach(o => {
+ const b = o.dataset.aed; if (!b) return;
+ const m = b.match(/(\d+)M\s*[–-]\s*(\d+)M/), plus = b.match(/(\d+)M\+/), under = /Under AED (\d+)M/.exec(b);
+ let eq = '';
+ if (cur !== 'AED') eq = m ? money(m[1] * 1e6) + ' – ' + money(m[2] * 1e6) : plus ? money(plus[1] * 1e6) + '+' : under ? 'under ' + money(under[1] * 1e6) : '';
+ o.text = b + (eq ? ' (≈ ' + eq + ')' : ''); o.value = o.text;
+}));
+if (budgetSels.length) { calcRuns.push(budgetConv); budgetConv(); }
 if (calcRuns.length) loadFx();
 
 /* calculator summary, used by the PDF and the WhatsApp message */
