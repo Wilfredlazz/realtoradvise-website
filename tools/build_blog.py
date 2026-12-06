@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(ROOT, "content", "posts")
 BLOG = os.path.join(ROOT, "blog")
 WA = "https://wa.me/971568819090?text="
-PAGES = ["", "about.html", "properties.html", "international.html", "areas.html", "developers.html", "tools.html", "contact.html", "blog/", "buy-property-in-dubai-from-india.html", "dubai-property-buying-costs-calculator.html", "golden-visa-property-dubai.html"]
+PAGES = ["", "about.html", "properties.html", "international.html", "areas.html", "developers.html", "tools.html", "contact.html", "blog/", "buy-property-in-dubai-from-india.html", "dubai-property-buying-costs-calculator.html", "golden-visa-property-dubai.html", "dubai-price-per-sq-ft-service-charge-calculator.html"]
 
 HEAD = """<!DOCTYPE html>
 <html lang="en">

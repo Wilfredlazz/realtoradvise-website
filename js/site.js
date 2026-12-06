@@ -42,7 +42,7 @@ const footer = document.createElement('footer');
 footer.innerHTML = '<div class="wrap"><div class="fgrid">'
  + '<div><a class="flogo" href="' + R + 'index.html"><img src="' + R + 'img/brand/logo.webp" alt="Realtor Advise by Wilfred Panakkal" width="300" height="156" loading="lazy" decoding="async"></a><p style="margin-top:14px">The personal advisory brand of Wilfred Panakkal, Business Development Partner at <a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">Lovino Real Estate</a>. Facts and figures for buying, selling and investing in UAE property.</p></div>'
  + '<div><h4>Explore</h4><ul>' + links.slice(1).map(l => '<li><a href="' + R + l[0] + '">' + l[1] + '</a></li>').join('') + '<li><a href="' + R + 'international.html">Buying from abroad</a></li></ul></div>'
- + '<div><h4>Guides</h4><ul><li><a href="' + R + 'buy-property-in-dubai-from-india.html">Buy in Dubai from India</a></li><li><a href="' + R + 'dubai-property-buying-costs-calculator.html">Buying costs calculator</a></li><li><a href="' + R + 'tools.html#payplan">Off-plan payment plan calculator</a></li><li><a href="' + R + 'golden-visa-property-dubai.html">Golden Visa through property</a></li></ul></div>'
+ + '<div><h4>Guides</h4><ul><li><a href="' + R + 'buy-property-in-dubai-from-india.html">Buy in Dubai from India</a></li><li><a href="' + R + 'dubai-property-buying-costs-calculator.html">Buying costs calculator</a></li><li><a href="' + R + 'tools.html#payplan">Off-plan payment plan calculator</a></li><li><a href="' + R + 'dubai-price-per-sq-ft-service-charge-calculator.html">Price per sq ft &amp; service charges</a></li><li><a href="' + R + 'golden-visa-property-dubai.html">Golden Visa through property</a></li></ul></div>'
  + '<div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/realtoradvise/" target="_blank" rel="noopener">Instagram · @realtoradvise</a></li><li><a href="https://x.com/realtor_advise" target="_blank" rel="noopener">X · @realtor_advise</a></li><li><a href="https://www.youtube.com/@realtoradvise" target="_blank" rel="noopener">YouTube · Realtor Advise</a></li><li><a href="https://www.linkedin.com/in/wilfredpanakkal/" target="_blank" rel="noopener">LinkedIn · Wilfred Panakkal</a></li><li><a href="https://www.tiktok.com/@realtoradvise" target="_blank" rel="noopener">TikTok · @realtoradvise</a></li><li><a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">lovinorealestate.com</a></li></ul></div>'
  + '<div><h4>Contact</h4><ul><li><a href="' + waLink('Hi Wilfred') + '" target="_blank" rel="noopener">WhatsApp +971 56 881 9090</a></li><li><a href="mailto:wilfred@lovinorealestate.com">wilfred@lovinorealestate.com</a></li><li>908 Apricot Tower, Dubai Silicon Oasis, Dubai</li><li>Office <a href="tel:+97142358433">+971 4 235 8433</a> · <a href="tel:+97143357651">+971 4 335 7651</a></li></ul></div>'
  + '</div><div class="legal"><span>Wilfred Panakkal · RERA broker BRN 99506 · a Lovino For Realestate Brokerage LLC advisor</span><span>© ' + yr + ' Realtor Advise. Figures on this site are illustrative, not financial advice.</span></div></div>';
@@ -204,6 +204,20 @@ document.querySelectorAll('.calc').forEach(c => {
    else { set('g-out', 'Below the visa thresholds'); set('g-note', 'Joint owners need a share of at least AED 400,000 for the 2-year investor visa, and AED 2 million for the Golden Visa.'); }
   }
   if (k === 'plan') runPlan(c, set);
+  if (k === 'psf') {
+   const P = v('q-price'), raw = v('q-size'), ft = c.querySelector('#q-unit').value === 'm' ? raw * 10.7639 : raw, comp = v('q-comp');
+   const psf = ft > 0 ? P / ft : 0;
+   set('q-out', ft > 0 ? aed(psf) : '—'); set('q-sqm', ft > 0 ? aed(psf * 10.7639) : '—');
+   set('q-sz', ft > 0 ? Math.round(ft).toLocaleString('en-US') + ' sq ft / ' + Math.round(ft / 10.7639).toLocaleString('en-US') + ' sq m' : '—');
+   if (comp > 0 && ft > 0) { const d = (psf / comp - 1) * 100; set('q-vs', Math.abs(d) < 0.5 ? 'In line with the comparable ' + money(comp, 'AED') + ' per sq ft' : Math.abs(d).toFixed(1) + '% ' + (d < 0 ? 'below' : 'above') + ' the comparable ' + money(comp, 'AED') + ' per sq ft'); set('q-val', aed(comp * ft)); }
+   else { set('q-vs', 'Add a comparable price per sq ft to compare'); set('q-val', '—'); }
+  }
+  if (k === 'sc') {
+   const A = v('s-size'), r = v('s-rate'), cool = v('s-cool'), rent = v('s-rent'), yr = A * r, tot = yr + cool;
+   set('s-out', aed(yr)); set('s-q', 'AED ' + (+r.toFixed(2)) + ' per sq ft × ' + Math.round(A).toLocaleString('en-US') + ' sq ft');
+   set('s-qtr', aed(yr / 4)); set('s-mon', aed(yr / 12)); set('s-tot', cool > 0 ? aed(tot) : '—');
+   set('s-pct', rent > 0 ? (tot / rent * 100).toFixed(1) + '%' : 'Add the annual rent'); set('s-net', rent > 0 ? aed(rent - tot) : '—');
+  }
  };
  // currency picker, rate note, PDF download and "check it with Wilfred" button
  const inBox = c.querySelector('.in'), outBox = c.querySelector('.out');
@@ -307,10 +321,11 @@ function runPlan(c, set) {
 }
 
 /* calculator summary, used by the PDF and the WhatsApp message */
-function calcTitle(c) { return ({ plan: 'Off-plan payment plan', mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Buying costs calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
+function calcTitle(c) { return ({ psf: 'Price per sq ft calculator', sc: 'Service charge calculator', plan: 'Off-plan payment plan', mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Buying costs calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
 function calcLines(c) {
  const t = el => (el ? el.textContent : '').replace(/\s+/g, ' ').trim();
  const L = c._inLines ? c._inLines() : [];
+ if (!c._inLines) c.querySelectorAll('.fld').forEach(f => { const i = f.querySelector('input,select'); if (!i || i.closest('.fr .fr') && i.tagName === 'SELECT') return; const lab = t(f.firstChild); let val = i.tagName === 'SELECT' ? i.options[i.selectedIndex].text : i.value; if (!val) return; if (i.type === 'number' && /AED/.test(lab)) val = money(+val, 'AED').replace(/^AED (\d)/, 'AED $1'); if (i.id === 's-size') val = (+val).toLocaleString('en-US'); else if (i.id === 's-rate') val = 'AED ' + (+(+i.value).toFixed(2)) + ' per sq ft a year'; else if (i.id === 'q-size') val = (+val).toLocaleString('en-US') + ' ' + c.querySelector('#q-unit').value.replace('ft', 'sq ft').replace(/^m$/, 'sq m'); L.push([lab.replace(/ \(AED[^)]*\)/, '').replace(/ \(optional\)/, ''), val]); });
  c.querySelectorAll('.slider').forEach(s => L.push([t(s.querySelector('label')), t(s.querySelector('output'))]));
  const head = c.querySelector('.out > span'), big = c.querySelector('.out .big');
  const extra = c.querySelector('.out .note'), pctNote = extra && /-pct$/.test(extra.id);
