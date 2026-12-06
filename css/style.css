@@ -366,14 +366,20 @@ img.sm.sm-in{transform:none;filter:none;transition:opacity .9s,transform 1.4s cu
 .pp-sched tr.ho td{background:rgba(201,171,114,.08);color:var(--champ);font-weight:600}
 @media(max-width:600px){.pp .fr{grid-template-columns:1fr}.pp-sched td,.pp-sched th{padding:8px 10px}}
 .ast-ics{display:block;text-align:center;font-size:.85rem;color:var(--gold);margin:-6px 0 14px}
-/* tools page: calculator chooser grid (replaces the sideways tab bar) */
+/* tools page: calculator chooser — row of 4 on-page calculators, then a row of 3 linked pages */
 .tg-h{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:16px}
-.tabs.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;overflow:visible;border:0;margin-bottom:30px}
-.tool-grid button,.tool-grid a{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;min-height:0;white-space:normal;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
-.tool-grid b{font-weight:600;font-size:.98rem;color:var(--champ)}
-.tool-grid small{font-size:.8rem;color:var(--muted);line-height:1.4}
+.tabs.tool-grid,.tool-grid.tg-more{display:grid;gap:12px;overflow:visible;border:0;margin:0}
+.tabs.tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tool-grid.tg-more{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:34px}
+.tg-sub{margin:18px 0 10px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
+.tool-grid button,.tool-grid a{display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;min-height:0;white-space:normal;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.tool-grid b{font-weight:600;font-size:.98rem;line-height:1.3;color:var(--champ)}
+.tool-grid small{font-size:.8rem;color:var(--muted);line-height:1.45}
 .tool-grid button:hover,.tool-grid a:hover{border-color:var(--gold);transform:translateY(-2px)}
 .tool-grid button[aria-selected=true]{border-color:var(--gold);background:linear-gradient(160deg,#3d1220,var(--wine))}
 .tool-grid button[aria-selected=true] small{color:#e2cfc0}
-.tool-grid .tg-link b::after{content:" →";color:var(--gold)}
-@media(max-width:600px){.tabs.tool-grid{grid-template-columns:1fr 1fr;gap:8px}.tool-grid button,.tool-grid a{padding:12px}.tool-grid b{font-size:.9rem}.tool-grid small{font-size:.74rem}}
+.tg-more a b{display:flex;justify-content:space-between;gap:10px}
+.tg-more a b::after{content:"→";color:var(--gold);flex:none}
+@media(max-width:1000px){.tabs.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.tool-grid.tg-more{grid-template-columns:1fr}}
+@media(max-width:600px){.tabs.tool-grid,.tool-grid.tg-more{gap:8px}.tool-grid button,.tool-grid a{padding:12px 14px}.tool-grid b{font-size:.92rem}.tool-grid small{font-size:.76rem}}
