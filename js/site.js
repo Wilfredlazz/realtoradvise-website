@@ -90,7 +90,7 @@ document.querySelectorAll('video.bfv').forEach(v => {
 document.querySelectorAll('.tabs').forEach(tl => {
  const btns = [...tl.querySelectorAll('button')];
  const show = id => btns.forEach(b => { const on = b.dataset.tab === id; b.setAttribute('aria-selected', on); document.getElementById(b.dataset.tab).hidden = !on; });
- btns.forEach(b => b.addEventListener('click', () => { show(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); }));
+ btns.forEach(b => b.addEventListener('click', () => { show(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); if (tl.classList.contains('tool-grid') && innerWidth < 900) document.getElementById(b.dataset.tab).scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
  const h = location.hash.slice(1); show(btns.some(b => b.dataset.tab === h) ? h : btns[0].dataset.tab);
 });
 
