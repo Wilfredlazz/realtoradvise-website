@@ -447,6 +447,30 @@ const callLines = () => {
  const dub = fmtD(a, 'Asia/Dubai') + ', ' + fmtT(a, 'Asia/Dubai') + ' – ' + fmtT(b, 'Asia/Dubai');
  return ['Best time to call: ' + fmtD(a, here) + ', ' + fmtT(a, here) + ' – ' + fmtT(b, here) + ' (' + their + ')', 'In Dubai time: ' + dub];
 };
+
+/* calendar reminder: a Google Calendar link for Wilfred in the lead, and an .ics file the visitor can save */
+const callStart = () => {
+ const days = A._days || callDays(), day = days[A.day], sl = SLOTH[A.slot], now = new Date();
+ const dubai11 = d => new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 7, 0));
+ const tmr = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+ if (day && day.d && sl) return new Date(day.d.getFullYear(), day.d.getMonth(), day.d.getDate(), sl[0]);
+ if (day && day.d) return dubai11(day.d);
+ if (sl) return new Date(tmr.getFullYear(), tmr.getMonth(), tmr.getDate(), sl[0]);
+ return dubai11(tmr);
+};
+const icsT = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const calLink = () => {
+ if (A.day == null) return '';
+ const a = callStart(), b = new Date(a.getTime() + 30 * 60000), e = T.en;
+ const title = 'Call ' + (A.name || 'website lead') + ' (' + (e.prefs[A.pref] || 'English') + ') · Realtor Advise lead';
+ const det = [e.goals[A.goal], 'Budget: ' + (A.budget == null ? '' : A.budget === 4 ? e.unsure : bandText(BANDS[A.budget], 'AED')), 'City: ' + (e.cities[A.city] || ''), 'Living in: ' + (e.baseds[A.based] || ''), 'Timeline: ' + (e.whens[A.when] || '')].concat(callLines()).join('\n') + '\nReply on the WhatsApp chat this came from.';
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + icsT(a) + '/' + icsT(b) + '&ctz=Asia/Dubai&details=' + encodeURIComponent(det);
+};
+const icsHref = () => {
+ const a = callStart(), b = new Date(a.getTime() + 30 * 60000);
+ const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Realtor Advise//EN', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@realtoradvise.com', 'DTSTAMP:' + icsT(new Date()), 'DTSTART:' + icsT(a), 'DTEND:' + icsT(b), 'SUMMARY:Call with Wilfred Panakkal (Realtor Advise)', 'DESCRIPTION:Wilfred will call you about UAE property. WhatsApp +971 56 881 9090', 'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:Call with Wilfred', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+ return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+};
 const ast = document.createElement('div'); ast.className = 'ast'; ast.hidden = true; ast.setAttribute('role', 'dialog'); ast.setAttribute('aria-label', 'Talk to Wilfred');
 document.body.append(ast);
 let A = {}, step = 0, lang = 'en';
@@ -469,7 +493,7 @@ const draw = () => {
   if (A.based === 1) reads.push(['buy-property-in-dubai-from-india.html', 'Buy in Dubai from India']);
   if (A.goal === 2 || A.budget === 2 || A.budget === 3) reads.push(['golden-visa-property-dubai.html', 'Golden Visa through property']);
   reads.push(['dubai-property-buying-costs-calculator.html', 'Buying costs calculator']);
-  body = '<p class="ast-hi">' + t.done + '</p><a class="btn solid ast-send" target="_blank" rel="noopener" href="' + leadLink() + '">' + t.send + '</a><p class="ast-read">' + t.read + ':</p><ul class="ast-links">' + reads.map(r => '<li><a href="' + R + r[0] + '">' + r[1] + ' →</a></li>').join('') + '</ul>';
+  body = '<p class="ast-hi">' + t.done + '</p><a class="btn solid ast-send" target="_blank" rel="noopener" href="' + leadLink() + '">' + t.send + '</a>' + (A.day != null && (A.day < (A._days || []).length - 1 || A.slot < 3) ? '<a class="ast-ics" download="call-with-wilfred.ics" href="' + icsHref() + '">Add this call to my calendar</a>' : '') + '<p class="ast-read">' + t.read + ':</p><ul class="ast-links">' + reads.map(r => '<li><a href="' + R + r[0] + '">' + r[1] + ' →</a></li>').join('') + '</ul>';
  }
  ast.innerHTML = '<div class="ast-head"><div><b>Talk to Wilfred</b><small>UAE Property Advisor · RERA BRN 99506</small></div><button type="button" class="ast-x" aria-label="Close">×</button></div>'
   + '<div class="ast-body" lang="' + lang + '">' + (s !== 'done' ? '<div class="ast-prog"><i style="width:' + ((step + 1) / (STEPS.length - 1) * 100) + '%"></i></div>' : '') + body + '</div>'
@@ -479,6 +503,7 @@ const leadLink = () => {
  const e = T.en, sc = second();
  const bud = A.budget == null ? '' : A.budget === 4 ? e.unsure : bandText(BANDS[A.budget], 'AED') + (sc ? ' (about ' + bandText(BANDS[A.budget], sc) + ')' : '');
  const lines = ['Hi Wilfred, I came from realtoradvise.com.', 'Name: ' + (A.name || ''), 'Looking for: ' + (e.goals[A.goal] || ''), 'Budget: ' + bud, 'City: ' + (e.cities[A.city] || ''), 'Living in: ' + (e.baseds[A.based] || ''), 'Timeline: ' + (e.whens[A.when] || ''), 'Preferred language to talk in: ' + (e.prefs[A.pref] || 'English')].concat(callLines());
+ const cal = calLink(); if (cal) lines.push('', 'Add this call to your calendar: ' + cal);
  return waLink(lines.join('\n'));
 };
 const openAst = () => { ast.hidden = false; document.body.classList.add('ast-on'); if (!ast.innerHTML) draw(); track('assistant_open', { page_path: location.pathname }); const f = ast.querySelector('button, a'); if (f) f.focus(); };

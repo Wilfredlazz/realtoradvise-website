@@ -365,3 +365,4 @@ img.sm.sm-in{transform:none;filter:none;transition:opacity .9s,transform 1.4s cu
 .pp-sched td .fx2{display:block;font-size:.82em;color:var(--muted)}
 .pp-sched tr.ho td{background:rgba(201,171,114,.08);color:var(--champ);font-weight:600}
 @media(max-width:600px){.pp .fr{grid-template-columns:1fr}.pp-sched td,.pp-sched th{padding:8px 10px}}
+.ast-ics{display:block;text-align:center;font-size:.85rem;color:var(--gold);margin:-6px 0 14px}
