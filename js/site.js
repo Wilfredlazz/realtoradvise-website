@@ -160,7 +160,7 @@ document.querySelectorAll('.calc').forEach(c => {
  const ins = [...c.querySelectorAll('input[type=range]')];
  const v = id => +c.querySelector('#' + id).value;
  const set = (id, t) => { const el = c.querySelector('#' + id); if (el) el.textContent = t; };
- const fmt = el => { const o = el.parentElement.querySelector('output'); const u = el.dataset.u; o.textContent = u === 'aed' ? aed(el.value) : u === '%' ? el.value + '%' : el.value + (u ? ' ' + u : ''); };
+ const fmt = el => { const o = el.parentElement.querySelector('output'); const u = el.dataset.u; o.textContent = u === 'aed' ? money(+el.value, 'AED') : u === '%' ? el.value + '%' : el.value + (u ? ' ' + u : ''); };
  const run = () => {
   ins.forEach(fmt);
   const k = c.dataset.calc;
@@ -199,8 +199,8 @@ document.querySelectorAll('.calc').forEach(c => {
  const inBox = c.querySelector('.in'), outBox = c.querySelector('.out');
  if (inBox && outBox) {
   const bar = document.createElement('div'); bar.className = 'cur-bar';
-  bar.innerHTML = '<label>Show amounts in <select class="cur-pick" aria-label="Currency">' + Object.keys(CUR).map(k => '<option value="' + k + '">' + k + ' · ' + CUR[k].n + '</option>').join('') + '</select></label>';
-  inBox.prepend(bar);
+  bar.innerHTML = '<label>Show results in <select class="cur-pick" aria-label="Currency">' + Object.keys(CUR).map(k => '<option value="' + k + '">' + k + ' · ' + CUR[k].n + '</option>').join('') + '</select></label>';
+  outBox.prepend(bar);
   const sel = bar.querySelector('select'); sel.value = cur; sel.addEventListener('change', () => setCur(sel.value));
   const note = document.createElement('p'); note.className = 'fx-note'; outBox.append(note);
   const acts = document.createElement('div'); acts.className = 'calc-acts';
@@ -216,21 +216,12 @@ document.querySelectorAll('.calc').forEach(c => {
  ins.forEach(i => i.addEventListener('input', run)); run();
  if (inBox && outBox) { calcRuns[calcRuns.length - 1](); }
 });
-/* enquiry-form budgets: add "Under AED 1M" and show the visitor's currency next to each range */
+/* enquiry-form budgets stay in AED; add an "Under AED 1M" option */
 const budgetSels = [...document.querySelectorAll('select[name="Budget"]')];
 budgetSels.forEach(s => {
  const first = [...s.options].find(o => /AED 1M/.test(o.text));
  if (first && ![...s.options].some(o => /Under/.test(o.text))) s.insertBefore(new Option('Under AED 1M'), first);
- [...s.options].forEach(o => { if (/AED/.test(o.text)) o.dataset.aed = o.text; });
 });
-const budgetConv = () => budgetSels.forEach(s => [...s.options].forEach(o => {
- const b = o.dataset.aed; if (!b) return;
- const m = b.match(/(\d+)M\s*[–-]\s*(\d+)M/), plus = b.match(/(\d+)M\+/), under = /Under AED (\d+)M/.exec(b);
- let eq = '';
- if (cur !== 'AED') eq = m ? money(m[1] * 1e6) + ' – ' + money(m[2] * 1e6) : plus ? money(plus[1] * 1e6) + '+' : under ? 'under ' + money(under[1] * 1e6) : '';
- o.text = b + (eq ? ' (≈ ' + eq + ')' : ''); o.value = o.text;
-}));
-if (budgetSels.length) { calcRuns.push(budgetConv); budgetConv(); }
 if (calcRuns.length) loadFx();
 
 /* calculator summary, used by the PDF and the WhatsApp message */
