@@ -4,7 +4,7 @@
 
 ## Key pages
 - [Buying UAE property from abroad](https://www.realtoradvise.com/international.html): ownership rules for foreigners, remote buying, costs, Golden Visa, mortgages and tax, with FAQ.
-- [Investment tools](https://www.realtoradvise.com/tools.html): UAE mortgage, rental ROI and off-plan return-on-equity calculators including the 4% DLD fee.
+- [Investment tools](https://www.realtoradvise.com/tools.html): Off-plan payment plan calculator (booking, instalments, lump sums, handover and post-handover schedule), plus mortgage, rental ROI and off-plan ROE calculators; results in AED and 12 other currencies.
 - [Areas](https://www.realtoradvise.com/areas.html): Dubai and Abu Dhabi neighbourhood guide.
 - [Developers](https://www.realtoradvise.com/developers.html): Emaar, Aldar, Binghatti, Damac, Sobha and other top-tier UAE developers.
 - [About Wilfred](https://www.realtoradvise.com/about.html): background, credentials and languages (English, Hindi, Malayalam, Tamil, Kannada).
