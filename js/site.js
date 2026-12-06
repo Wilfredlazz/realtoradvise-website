@@ -143,7 +143,7 @@ const money = (n, code, plain) => {
 };
 const calcRuns = [];
 const fxNote = () => cur === 'AED' ? 'Amounts in UAE dirhams (AED). Government and bank fees are paid in AED.'
- : 'Shown in ' + CUR[cur].n + 's at ' + (CUR[cur].peg ? 'the fixed rate' : 'an indicative rate (' + fxDate + ')') + ': AED 1 = ' + cur + ' ' + CUR[cur].r.toFixed(cur === 'INR' ? 2 : 4) + '. Fees are paid in AED.';
+ : 'Converted to ' + CUR[cur].n + 's at ' + (CUR[cur].peg ? 'the fixed rate' : 'an indicative rate (' + fxDate + ')') + ': AED 1 = ' + cur + ' ' + CUR[cur].r.toFixed(cur === 'INR' ? 2 : 4) + '. Fees are paid in AED.';
 const setCur = code => { cur = code; store.set('ra_cur', code); document.querySelectorAll('select.cur-pick').forEach(s => s.value = code); calcRuns.forEach(f => f()); track('currency_change', { currency: code }); };
 const fxUrls = ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/aed.json', 'https://latest.currency-api.pages.dev/v1/currencies/aed.json'];
 const loadFx = (i = 0) => { if (i >= fxUrls.length) return; fetch(fxUrls[i]).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
@@ -154,12 +154,13 @@ const loadFx = (i = 0) => { if (i >= fxUrls.length) return; fetch(fxUrls[i]).the
 }).catch(() => loadFx(i + 1)); };
 
 /* calculators */
-const aed = n => money(n);
+const aed = n => money(n, 'AED') + (cur !== 'AED' && n ? ' <span class="fx2">≈ ' + money(n) + '</span>' : '');
+const aedText = n => money(n, 'AED') + (cur !== 'AED' && n ? ' (≈ ' + money(n) + ')' : '');
 const pct = n => (isFinite(n) ? n.toFixed(1) : '0.0') + '%';
 document.querySelectorAll('.calc').forEach(c => {
  const ins = [...c.querySelectorAll('input[type=range]')];
  const v = id => +c.querySelector('#' + id).value;
- const set = (id, t) => { const el = c.querySelector('#' + id); if (el) el.textContent = t; };
+ const set = (id, t) => { const el = c.querySelector('#' + id); if (el) el.innerHTML = t; };
  const fmt = el => { const o = el.parentElement.querySelector('output'); const u = el.dataset.u; o.textContent = u === 'aed' ? money(+el.value, 'AED') : u === '%' ? el.value + '%' : el.value + (u ? ' ' + u : ''); };
  const run = () => {
   ins.forEach(fmt);
@@ -191,7 +192,7 @@ document.querySelectorAll('.calc').forEach(c => {
    const P = v('g-value'), sh = v('g-share') / 100, mine = P * sh;
    set('g-mine', aed(mine));
    if (mine >= 2000000) { set('g-out', 'Golden Visa range'); set('g-note', 'Your share is AED 2 million or more, so you can apply for the 10-year Golden Visa, subject to the official valuation and current documents.'); }
-   else if (sh >= 1 || mine >= 400000) { set('g-out', '2-year investor visa range'); set('g-note', 'Below AED 2 million you may still qualify for the 2-year property investor visa. You need ' + aed(2000000 - mine) + ' more in property value for the Golden Visa.'); }
+   else if (sh >= 1 || mine >= 400000) { set('g-out', '2-year investor visa range'); set('g-note', 'Below AED 2 million you may still qualify for the 2-year property investor visa. You need ' + aedText(2000000 - mine) + ' more in property value for the Golden Visa.'); }
    else { set('g-out', 'Below the visa thresholds'); set('g-note', 'Joint owners need a share of at least AED 400,000 for the 2-year investor visa, and AED 2 million for the Golden Visa.'); }
   }
  };
@@ -232,15 +233,16 @@ function calcLines(c) {
  c.querySelectorAll('.slider').forEach(s => L.push([t(s.querySelector('label')), t(s.querySelector('output'))]));
  const head = c.querySelector('.out > span'), big = c.querySelector('.out .big');
  const extra = c.querySelector('.out .note'), pctNote = extra && /-pct$/.test(extra.id);
- if (head && big) L.push([t(head), t(big) + (pctNote && t(extra) ? ' (' + t(extra) + ')' : '')]);
- c.querySelectorAll('.out dl dt').forEach(dt => L.push([t(dt), t(dt.nextElementSibling)]));
+ if (head && big) L.push([t(head), t(big).replace(/ ≈ (.+)$/, ' (≈ $1)')]);
+ if (pctNote && t(extra)) L.push(['Share of the property price', t(extra).replace(/ of the price$/, '')]);
+ c.querySelectorAll('.out dl dt').forEach(dt => L.push([t(dt), t(dt.nextElementSibling).replace(/ ≈ (.+)$/, ' (≈ $1)')]));
  if (extra && !pctNote && t(extra)) L.push(['What this means', t(extra)]);
  return L.filter(l => l[0] && l[1]);
 }
 function makePdf(c) {
  const go = () => {
   const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-  const safe = s => String(s).replace(/US\$/g, 'USD ').replace(/S\$/g, 'SGD ').replace(/C\$/g, 'CAD ').replace(/A\$/g, 'AUD ').replace(/₹/g, 'INR ').replace(/£/g, 'GBP ').replace(/€/g, 'EUR ').replace(/[—–]/g, '-').replace(/[^\x20-\x7E]/g, '');
+  const safe = s => String(s).replace(/US\$/g, 'USD ').replace(/S\$/g, 'SGD ').replace(/C\$/g, 'CAD ').replace(/A\$/g, 'AUD ').replace(/₹/g, 'INR ').replace(/£/g, 'GBP ').replace(/€/g, 'EUR ').replace(/≈/g, 'approx.').replace(/[—–]/g, '-').replace(/[^\x20-\x7E]/g, '');
   const W = 595, M = 48; let y = 0;
   doc.setFillColor(91, 26, 42); doc.rect(0, 0, W, 96, 'F');
   doc.setTextColor(230, 211, 173); doc.setFont('times', 'normal'); doc.setFontSize(24); doc.text('Realtor Advise', M, 46);
@@ -250,7 +252,7 @@ function makePdf(c) {
   doc.text('Prepared on www.realtoradvise.com on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, y);
   y += 28;
   calcLines(c).forEach(([k, v], i) => {
-   const kl = doc.splitTextToSize(safe(k), 300), vl = doc.splitTextToSize(safe(v), W - M * 2 - 320);
+   const kl = doc.splitTextToSize(safe(k), 250), vl = doc.splitTextToSize(safe(v), W - M * 2 - 262);
    const h = Math.max(kl.length, vl.length) * 13 + 10;
    if (y + h > 740) { doc.addPage(); y = 60; }
    if (i % 2 === 0) { doc.setFillColor(246, 241, 232); doc.rect(M - 8, y - 12, W - M * 2 + 16, h, 'F'); }

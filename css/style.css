@@ -341,3 +341,5 @@ img.sm.sm-in{transform:none;filter:none;transition:opacity .9s,transform 1.4s cu
 @media(max-width:600px){.ast{right:14px;bottom:76px}.ast-nudge{right:74px;bottom:24px}}
 @media(prefers-reduced-motion:reduce){.ast,.ast-nudge{animation:none}}
 .calc .in{align-content:start}
+.calc .big .fx2{display:block;font-family:var(--sans);font-size:.42em;color:var(--champ);margin-top:8px;line-height:1.2}
+.calc dd .fx2{display:block;font-size:.82em;font-weight:400;color:#e2cfc0}
