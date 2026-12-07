@@ -9,6 +9,7 @@ if (GA_ID) {
 }
 const track = (name, params) => { try { if (GA_ID) gtag('event', name, params || {}); } catch (e) {} };
 const WA = '971568819090';
+const BOOK = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3_j5x3W1wmt8LLPI1LezE0pqrfmX5Bz6S-zNk8TzhwfWFymo6XVlCZJ9FYoehlpksOkzVG9VMe'; // Google Calendar booking page (free consultation, Google Meet)
 const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
 const page = document.body.dataset.page || '';
 const R = document.body.dataset.root || '';
@@ -228,7 +229,7 @@ document.querySelectorAll('.calc').forEach(c => {
   const sel = bar.querySelector('select'); sel.value = cur; sel.addEventListener('change', () => setCur(sel.value));
   const note = document.createElement('p'); note.className = 'fx-note'; outBox.append(note);
   const acts = document.createElement('div'); acts.className = 'calc-acts';
-  acts.innerHTML = '<button type="button" class="btn solid pdf-btn">Download as PDF</button><a class="btn ghost wa-check" target="_blank" rel="noopener">Get Wilfred to check this</a>';
+  acts.innerHTML = '<button type="button" class="btn solid pdf-btn">Download as PDF</button><a class="btn ghost book-btn" href="' + BOOK + '" target="_blank" rel="noopener">Book a video call</a><a class="btn ghost wa-check" target="_blank" rel="noopener">Get Wilfred to check this</a>';
   outBox.append(acts);
   acts.querySelector('.pdf-btn').addEventListener('click', () => makePdf(c));
   const wa = acts.querySelector('.wa-check');
@@ -320,6 +321,8 @@ function runPlan(c, set) {
  g('p-dl').innerHTML = d.map(x => '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>').join('');
 }
 
+document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOK; a.target = '_blank'; a.rel = 'noopener'; });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.book-btn, [data-book]'); if (b) track('book_call_click', { page_path: location.pathname }); });
 /* calculator summary, used by the PDF and the WhatsApp message */
 function calcTitle(c) { return ({ psf: 'Price per sq ft calculator', sc: 'Service charge calculator', plan: 'Off-plan payment plan', mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Buying costs calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
 function calcLines(c) {
@@ -381,7 +384,7 @@ function makePdf(c) {
   doc.textWithLink('WhatsApp +971 56 881 9090', M + 6, y + 26, { url: 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Wilfred, I have your ' + calcTitle(c).toLowerCase() + ' PDF and would like a free consultation.') });
   doc.textWithLink('www.realtoradvise.com', M + 6, y + 42, { url: 'https://www.realtoradvise.com' });
   doc.text('English, Hindi, Malayalam, Tamil, Kannada', W - M - 6, y + 26, { align: 'right' });
-  doc.text('wilfred@lovinorealestate.com', W - M - 6, y + 42, { align: 'right' });
+  doc.setTextColor(230, 211, 173); doc.textWithLink('Book a free video call >', W - M - 6 - doc.getTextWidth('Book a free video call >'), y + 42, { url: BOOK });
   const n = doc.getNumberOfPages();
   for (let i = 1; i <= n; i++) {
    doc.setPage(i);
@@ -514,7 +517,7 @@ const draw = () => {
   if (A.based === 1) reads.push(['buy-property-in-dubai-from-india.html', 'Buy in Dubai from India']);
   if (A.goal === 2 || A.budget === 2 || A.budget === 3) reads.push(['golden-visa-property-dubai.html', 'Golden Visa through property']);
   reads.push(['dubai-property-buying-costs-calculator.html', 'Buying costs calculator']);
-  body = '<p class="ast-hi">' + t.done + '</p><a class="btn solid ast-send" target="_blank" rel="noopener" href="' + leadLink() + '">' + t.send + '</a>' + (A.day != null && (A.day < (A._days || []).length - 1 || A.slot < 3) ? '<a class="ast-ics" download="call-with-wilfred.ics" href="' + icsHref() + '">Add this call to my calendar</a>' : '') + '<p class="ast-read">' + t.read + ':</p><ul class="ast-links">' + reads.map(r => '<li><a href="' + R + r[0] + '">' + r[1] + ' →</a></li>').join('') + '</ul>';
+  body = '<p class="ast-hi">' + t.done + '</p><a class="btn solid ast-send" target="_blank" rel="noopener" href="' + leadLink() + '">' + t.send + '</a>' + (A.day != null && (A.day < (A._days || []).length - 1 || A.slot < 3) ? '<a class="ast-ics" download="call-with-wilfred.ics" href="' + icsHref() + '">Add this call to my calendar</a>' : '') + '<a class="ast-ics book-btn" href="' + BOOK + '" target="_blank" rel="noopener">Prefer video? Book a Google Meet with Wilfred</a><p class="ast-read">' + t.read + ':</p><ul class="ast-links">' + reads.map(r => '<li><a href="' + R + r[0] + '">' + r[1] + ' →</a></li>').join('') + '</ul>';
  }
  ast.innerHTML = '<div class="ast-head"><div><b>Talk to Wilfred</b><small>UAE Property Advisor · RERA BRN 99506</small></div><button type="button" class="ast-x" aria-label="Close">×</button></div>'
   + '<div class="ast-body" lang="' + lang + '">' + (s !== 'done' ? '<div class="ast-prog"><i style="width:' + ((step + 1) / (STEPS.length - 1) * 100) + '%"></i></div>' : '') + body + '</div>'
