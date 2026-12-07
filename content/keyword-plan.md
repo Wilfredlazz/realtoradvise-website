@@ -37,7 +37,7 @@ Visas:
 14. The 2-year property investor visa in Dubai: who qualifies
 15. Golden Visa with joint ownership: how the shares are counted
 Off-plan:
-16. Dubai off-plan payment plans explained (40/60, post-handover)
+16. Dubai off-plan payment plans explained (40/60, post-handover) (done: blog/dubai-off-plan-payment-plans-explained.html)
 17. How to check that a Dubai project is registered with RERA before you pay
 18. Buying off-plan from abroad: the step-by-step digital process
 Areas (one per post, verified data only):
