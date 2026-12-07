@@ -322,7 +322,16 @@ function runPlan(c, set) {
 }
 
 document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOK; a.target = '_blank'; a.rel = 'noopener'; });
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.book-btn, [data-book]'); if (b) track('book_call_click', { page_path: location.pathname }); });
+/* after a booking click: keep a bar on the site so the client can confirm on WhatsApp from their own number */
+const bookBar = () => {
+ if (document.querySelector('.book-bar')) return;
+ const bar = document.createElement('div'); bar.className = 'book-bar'; bar.setAttribute('role', 'status');
+ bar.innerHTML = '<span>Booked your video call? Confirm it with Wilfred on WhatsApp so he has your number.</span><a class="btn solid" target="_blank" rel="noopener" href="' + waLink('Hi Wilfred, I have just booked a video call with you on realtoradvise.com.\nDate and time (my time): \nMy name: \nWhat I am looking for: ') + '">Confirm on WhatsApp</a><button type="button" aria-label="Close">×</button>';
+ bar.querySelector('button').addEventListener('click', () => bar.remove());
+ bar.querySelector('a').addEventListener('click', () => { track('book_confirm_whatsapp', { page_path: location.pathname }); setTimeout(() => bar.remove(), 400); });
+ document.body.append(bar);
+};
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.book-btn, [data-book]'); if (b) { track('book_call_click', { page_path: location.pathname }); setTimeout(bookBar, 600); } });
 /* calculator summary, used by the PDF and the WhatsApp message */
 function calcTitle(c) { return ({ psf: 'Price per sq ft calculator', sc: 'Service charge calculator', plan: 'Off-plan payment plan', mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Buying costs calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
 function calcLines(c) {
