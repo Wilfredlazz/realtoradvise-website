@@ -339,10 +339,11 @@ function makePdf(c) {
  const go = () => {
   const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const safe = s => String(s).replace(/US\$/g, 'USD ').replace(/S\$/g, 'SGD ').replace(/C\$/g, 'CAD ').replace(/A\$/g, 'AUD ').replace(/₹/g, 'INR ').replace(/£/g, 'GBP ').replace(/€/g, 'EUR ').replace(/≈/g, 'approx.').replace(/[—–]/g, '-').replace(/[^\x20-\x7E]/g, '');
-  const W = 595, M = 48; let y = 0;
-  doc.setFillColor(91, 26, 42); doc.rect(0, 0, W, 96, 'F');
-  doc.setTextColor(230, 211, 173); doc.setFont('times', 'normal'); doc.setFontSize(24); doc.text('Realtor Advise', M, 46);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text('Wilfred Panakkal  |  UAE Property Advisor  |  Lovino  |  RERA BRN 99506', M, 68);
+  const W = 595, H = 842, M = 48, B = 16, TOP = 112, LIM = 760; let y = 0;
+  const newPage = () => { doc.addPage(); y = TOP; };
+  doc.setFillColor(91, 26, 42); doc.rect(B, B, W - B * 2, 88, 'F');
+  doc.setTextColor(230, 211, 173); doc.setFont('times', 'normal'); doc.setFontSize(24); doc.text('Realtor Advise', M, 54);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text('Wilfred Panakkal  |  UAE Property Advisor  |  Lovino  |  RERA BRN 99506', M, 76);
   y = 136; doc.setTextColor(26, 20, 16); doc.setFont('times', 'normal'); doc.setFontSize(20); doc.text(calcTitle(c), M, y);
   y += 18; doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110, 100, 90);
   doc.text('Prepared on www.realtoradvise.com on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, y);
@@ -350,20 +351,20 @@ function makePdf(c) {
   calcLines(c).forEach(([k, v], i) => {
    const kl = doc.splitTextToSize(safe(k), 250), vl = doc.splitTextToSize(safe(v), W - M * 2 - 262);
    const h = Math.max(kl.length, vl.length) * 13 + 10;
-   if (y + h > 740) { doc.addPage(); y = 60; }
+   if (y + h > LIM) newPage();
    if (i % 2 === 0) { doc.setFillColor(246, 241, 232); doc.rect(M - 8, y - 12, W - M * 2 + 16, h, 'F'); }
    doc.setFontSize(10.5); doc.setTextColor(60, 52, 45); doc.setFont('helvetica', 'normal'); doc.text(kl, M, y);
    doc.setTextColor(26, 20, 16); doc.setFont('helvetica', 'bold'); doc.text(vl, W - M, y, { align: 'right' });
    y += h;
   });
   if (c._table && c._table.length) {
-   y += 18; if (y > 700) { doc.addPage(); y = 60; }
+   y += 18; if (y > LIM - 60) newPage();
    doc.setFont('times', 'normal'); doc.setFontSize(14); doc.setTextColor(26, 20, 16); doc.text('Payment schedule', M, y); y += 18;
    const cols = [M, M + 70, M + 230, M + 275, W - M], two = cur !== 'AED';
    const head = () => { doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(91, 26, 42); doc.text('Date', cols[0], y); doc.text('Payment', cols[1], y); doc.text('Share', cols[2], y); doc.text('AED', cols[3] + 70, y, { align: 'right' }); if (two) doc.text(cur, cols[4], y, { align: 'right' }); y += 14; };
    head();
    c._table.forEach((r, i) => {
-    if (y > 770) { doc.addPage(); y = 60; head(); }
+    if (y > LIM) { newPage(); head(); }
     if (i % 2 === 0) { doc.setFillColor(246, 241, 232); doc.rect(M - 6, y - 10, W - M * 2 + 12, 14, 'F'); }
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(40, 34, 30);
     doc.text(r[0], cols[0], y); doc.text(safe(r[1]), cols[1], y); doc.text(r[2], cols[2], y);
@@ -371,9 +372,9 @@ function makePdf(c) {
     y += 14;
    });
   }
-  y += 14; if (y > 740) { doc.addPage(); y = 60; } doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110, 100, 90);
+  y += 14; if (y > LIM - 30) newPage(); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110, 100, 90);
   doc.text(doc.splitTextToSize(safe(fxNote() + ' These are estimates for guidance only, not financial advice. Wilfred confirms the exact figures for any property you are considering.'), W - M * 2), M, y);
-  y += 52; if (y > 700) { doc.addPage(); y = 80; }
+  y += 38; if (y > LIM - 34) newPage();
   doc.setFillColor(26, 20, 16); doc.rect(M - 8, y - 16, W - M * 2 + 16, 74, 'F');
   doc.setTextColor(230, 211, 173); doc.setFont('times', 'normal'); doc.setFontSize(14); doc.text('Free consultation with Wilfred', M + 6, y + 6);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(243, 236, 224);
@@ -381,6 +382,26 @@ function makePdf(c) {
   doc.textWithLink('www.realtoradvise.com', M + 6, y + 42, { url: 'https://www.realtoradvise.com' });
   doc.text('English, Hindi, Malayalam, Tamil, Kannada', W - M - 6, y + 26, { align: 'right' });
   doc.text('wilfred@lovinorealestate.com', W - M - 6, y + 42, { align: 'right' });
+  const n = doc.getNumberOfPages();
+  for (let i = 1; i <= n; i++) {
+   doc.setPage(i);
+   doc.setDrawColor(201, 171, 114); doc.setLineWidth(0.6); doc.rect(B, B, W - B * 2, H - B * 2);
+   if (i > 1) {
+    doc.setFillColor(91, 26, 42); doc.rect(B, B, W - B * 2, 46, 'F');
+    doc.setTextColor(230, 211, 173); doc.setFont('times', 'normal'); doc.setFontSize(15); doc.text('Realtor Advise', M, 44);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.text('Wilfred Panakkal  |  UAE Property Advisor  |  RERA BRN 99506', W - M, 44, { align: 'right' });
+    doc.setFontSize(8.5); doc.setTextColor(110, 100, 90); doc.text(calcTitle(c) + ' (continued)', M, 80);
+   }
+   doc.setDrawColor(201, 171, 114); doc.setLineWidth(0.4); doc.line(M - 8, H - 54, W - M + 8, H - 54);
+   doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(91, 26, 42);
+   doc.text('Wilfred Panakkal  |  UAE Property Advisor  |  Lovino For Realestate Brokerage LLC  |  RERA BRN 99506', M - 8, H - 40);
+   doc.setFont('helvetica', 'normal'); doc.setTextColor(70, 62, 55);
+   let fx = M - 8; const sep = () => { doc.text('|', fx + 6, H - 28); fx += 18; };
+   doc.textWithLink('WhatsApp +971 56 881 9090', fx, H - 28, { url: 'https://wa.me/' + WA }); fx += doc.getTextWidth('WhatsApp +971 56 881 9090'); sep();
+   doc.textWithLink('www.realtoradvise.com', fx, H - 28, { url: 'https://www.realtoradvise.com' }); fx += doc.getTextWidth('www.realtoradvise.com'); sep();
+   doc.text('wilfred@lovinorealestate.com', fx, H - 28);
+   doc.text('Page ' + i + ' of ' + n, W - M + 8, H - 28, { align: 'right' });
+  }
   doc.save('realtoradvise-' + (c.dataset.calc || 'calculator') + '.pdf');
   track('pdf_download', { calculator: c.dataset.calc, currency: cur, page_path: location.pathname });
  };
