@@ -1,6 +1,6 @@
 ---
-title: The UAE Golden Visa through property: how the AED 2 million rule works
-description: A property worth AED 2 million or more can open the door to a 10-year UAE Golden Visa. Here is what counts, including off-plan and mortgaged homes.
+title: UAE Golden Visa for real estate investors: the AED 2 million rule explained
+description: UAE Golden Visa for property investors: own real estate worth AED 2 million or more and apply for the 10-year visa. What counts, including off-plan and mortgaged homes.
 date: 2026-11-30
 category: Visas
 image: abroad
@@ -15,7 +15,7 @@ Own UAE property worth **AED 2 million or more** and you can apply for the 10-ye
 ## What counts towards AED 2 million
 
 - **Ready homes** — the most straightforward route.
-- **Off-plan homes** — eligible when bought from approved developers and registered with the DLD.
+- **Off-plan homes** — eligible when bought from [approved developers](../developers.html) and registered with the DLD.
 - **Mortgaged homes** — in early 2024 the UAE removed the old requirement to have paid at least AED 1 million, so a property worth AED 2 million can qualify whether or not it is mortgaged.
 - **More than one property** — holdings can be combined to reach the threshold.
 

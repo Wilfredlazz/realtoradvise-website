@@ -1,6 +1,6 @@
 ---
-title: Dubai's 4% DLD fee explained: what buyers actually pay
-description: The Dubai Land Department transfer fee is the biggest cost after the price itself. Here is what it is, who pays it and how to budget for it.
+title: Dubai Land Department 4% transfer fee: what buyers actually pay
+description: The Dubai Land Department (DLD) 4% transfer fee is the biggest cost after the price itself. What it is, who pays it, other registration fees and how to budget.
 date: 2026-12-02
 category: Buying costs
 image: keys
