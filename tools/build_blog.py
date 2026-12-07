@@ -141,7 +141,7 @@ def build():
 
     cards = "".join('<a class="card" href="%s.html"><span class="tag">%s · %s</span><h3>%s</h3><p>%s</p></a>' % (
         p["slug"], html.escape(p.get("category", "Guide")), nice(p["date"]), html.escape(p["title"]), html.escape(p["description"])) for p in posts)
-    idx = HEAD.format(title="Insights — UAE property guides by Wilfred Panakkal", desc="Plain-English guides to buying, investing and living in UAE property: fees, visas, off-plan rules and market data.",
+    idx = HEAD.format(title="Insights — UAE property guides by Wilfred Panakkal", desc="Plain-English guides to buying UAE property from a RERA-licensed advisor: DLD fees, Golden Visa rules, off-plan payment plans, NRI steps and monthly market data.",
                       url=SITE + "/blog/", ogtype="website", ld='<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Insights", "url": SITE + "/blog/", "about": "UAE property buying, investing and market data", "author": {"@type": "Person", "name": "Wilfred Panakkal", "url": SITE + "/about.html"}, "hasPart": [{"@type": "BlogPosting", "headline": q["title"], "url": "%s/blog/%s.html" % (SITE, q["slug"])} for q in posts]}))
     idx += ('<section class="page-hero ph"><img src="../img/photos/blog.jpg" alt="Dubai skyline at night" fetchpriority="high"><div class="wrap reveal"><span class="kicker">Insights</span><h1>UAE property, explained in facts and figures</h1>'
             '<p class="lead">Guides on fees, visas, off-plan rules and the numbers behind Dubai and Abu Dhabi property. Every fact checked against official or primary sources.</p></div></section>\n'

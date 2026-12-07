@@ -1,6 +1,6 @@
 ---
-title: UAE Golden Visa for real estate investors: the AED 2 million rule explained
-description: UAE Golden Visa for property investors: own real estate worth AED 2 million or more and apply for the 10-year visa. What counts, including off-plan and mortgaged homes.
+title: UAE Golden Visa through property: the AED 2 million rule
+description: Own UAE property worth AED 2 million or more and you can apply for the 10-year Golden Visa. What counts, including off-plan and mortgaged homes.
 date: 2026-11-30
 category: Visas
 image: abroad
