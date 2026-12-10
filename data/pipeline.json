@@ -1,0 +1,364 @@
+{
+ "edition": "December 2026",
+ "updated": "2026-12-10",
+ "source": "Reelly developer listings",
+ "areas": [
+  {
+   "id": "jvc",
+   "name": "JVC (Jumeirah Village Circle)",
+   "emirate": "Dubai",
+   "projects": 121,
+   "handovers": {
+    "2026": 4,
+    "2027": 32,
+    "2028": 19,
+    "2029+": 66
+   },
+   "psf": {
+    "median": 1840,
+    "low": 1712,
+    "high": 2066,
+    "n": 8
+   },
+   "entry_price_median": 1374972,
+   "post_handover_pct": 35,
+   "top_developers": [
+    "Binghatti",
+    "Peace Homes Development",
+    "Golden Woods"
+   ],
+   "prev": null
+  },
+  {
+   "id": "business-bay",
+   "name": "Business Bay",
+   "emirate": "Dubai",
+   "projects": 46,
+   "handovers": {
+    "2026": 0,
+    "2027": 14,
+    "2028": 4,
+    "2029+": 28
+   },
+   "psf": {
+    "median": 3382,
+    "low": 2846,
+    "high": 3720,
+    "n": 10
+   },
+   "entry_price_median": 2448171,
+   "post_handover_pct": 15,
+   "top_developers": [
+    "Binghatti",
+    "Al Habtoor Group",
+    "Kasco Developments"
+   ],
+   "prev": null
+  },
+  {
+   "id": "dubai-hills",
+   "name": "Dubai Hills",
+   "emirate": "Dubai",
+   "projects": 20,
+   "handovers": {
+    "2026": 2,
+    "2027": 3,
+    "2028": 4,
+    "2029+": 11
+   },
+   "psf": {
+    "median": 2443,
+    "low": 2411,
+    "high": 2610,
+    "n": 9
+   },
+   "entry_price_median": 1827888,
+   "post_handover_pct": 0,
+   "top_developers": [
+    "Emaar",
+    "SOHO Development"
+   ],
+   "prev": null
+  },
+  {
+   "id": "dubai-creek-harbour",
+   "name": "Dubai Creek Harbour",
+   "emirate": "Dubai",
+   "projects": 10,
+   "handovers": {
+    "2026": 0,
+    "2027": 2,
+    "2028": 3,
+    "2029+": 5
+   },
+   "psf": {
+    "median": 2470,
+    "low": 2449,
+    "high": 2496,
+    "n": 6
+   },
+   "entry_price_median": 3162388,
+   "post_handover_pct": 0,
+   "top_developers": [
+    "Emaar"
+   ],
+   "prev": null
+  },
+  {
+   "id": "dubai-marina",
+   "name": "Dubai Marina",
+   "emirate": "Dubai",
+   "projects": 9,
+   "handovers": {
+    "2026": 0,
+    "2027": 1,
+    "2028": 1,
+    "2029+": 7
+   },
+   "psf": {
+    "median": 2731,
+    "low": 2288,
+    "high": 3341,
+    "n": 8
+   },
+   "entry_price_median": 4329400,
+   "post_handover_pct": 22,
+   "top_developers": [
+    "London Gate",
+    "FIM Partners",
+    "Nakheel"
+   ],
+   "prev": null
+  },
+  {
+   "id": "downtown-dubai",
+   "name": "Downtown Dubai",
+   "emirate": "Dubai",
+   "projects": 11,
+   "handovers": {
+    "2026": 2,
+    "2027": 3,
+    "2028": 2,
+    "2029+": 4
+   },
+   "psf": {
+    "median": 4602,
+    "low": 3521,
+    "high": 5825,
+    "n": 6
+   },
+   "entry_price_median": 4748087,
+   "post_handover_pct": 0,
+   "top_developers": [
+    "Binghatti",
+    "East and West International Group",
+    "Azha Properties"
+   ],
+   "prev": null
+  },
+  {
+   "id": "dubai-south",
+   "name": "Dubai South",
+   "emirate": "Dubai",
+   "projects": 65,
+   "handovers": {
+    "2026": 1,
+    "2027": 15,
+    "2028": 17,
+    "2029+": 32
+   },
+   "psf": {
+    "median": 1535,
+    "low": 1375,
+    "high": 1660,
+    "n": 12
+   },
+   "entry_price_median": 910050,
+   "post_handover_pct": 12,
+   "top_developers": [
+    "Golden Woods",
+    "Zoya Developments",
+    "Evera Development"
+   ],
+   "prev": null
+  },
+  {
+   "id": "arjan",
+   "name": "Arjan",
+   "emirate": "Dubai",
+   "projects": 25,
+   "handovers": {
+    "2026": 0,
+    "2027": 7,
+    "2028": 3,
+    "2029+": 15
+   },
+   "psf": {
+    "median": 1808,
+    "low": 1717,
+    "high": 1929,
+    "n": 10
+   },
+   "entry_price_median": 869500,
+   "post_handover_pct": 36,
+   "top_developers": [
+    "Samana",
+    "Vincitore",
+    "Binghatti"
+   ],
+   "prev": null
+  },
+  {
+   "id": "dubai-silicon-oasis",
+   "name": "Dubai Silicon Oasis",
+   "emirate": "Dubai",
+   "projects": 10,
+   "handovers": {
+    "2026": 0,
+    "2027": 4,
+    "2028": 3,
+    "2029+": 3
+   },
+   "psf": {
+    "median": 1542,
+    "low": 1370,
+    "high": 1970,
+    "n": 6
+   },
+   "entry_price_median": 1425141,
+   "post_handover_pct": 40,
+   "top_developers": [
+    "Danube",
+    "Aura Infinite Real Estate Development",
+    "YIGO Development"
+   ],
+   "prev": null
+  },
+  {
+   "id": "meydan",
+   "name": "Meydan",
+   "emirate": "Dubai",
+   "projects": 36,
+   "handovers": {
+    "2026": 1,
+    "2027": 10,
+    "2028": 9,
+    "2029+": 16
+   },
+   "psf": {
+    "median": 2986,
+    "low": 2305,
+    "high": 3842,
+    "n": 11
+   },
+   "entry_price_median": 1520000,
+   "post_handover_pct": 8,
+   "top_developers": [
+    "Binghatti",
+    "SCC Vertex Development",
+    "Swank Development"
+   ],
+   "prev": null
+  },
+  {
+   "id": "yas-island",
+   "name": "Yas Island",
+   "emirate": "Abu Dhabi",
+   "projects": 23,
+   "handovers": {
+    "2026": 0,
+    "2027": 3,
+    "2028": 2,
+    "2029+": 18
+   },
+   "psf": {
+    "median": 2857,
+    "low": 2472,
+    "high": 3096,
+    "n": 6
+   },
+   "entry_price_median": 3968380,
+   "post_handover_pct": 0,
+   "top_developers": [
+    "ALDAR",
+    "Baraka Real Estate Development",
+    "Reportage Properties"
+   ],
+   "prev": null
+  },
+  {
+   "id": "saadiyat-island",
+   "name": "Saadiyat Island",
+   "emirate": "Abu Dhabi",
+   "projects": 19,
+   "handovers": {
+    "2026": 1,
+    "2027": 3,
+    "2028": 7,
+    "2029+": 8
+   },
+   "psf": {
+    "median": 3522,
+    "low": 2754,
+    "high": 4005,
+    "n": 9
+   },
+   "entry_price_median": 7648800,
+   "post_handover_pct": 0,
+   "top_developers": [
+    "ALDAR",
+    "ALAIN",
+    "Reportage Properties"
+   ],
+   "prev": null
+  },
+  {
+   "id": "reem-island",
+   "name": "Reem Island",
+   "emirate": "Abu Dhabi",
+   "projects": 43,
+   "handovers": {
+    "2026": 0,
+    "2027": 3,
+    "2028": 4,
+    "2029+": 36
+   },
+   "psf": {
+    "median": 2015,
+    "low": 1721,
+    "high": 2501,
+    "n": 11
+   },
+   "entry_price_median": 1800000,
+   "post_handover_pct": 2,
+   "top_developers": [
+    "Radiant Real Estate",
+    "IMKAN Properties",
+    "Urban Capital Development"
+   ],
+   "prev": null
+  }
+ ],
+ "history": [
+  {
+   "edition": "December 2026",
+   "updated": "2026-12-10",
+   "total_projects": 438,
+   "areas": {
+    "jvc": 121,
+    "business-bay": 46,
+    "dubai-hills": 20,
+    "dubai-creek-harbour": 10,
+    "dubai-marina": 9,
+    "downtown-dubai": 11,
+    "dubai-south": 65,
+    "arjan": 25,
+    "dubai-silicon-oasis": 10,
+    "meydan": 36,
+    "yas-island": 23,
+    "saadiyat-island": 19,
+    "reem-island": 43
+   }
+  }
+ ]
+}

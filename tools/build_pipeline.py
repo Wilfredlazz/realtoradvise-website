@@ -54,7 +54,8 @@ for a in areas:
     for y, n in (a.get("handovers") or {}).items():
         yr_tot[y] = yr_tot.get(y, 0) + n
 years = sorted(yr_tot)
-next_yr = max(yr_tot, key=lambda y: yr_tot[y]) if yr_tot else None
+_dated = [y for y in yr_tot if not y.endswith("+")]  # the "+" bucket is a remainder, not one year
+next_yr = max(_dated, key=lambda y: yr_tot[y]) if _dated else None
 
 summary = (f"In {ed}, the {len(areas)} UAE communities tracked here had {total:,} off-plan projects under construction "
            f"or in presale on Reelly. {by_count[0]['name']} had the most ({by_count[0]['projects']}), followed by "
@@ -95,7 +96,7 @@ if ph_top:
 if next_yr:
     faq.append((f"When are most off-plan projects completing?",
                 f"Among the communities tracked, {next_yr} is the busiest handover year, with {yr_tot[next_yr]:,} projects scheduled to complete. "
-                + " ".join(f"{y}: {yr_tot[y]:,}." for y in years if y != next_yr)))
+                + " ".join((f"{y[:-1]} or later, or not yet dated by quarter: {yr_tot[y]:,}." if y.endswith("+") else f"{y}: {yr_tot[y]:,}.") for y in years if y != next_yr)))
 faq.append(("Where does this data come from?",
             "From developer listings on Reelly, a UAE off-plan project platform, collected on "
             f"{D['updated']}. Figures are counts, ranges and medians of asking prices, not completed sale prices. For official sale "
