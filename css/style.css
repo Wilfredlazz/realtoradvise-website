@@ -409,3 +409,4 @@ img.sm.sm-in{transform:none;filter:none;transition:opacity .9s,transform 1.4s cu
 .ph-data i{font-style:normal;transition:transform .2s}
 .ph-data:hover{background:rgba(201,171,114,.16);color:#fff}.ph-data:hover i{transform:translateX(4px)}
 .ph-data b{font-weight:600}.ph-data i{display:inline-block;margin-left:6px}
+.area .area-stat{margin-top:10px;padding-top:10px;border-top:1px solid rgba(201,171,114,.25);font-size:13px;color:var(--champ)}.area .area-stat b{color:var(--gold);font-weight:600;margin-right:6px}

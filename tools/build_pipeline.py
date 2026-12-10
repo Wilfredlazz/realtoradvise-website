@@ -156,7 +156,7 @@ body = f"""</head>
 <section class="band"><div class="wrap">
  <h2>All communities, {E(ed)}</h2>
  <div class="pp-tw reveal" style="max-height:none"><table class="pipe-t"><thead><tr><th>Community</th><th>Active projects</th><th>Entry price per sq ft</th><th>Typical starting price</th><th>Post-handover plans</th><th>Handovers by year</th><th>Most active developers</th></tr></thead><tbody>{rows}</tbody></table></div>
- <p>Use the numbers with the <a href="tools.html#payplan">off-plan payment plan calculator</a> and the <a href="dubai-price-per-sq-ft-service-charge-calculator.html">price per sq ft and service charge calculator</a>, or read the <a href="blog/">latest market reports</a>.</p>
+ <p>Use the numbers with the <a href="tools.html#payplan">off-plan payment plan calculator</a> and the <a href="dubai-price-per-sq-ft-service-charge-calculator.html">price per sq ft and service charge calculator</a>, read the <a href="areas.html">Dubai and Abu Dhabi area guides</a>, or the <a href="blog/">latest market reports</a>.</p>
 </div></section>
 <section class="band"><div class="wrap">
  <h2>Questions about the off-plan pipeline</h2>
@@ -172,3 +172,7 @@ body = f"""</head>
 """
 open(os.path.join(ROOT, SLUG), "w").write(head + sch + body)
 print("built", SLUG, "areas", len(areas), "projects", total)
+
+# refresh the live figures on the area cards (Areas page, homepage) from the same data
+import runpy
+runpy.run_path(os.path.join(ROOT, "tools", "build_areas.py"), run_name="__main__")

@@ -58,6 +58,7 @@ const menu = document.getElementById('menu'), nav = document.getElementById('nav
 menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
 
 const QUAL = '\nBudget (AED): \nBased in: \nTimeline: ';
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href*="uae-off-plan-pipeline"]'); if (a) track('pipeline_click', { from_page: location.pathname, link_place: a.classList.contains('ph-data') ? 'gold_link' : (a.closest('footer') ? 'footer' : 'card') }); });
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa + QUAL); a.target = '_blank'; a.rel = 'noopener'; });
 
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
