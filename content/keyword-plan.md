@@ -20,7 +20,7 @@ Our edge: a RERA-licensed advisor who speaks Malayalam, Hindi, Tamil and Kannada
 PRIORITY NEXT (6 Dec 2026): write 16 (payment plans) and 11 (service charges) first, each linking to its new calculator, then continue with the India / NRI list.
 India / NRI (at least every other post):
 1. TCS on buying property in Dubai from India: how the 20% is claimed back (done: blog/tcs-on-buying-property-in-dubai-from-india.html)
-2. LRS limit for buying property abroad: pooling family limits for one Dubai home
+2. LRS limit for buying property abroad: pooling family limits for one Dubai home (done: blog/lrs-limit-family-pooling-dubai-property.html)
 3. Schedule FA: how residents of India report a Dubai property
 4. Home loan for Indians buying in Dubai: resident vs non-resident mortgages
 5. Golden Visa for an Indian family through Dubai property (sponsoring spouse and children)
