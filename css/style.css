@@ -403,3 +403,9 @@ img.sm.sm-in{transform:none;filter:none;transition:opacity .9s,transform 1.4s cu
 .pipe .out dd{margin:0;text-align:left}
 .pipe .x-v{display:flex;justify-content:space-between;gap:12px;text-align:right;padding:2px 0}
 .pipe .x-v b{text-align:left;font-weight:600;color:#fff;white-space:nowrap}
+
+.ph-data{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding:12px 18px;border:1px solid var(--gold);border-radius:2px;background:rgba(12,11,10,.55);color:var(--champ);font:600 15px var(--sans);text-decoration:none;transition:background .2s,color .2s}
+.ph-data span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#1a1410;background:linear-gradient(180deg,#ecdcb9,#c9ab72);padding:3px 8px;border-radius:2px}
+.ph-data i{font-style:normal;transition:transform .2s}
+.ph-data:hover{background:rgba(201,171,114,.16);color:#fff}.ph-data:hover i{transform:translateX(4px)}
+.ph-data b{font-weight:600}.ph-data i{display:inline-block;margin-left:6px}
