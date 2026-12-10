@@ -142,7 +142,7 @@ body = f"""</head>
 <section class="band"><div class="wrap">
  <h2>Key findings this month</h2>
  <ul class="pp-find reveal">{''.join(findings)}</ul>
- <p class="note">Updated {E(D['updated'])}. Source: developer listings on Reelly (asking prices, not completed sales). Price per sq ft is the typical entry asking price of the smallest available home in each project, shown as the middle range across projects in that community.</p>
+ <p class="note">Updated {E(D['updated'])}. Source: developer listings on Reelly (asking prices, not completed sales). Price per sq ft is the typical entry asking price of the smallest available home in each project, shown as the middle range across projects in that community. Handovers by year count projects with a scheduled completion date from the current year onwards; projects whose completion date is being updated by the developer are included in active projects only.</p>
 </div></section>
 <section class="band" id="compare"><div class="wrap">
  <h2>Compare up to three areas</h2>

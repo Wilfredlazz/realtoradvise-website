@@ -30,7 +30,7 @@ PH = dict(re.findall(r"'([^']+)':'([^']+)'", re.search(r"const PH = \{(.*?)\};",
 PIPE_ID = {"Downtown Dubai": "downtown-dubai", "Dubai Marina": "dubai-marina", "Business Bay": "business-bay",
            "Dubai Hills Estate": "dubai-hills", "Jumeirah Village Circle": "jvc",
            "Dubai Creek Harbour": "dubai-creek-harbour", "Meydan": "meydan", "Dubai South": "dubai-south",
-           "Yas Island": "yas-island", "Saadiyat Island": "saadiyat-island", "Al Reem Island": "reem-island"}
+           "Palm Jumeirah": "palm-jumeirah", "Masdar City": "masdar-city", "Yas Island": "yas-island", "Saadiyat Island": "saadiyat-island", "Al Reem Island": "reem-island"}
 try:
     PD = json.load(open(P("data", "pipeline.json")))
     PIPE = {a["id"]: a for a in PD["areas"]}

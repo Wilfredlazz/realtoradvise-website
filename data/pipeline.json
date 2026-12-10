@@ -12,7 +12,7 @@
     "2026": 4,
     "2027": 32,
     "2028": 19,
-    "2029+": 66
+    "2029+": 4
    },
    "psf": {
     "median": 1840,
@@ -38,7 +38,7 @@
     "2026": 0,
     "2027": 14,
     "2028": 4,
-    "2029+": 28
+    "2029+": 8
    },
    "psf": {
     "median": 3382,
@@ -64,7 +64,7 @@
     "2026": 2,
     "2027": 3,
     "2028": 4,
-    "2029+": 11
+    "2029+": 7
    },
    "psf": {
     "median": 2443,
@@ -89,7 +89,7 @@
     "2026": 0,
     "2027": 2,
     "2028": 3,
-    "2029+": 5
+    "2029+": 4
    },
    "psf": {
     "median": 2470,
@@ -113,7 +113,7 @@
     "2026": 0,
     "2027": 1,
     "2028": 1,
-    "2029+": 7
+    "2029+": 1
    },
    "psf": {
     "median": 2731,
@@ -139,7 +139,7 @@
     "2026": 2,
     "2027": 3,
     "2028": 2,
-    "2029+": 4
+    "2029+": 1
    },
    "psf": {
     "median": 4602,
@@ -165,7 +165,7 @@
     "2026": 1,
     "2027": 15,
     "2028": 17,
-    "2029+": 32
+    "2029+": 8
    },
    "psf": {
     "median": 1535,
@@ -191,7 +191,7 @@
     "2026": 0,
     "2027": 7,
     "2028": 3,
-    "2029+": 15
+    "2029+": 2
    },
    "psf": {
     "median": 1808,
@@ -217,7 +217,7 @@
     "2026": 0,
     "2027": 4,
     "2028": 3,
-    "2029+": 3
+    "2029+": 1
    },
    "psf": {
     "median": 1542,
@@ -243,7 +243,7 @@
     "2026": 1,
     "2027": 10,
     "2028": 9,
-    "2029+": 16
+    "2029+": 1
    },
    "psf": {
     "median": 2986,
@@ -269,7 +269,7 @@
     "2026": 0,
     "2027": 3,
     "2028": 2,
-    "2029+": 18
+    "2029+": 6
    },
    "psf": {
     "median": 2857,
@@ -295,7 +295,7 @@
     "2026": 1,
     "2027": 3,
     "2028": 7,
-    "2029+": 8
+    "2029+": 4
    },
    "psf": {
     "median": 3522,
@@ -321,7 +321,7 @@
     "2026": 0,
     "2027": 3,
     "2028": 4,
-    "2029+": 36
+    "2029+": 14
    },
    "psf": {
     "median": 2015,
@@ -337,13 +337,62 @@
     "Urban Capital Development"
    ],
    "prev": null
+  },
+  {
+   "id": "palm-jumeirah",
+   "name": "Palm Jumeirah",
+   "emirate": "Dubai",
+   "projects": 10,
+   "handovers": {
+    "2027": 3,
+    "2029+": 1
+   },
+   "psf": {
+    "median": 6695,
+    "low": 5586,
+    "high": 7566,
+    "n": 6
+   },
+   "entry_price_median": 16780914,
+   "post_handover_pct": 10,
+   "top_developers": [
+    "Ellington",
+    "Beyond Developments",
+    "Omniyat"
+   ],
+   "prev": null
+  },
+  {
+   "id": "masdar-city",
+   "name": "Masdar City",
+   "emirate": "Abu Dhabi",
+   "projects": 9,
+   "handovers": {
+    "2027": 1,
+    "2028": 1,
+    "2029+": 5
+   },
+   "psf": {
+    "median": 1643,
+    "low": 1613,
+    "high": 1949,
+    "n": 6
+   },
+   "entry_price_median": 2632500,
+   "post_handover_pct": 0,
+   "top_developers": [
+    "Reportage Properties",
+    "Advanced Properties",
+    "Burtville Developments"
+   ],
+   "prev": null
   }
  ],
  "history": [
   {
    "edition": "December 2026",
    "updated": "2026-12-10",
-   "total_projects": 438,
+   "total_projects": 457,
    "areas": {
     "jvc": 121,
     "business-bay": 46,
@@ -357,7 +406,9 @@
     "meydan": 36,
     "yas-island": 23,
     "saadiyat-island": 19,
-    "reem-island": 43
+    "reem-island": 43,
+    "palm-jumeirah": 10,
+    "masdar-city": 9
    }
   }
  ]
