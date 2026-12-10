@@ -171,7 +171,7 @@
  },
  "abroad": {
   "id": 33327971,
-  "by": "Tahir X\u0259lf\u0259quliyev",
+  "by": "Tahir Xəlfəquliyev",
   "alt": "View from airplane window showing wing and coastal city below with vast ocean under blue s",
   "size": 60210,
   "wh": [
@@ -218,5 +218,11 @@
    1200,
    801
   ]
+ },
+ "office-bg": {
+  "id": 8297853,
+  "by": "Mikhail Nilov",
+  "alt": "Office interior used (blurred) behind the portrait on the About page",
+  "source": "Pexels"
  }
 }
