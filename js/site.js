@@ -205,6 +205,7 @@ document.querySelectorAll('.calc').forEach(c => {
    else { set('g-out', 'Below the visa thresholds'); set('g-note', 'Joint owners need a share of at least AED 400,000 for the 2-year investor visa, and AED 2 million for the Golden Visa.'); }
   }
   if (k === 'plan') runPlan(c, set);
+  if (k === 'pipe') runPipe(c, set);
   if (k === 'psf') {
    const P = v('q-price'), raw = v('q-size'), ft = c.querySelector('#q-unit').value === 'm' ? raw * 10.7639 : raw, comp = v('q-comp');
    const psf = ft > 0 ? P / ft : 0;
@@ -332,8 +333,30 @@ const bookBar = () => {
  document.body.append(bar);
 };
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.book-btn, [data-book]'); if (b) { track('book_call_click', { page_path: location.pathname }); setTimeout(bookBar, 600); } });
+
+/* UAE Off-Plan Pipeline: compare up to three communities (aggregate Reelly listing data, no project prices) */
+function runPipe(c, set) {
+ if (!c._pd) { try { c._pd = JSON.parse(document.getElementById('pipe-data').textContent); } catch (e) { return; }
+  const A = c._pd.areas.slice().sort((x, y) => y.projects - x.projects); c._pa = A;
+  const b = c.querySelector('#x-b'); if (b && b.options.length > 1 && !c._pinit) { b.selectedIndex = 1; c._pinit = 1; }
+  c._inLines = () => [['Edition', c._pd.edition], ['Areas compared', sel().map(a => a.name).join(' vs ')]];
+ }
+ const A = c._pa, g = id => c.querySelector('#' + id);
+ const sel = () => ['x-a', 'x-b', 'x-c'].map(id => g(id).value).filter(v => v !== '').map(v => A[+v]).filter((a, i, arr) => arr.indexOf(a) === i);
+ const S = sel(), two = cur !== 'AED';
+ const m = n => n ? money(n, 'AED') + (two ? ' (≈ ' + money(n) + ')' : '') : 'n/a';
+ const row = (label, f) => '<dt>' + label + '</dt><dd>' + S.map(a => '<span class="x-v"><b>' + a.name.replace(/ \(.*\)/, '') + ':</b> ' + f(a) + '</span>').join('<i class="x-sep"> · </i>') + '</dd>';
+ const yrs = [...new Set(S.flatMap(a => Object.keys(a.handovers || {})))].sort();
+ set('x-out', S.map(a => a.name.replace(/ \(.*\)/, '')).join(' vs '));
+ g('x-dl').innerHTML = row('Active off-plan projects', a => a.projects + (a.prev && a.prev.projects != null && a.projects !== a.prev.projects ? ' (' + (a.projects > a.prev.projects ? '+' : '') + (a.projects - a.prev.projects) + ' vs last month)' : ''))
+  + row('Typical entry price per sq ft', a => a.psf && a.psf.median ? m(a.psf.median) + (a.psf.low && a.psf.high && a.psf.high > a.psf.low ? '; range ' + money(a.psf.low, 'AED') + '–' + Math.round(a.psf.high).toLocaleString('en-US') : '') : 'n/a')
+  + row('Typical starting price', a => m(a.entry_price_median))
+  + row('Projects with post-handover plans', a => a.post_handover_pct == null ? 'n/a' : a.post_handover_pct + '%')
+  + yrs.map(y => row('Handovers in ' + y, a => (a.handovers || {})[y] || 0)).join('')
+  + row('Most active developers', a => (a.top_developers || []).join(', ') || 'n/a');
+}
 /* calculator summary, used by the PDF and the WhatsApp message */
-function calcTitle(c) { return ({ psf: 'Price per sq ft calculator', sc: 'Service charge calculator', plan: 'Off-plan payment plan', mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Buying costs calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
+function calcTitle(c) { return ({ pipe: 'UAE off-plan area comparison', psf: 'Price per sq ft calculator', sc: 'Service charge calculator', plan: 'Off-plan payment plan', mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Buying costs calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
 function calcLines(c) {
  const t = el => (el ? el.textContent : '').replace(/\s+/g, ' ').trim();
  const L = c._inLines ? c._inLines() : [];
@@ -343,7 +366,7 @@ function calcLines(c) {
  const extra = c.querySelector('.out .note'), pctNote = extra && /-pct$/.test(extra.id);
  if (head && big) L.push([t(head), t(big).replace(/ ≈ (.+)$/, ' (≈ $1)')]);
  if (pctNote && t(extra)) L.push(['Share of the property price', t(extra).replace(/ of the price$/, '')]);
- c.querySelectorAll('.out dl dt').forEach(dt => L.push([t(dt), t(dt.nextElementSibling).replace(/ ≈ (.+)$/, ' (≈ $1)')]));
+ c.querySelectorAll('.out dl dt').forEach(dt => { const dd = dt.nextElementSibling, vs = dd && dd.querySelectorAll('.x-v'); if (vs && vs.length) vs.forEach(v => { const b = v.querySelector('b'); L.push([t(dt) + ': ' + t(b).replace(/:$/, ''), t(v).slice(t(b).length).trim()]); }); else L.push([t(dt), t(dd).replace(/ ≈ (.+)$/, ' (≈ $1)')]); });
  if (extra && !pctNote && t(extra)) L.push([c.dataset.calc === 'plan' ? 'Plan structure' : 'What this means', t(extra)]);
  return L.filter(l => l[0] && l[1]);
 }
