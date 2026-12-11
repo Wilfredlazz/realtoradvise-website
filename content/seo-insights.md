@@ -31,6 +31,6 @@ Pages with impressions: blog/uae-golden-visa-property-aed-2-million.html (9), bl
 ## 5 suggested blog topics
 1. UAE Golden Visa: 5-year vs 10-year property routes and what changes at AED 2 million (matches the "golden visa real estate investor 5 years 2 million" searches).
 2. Oqood explained: how off-plan purchases are registered with the Dubai Land Department and how it ties into the Golden Visa.
-3. Dubai property registration fees in full: DLD 4%, title deed, trustee and mortgage registration fees on one page (link to the buying costs calculator).
+3. Dubai property registration fees in full: DLD 4%, title deed, trustee and mortgage registration fees on one page (link to the property fees calculator).
 4. Choosing a Dubai developer: what to compare between Emaar, Sobha, Damac, Binghatti and Ellington launches (developers.html is the page that drives the most WhatsApp clicks).
 5. Investing around AED 500k–600k in Dubai for rental income: which areas and unit types fit that budget.

@@ -40,7 +40,7 @@ Say a couple in Bengaluru are buying a ready apartment for **AED 2,000,000**.
 2. DLD transfer fee at 4%: AED 80,000
 3. Subtotal before agency and registration charges: AED 2,080,000, roughly USD 566,000
 
-Their combined limit for the year is USD 500,000. So the couple would either add a third co-owner, use a UAE mortgage for part of the price, or plan the purchase so that payments fall across two financial years. Each route works; the right one depends on the family's paperwork and timing. You can run your own numbers on the [Dubai property buying costs calculator](../dubai-property-buying-costs-calculator.html).
+Their combined limit for the year is USD 500,000. So the couple would either add a third co-owner, use a UAE mortgage for part of the price, or plan the purchase so that payments fall across two financial years. Each route works; the right one depends on the family's paperwork and timing. You can run your own numbers on the [Dubai property property fees calculator](../dubai-property-buying-costs-calculator.html).
 
 ## Why off-plan often fits LRS more easily
 

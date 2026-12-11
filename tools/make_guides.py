@@ -100,7 +100,7 @@ INDIA_BODY = """<section class="band"><div class="wrap">
   <li><strong>Agency fee:</strong> usually 2% plus VAT on resale homes. Off-plan bought from the developer normally has no buyer agency fee.</li>
   <li><strong>Mortgage, if any:</strong> 0.25% of the loan to register it, plus a bank valuation.</li>
  </ul>
- <p>Work out your own figure in the <a href="dubai-property-buying-costs-calculator.html">Dubai buying costs calculator</a>, or see whether your budget reaches the <a href="golden-visa-property-dubai.html">Golden Visa through property</a>.</p>
+ <p>Work out your own figure in the <a href="dubai-property-buying-costs-calculator.html">Dubai property fees calculator</a>, or see whether your budget reaches the <a href="golden-visa-property-dubai.html">Golden Visa through property</a>.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -155,7 +155,7 @@ COST_BODY = """<section class="band"><div class="wrap">
 page("dubai-property-buying-costs-calculator.html",
      "Dubai Property Buying Costs Calculator: DLD Fee & More",
      "Free calculator for the full cost of buying property in Dubai: the 4% DLD fee, trustee and title deed fees, agency and mortgage registration. Updated for 2026.",
-     "keys", "House keys on a table", "Free calculator", "Dubai buying costs calculator",
+     "keys", "House keys on a table", "Free calculator", "Dubai property fees calculator",
      "Move the sliders to see every fee on a Dubai purchase, and the cash you need on the day, before you commit.",
      "Hi Wilfred, please confirm the full buying costs for a property I'm considering.", COST_BODY, COST_FAQ,
      "Fees checked December 2026 against Dubai Land Department schedules and published fee guides.")
@@ -191,7 +191,7 @@ GV_BODY = """<section class="band"><div class="wrap">
   <li><strong>Joint owners</strong> are assessed on each person's share.</li>
   <li><strong>Below AED 2 million</strong>, the 2-year property investor visa is open to sole owners at any value, and to joint owners with at least AED 400,000 each.</li>
  </ul>
- <p>Buying close to the line? The official valuation matters more than the agreed price, so I check it before you commit. More detail in <a href="blog/uae-golden-visa-property-aed-2-million.html">the AED 2 million rule explained</a>, and the full cost of a purchase in the <a href="dubai-property-buying-costs-calculator.html">buying costs calculator</a>. Buying from India? Read <a href="buy-property-in-dubai-from-india.html">how to send the funds</a>.</p>
+ <p>Buying close to the line? The official valuation matters more than the agreed price, so I check it before you commit. More detail in <a href="blog/uae-golden-visa-property-aed-2-million.html">the AED 2 million rule explained</a>, and the full cost of a purchase in the <a href="dubai-property-buying-costs-calculator.html">property fees calculator</a>. Buying from India? Read <a href="buy-property-in-dubai-from-india.html">how to send the funds</a>.</p>
 </div></section>
 """
 page("golden-visa-property-dubai.html",

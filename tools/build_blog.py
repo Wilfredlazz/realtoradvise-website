@@ -88,7 +88,7 @@ def read_post(path):
 def nice(d):
     return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
 
-CALC = ("dubai-property-buying-costs-calculator.html", "Calculator", "Dubai buying costs calculator", "Every fee on your purchase, including the 4% DLD fee, in seconds.")
+CALC = ("dubai-property-buying-costs-calculator.html", "Calculator", "Dubai property fees calculator", "Every fee on your purchase, including the 4% DLD fee, in seconds.")
 INDIA = ("buy-property-in-dubai-from-india.html", "India / NRI", "Buying in Dubai from India", "LRS limit, TCS, documents and the steps, in one guide.")
 GV = ("golden-visa-property-dubai.html", "Checker", "Golden Visa eligibility checker", "See whether your budget reaches the AED 2 million 10-year visa.")
 TOOLS = ("tools.html", "Calculators", "Mortgage, yield and off-plan ROI", "Run the numbers on any unit before you view it.")

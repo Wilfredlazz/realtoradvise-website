@@ -357,7 +357,7 @@ function runPipe(c, set) {
   + row('Most active developers', a => (a.top_developers || []).join(', ') || 'n/a');
 }
 /* calculator summary, used by the PDF and the WhatsApp message */
-function calcTitle(c) { return ({ pipe: 'UAE off-plan area comparison', psf: 'Price per sq ft calculator', sc: 'Service charge calculator', plan: 'Off-plan payment plan', mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Buying costs calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
+function calcTitle(c) { return ({ pipe: 'UAE off-plan area comparison', psf: 'Price per sq ft calculator', sc: 'Service charge calculator', plan: 'Off-plan payment plan', mortgage: 'Mortgage calculator', roi: 'Rental yield calculator', roe: 'Return on equity calculator', cost: 'Property fees calculator', gv: 'Golden Visa check' })[c.dataset.calc] || 'Property calculator'; }
 function calcLines(c) {
  const t = el => (el ? el.textContent : '').replace(/\s+/g, ' ').trim();
  const L = c._inLines ? c._inLines() : [];

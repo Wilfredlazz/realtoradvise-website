@@ -36,7 +36,7 @@ HEADLINES = {
     "Let's talk property.": "Message me and I'll take it from there",
     "UAE property, explained in facts and figures.": "UAE property, explained in facts and figures",
     "Buying property in Dubai from India.": "Buying property in Dubai from India",
-    "Dubai buying costs calculator.": "Dubai buying costs calculator",
+    "Dubai property fees calculator.": "Dubai property fees calculator",
     "Golden Visa through property.": "Golden Visa through property",
     "Want this worked out for you?": "Want me to work this out for you?",
 }
