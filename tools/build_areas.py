@@ -40,7 +40,7 @@ except FileNotFoundError:
 
 WA = "https://wa.me/971568819090?text="
 def wa(t):
-    return WA + quote(t + "\nBudget (AED): \nBased in: \nTimeline: ", safe="")
+    return WA + quote(t + "", safe="")
 
 def stat(name):
     a = PIPE.get(PIPE_ID.get(name, ""))

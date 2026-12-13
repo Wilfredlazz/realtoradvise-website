@@ -11,6 +11,8 @@ const track = (name, params) => { try { if (GA_ID) gtag('event', name, params ||
 const WA = '971568819090';
 const BOOK = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3_j5x3W1wmt8LLPI1LezE0pqrfmX5Bz6S-zNk8TzhwfWFymo6XVlCZJ9FYoehlpksOkzVG9VMe'; // Google Calendar booking page (free consultation, Google Meet)
 const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+/* 13 Dec 2026: one natural line instead of a blank form, so visitors actually press send */
+const quickMsg = () => { const h = document.querySelector('h1'); const topic = h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 70) : ''; return 'Hi Wilfred, I found you on realtoradvise.com' + (topic && !/wilfred/i.test(topic) ? ' (reading: ' + topic + ')' : '') + '. Can you help me with UAE property?'; };
 const page = document.body.dataset.page || '';
 const R = document.body.dataset.root || '';
 const mono = '<img class="mono" src="' + R + 'img/brand/r-mark.png" alt="" width="53" height="44" decoding="async">';
@@ -23,7 +25,7 @@ header.className = 'top';
 const coin = '<span class="logo3d" aria-hidden="true"><span class="coin">' + [6,5,4,3,2,1].map(z => '<span class="face sl" style="transform:translateZ(-' + z + 'px)">' + mono + '</span>').join('') + '<span class="face front">' + mono + '</span></span><span class="sheen"></span></span>';
 header.innerHTML = '<div class="wrap"><a class="brand" href="' + R + 'index.html">' + coin + '<span class="wm"><img src="' + R + 'img/brand/wordmark.png" alt="Realtor Advise" width="160" height="34" decoding="async"><small>Wilfred Panakkal · Lovino</small></span></a>'
  + '<nav class="nav" id="nav" aria-label="Main">' + links.map(l => '<a href="' + R + l[0] + '"' + (l[2] === page ? ' aria-current="page"' : '') + '>' + l[1] + '</a>').join('') + '</nav>'
- + '<a class="btn solid cta" href="' + waLink('Hi Wilfred, I would like a free consultation.\nBudget (AED): \nArea / project: \nBased in: \nTimeline: ') + '" target="_blank" rel="noopener">Free consultation</a>'
+ + '<a class="btn solid cta" href="' + waLink('Hi Wilfred, I would like a free consultation about UAE property.') + '" target="_blank" rel="noopener">Free consultation</a>'
  + '<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button></div>';
 document.body.prepend(header);
 
@@ -50,14 +52,14 @@ footer.innerHTML = '<div class="wrap"><div class="fgrid">'
 document.body.append(footer);
 
 const fl = document.createElement('a');
-fl.className = 'wa-float'; fl.href = waLink('Hi Wilfred, I found you on realtoradvise.com.\nBudget (AED): \nArea / project: \nBased in: \nTimeline: '); fl.target = '_blank'; fl.rel = 'noopener';
+fl.className = 'wa-float'; fl.href = waLink(quickMsg()); fl.target = '_blank'; fl.rel = 'noopener';
 fl.setAttribute('aria-label', 'Chat on WhatsApp'); fl.innerHTML = waIcon;
 document.body.append(fl);
 
 const menu = document.getElementById('menu'), nav = document.getElementById('nav');
 menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
 
-const QUAL = '\nBudget (AED): \nBased in: \nTimeline: ';
+const QUAL = ''; /* 13 Dec 2026: blank form lines removed from WhatsApp prefills */
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href*="uae-off-plan-pipeline"]'); if (a) track('pipeline_click', { from_page: location.pathname, link_place: a.classList.contains('ph-data') ? 'gold_link' : (a.closest('footer') ? 'footer' : 'card') }); });
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa + QUAL); a.target = '_blank'; a.rel = 'noopener'; });
 
@@ -531,7 +533,7 @@ const icsHref = () => {
 const ast = document.createElement('div'); ast.className = 'ast'; ast.hidden = true; ast.setAttribute('role', 'dialog'); ast.setAttribute('aria-label', 'Talk to Wilfred');
 document.body.append(ast);
 let A = {}, step = 0, lang = 'en';
-const STEPS = ['goal', 'budget', 'city', 'based', 'when', 'name', 'pref', 'day', 'slot', 'done'];
+const STEPS = ['goal', 'budget', 'based', 'pref', 'done']; /* 13 Dec 2026: 9 steps cut to 4 taps; WhatsApp shows the name and the call time is agreed in chat */
 const second = () => cur !== 'AED' ? cur : null;
 const opts = (list, key) => '<div class="ast-opts">' + list.map((o, i) => '<button type="button" data-k="' + key + '" data-i="' + i + '">' + o + '</button>').join('') + '</div>';
 const draw = () => {
@@ -554,12 +556,12 @@ const draw = () => {
  }
  ast.innerHTML = '<div class="ast-head"><div><b>Talk to Wilfred</b><small>UAE Property Advisor · RERA BRN 99506</small></div><button type="button" class="ast-x" aria-label="Close">×</button></div>'
   + '<div class="ast-body" lang="' + lang + '">' + (s !== 'done' ? '<div class="ast-prog"><i style="width:' + ((step + 1) / (STEPS.length - 1) * 100) + '%"></i></div>' : '') + body + '</div>'
-  + '<div class="ast-foot" lang="' + lang + '">' + (step > 0 ? '<button type="button" class="ast-back">' + (s === 'done' ? t.again : t.back) + '</button>' : '<span></span>') + '<a class="ast-skip" target="_blank" rel="noopener" href="' + waLink('Hi Wilfred, I found you on realtoradvise.com.\nBudget (AED): \nArea / project: \nBased in: \nTimeline: ') + '">' + t.skip + '</a></div>';
+  + '<div class="ast-foot" lang="' + lang + '">' + (step > 0 ? '<button type="button" class="ast-back">' + (s === 'done' ? t.again : t.back) + '</button>' : '<span></span>') + '<a class="ast-skip" target="_blank" rel="noopener" href="' + waLink(quickMsg()) + '">' + t.skip + '</a></div>';
 };
 const leadLink = () => {
  const e = T.en, sc = second();
  const bud = A.budget == null ? '' : A.budget === 4 ? e.unsure : bandText(BANDS[A.budget], 'AED') + (sc ? ' (about ' + bandText(BANDS[A.budget], sc) + ')' : '');
- const lines = ['Hi Wilfred, I came from realtoradvise.com.', 'Name: ' + (A.name || ''), 'Looking for: ' + (e.goals[A.goal] || ''), 'Budget: ' + bud, 'City: ' + (e.cities[A.city] || ''), 'Living in: ' + (e.baseds[A.based] || ''), 'Timeline: ' + (e.whens[A.when] || ''), 'Preferred language to talk in: ' + (e.prefs[A.pref] || 'English')].concat(callLines());
+ const lines = ['Hi Wilfred, I came from realtoradvise.com.'].concat([['Looking for', e.goals[A.goal]], ['Budget', bud], ['City', e.cities[A.city]], ['Living in', e.baseds[A.based]], ['Timeline', e.whens[A.when]], ['Preferred language', e.prefs[A.pref]]].filter(x => x[1]).map(x => x[0] + ': ' + x[1])).concat(callLines(), ['Can we talk?']);
  const cal = calLink(); if (cal) lines.push('', 'Add this call to your calendar: ' + cal);
  return waLink(lines.join('\n'));
 };

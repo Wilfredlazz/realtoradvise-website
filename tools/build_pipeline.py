@@ -138,7 +138,7 @@ body = f"""</head>
 <body data-page="guide">
 <main>
 <section class="page-hero ph"><img src="img/photos/businessbay.jpg" alt="Off-plan towers rising in Dubai" fetchpriority="high"><div class="wrap reveal"><span class="kicker">Market data · {E(ed)}</span><h1>UAE Off-Plan Pipeline</h1><p class="lead">{E(summary)}</p>
-<div class="btns"><a class="btn solid" href="#compare">Compare areas</a><a class="btn ghost" data-wa="Hi Wilfred, I saw the UAE Off-Plan Pipeline. Can you send me matching off-plan projects?&#10;Budget (AED): &#10;Area: &#10;Unit type: &#10;Handover by: ">Get matching projects</a></div></div></section>
+<div class="btns"><a class="btn solid" href="#compare">Compare areas</a><a class="btn ghost" data-wa="Hi Wilfred, I saw the UAE Off-Plan Pipeline. Can you send me matching off-plan projects?">Get matching projects</a></div></div></section>
 <section class="band"><div class="wrap">
  <h2>Key findings this month</h2>
  <ul class="pp-find reveal">{''.join(findings)}</ul>
@@ -163,7 +163,7 @@ body = f"""</head>
  <div class="faq reveal">{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)}</div>
  <p class="note" style="margin-top:20px">Prepared by Wilfred Panakkal, RERA BRN 99506, Lovino For Realestate Brokerage LLC. Aggregated market information for guidance only, not an offer or advertisement of any specific property, and not financial advice.</p>
 </div></section>
-<section class="band wine cta-band"><div class="wrap reveal"><h2>Want the projects behind these numbers?</h2><p class="lead">Tell me your budget, area and handover year. I'll send you a shortlist with payment plans and a branded brochure, and talk it through with you.</p><div class="btns"><a class="btn solid" data-wa="Hi Wilfred, please send me matching off-plan projects.&#10;Budget (AED): &#10;Area: &#10;Unit type: &#10;Handover by: ">Send me matching projects</a><a class="btn ghost" data-book>Book a video call</a></div></div></section>
+<section class="band wine cta-band"><div class="wrap reveal"><h2>Want the projects behind these numbers?</h2><p class="lead">Tell me your budget, area and handover year. I'll send you a shortlist with payment plans and a branded brochure, and talk it through with you.</p><div class="btns"><a class="btn solid" data-wa="Hi Wilfred, please send me matching off-plan projects.">Send me matching projects</a><a class="btn ghost" data-book>Book a video call</a></div></div></section>
 </main>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
