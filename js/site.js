@@ -470,7 +470,7 @@ document.querySelectorAll('form[data-wa-form]').forEach(f => f.addEventListener(
 /* "Talk to Wilfred" assistant (6 Dec 2026): tap-to-answer questions in English, then a ready-written WhatsApp lead.
    The last question asks which language the visitor wants to talk in (calls / voice notes). It gives no advice of its own. */
 const T = {
- en: { name: 'English', hi: 'Hi! A few quick questions, then Wilfred continues with you personally on WhatsApp.', goal: 'What are you looking for?', goals: ['A home to live in', 'An investment', 'Golden Visa', 'Selling a property', 'Just some questions'], budget: 'Budget / price range?', unsure: 'Not sure yet', city: 'Which city?', cities: ['Dubai', 'Abu Dhabi', 'Either', 'Not sure'], based: 'Where do you live now?', baseds: ['UAE', 'India', 'Another Gulf country', 'Elsewhere'], when: 'What is your timeline?', whens: ['Within 3 months', '3–6 months', '6–12 months', 'Just exploring'], nm: 'Your name (optional)', next: 'Continue', pref: 'Which language would you like to talk in?', prefs: ['English', 'Malayalam', 'Hindi', 'Tamil', 'Kannada', 'Telugu'], prefNote: 'Wilfred speaks with you personally, on a call or a WhatsApp voice note.', day: 'Which day suits you for a call?', slot: 'What time suits you?', slots: ['Morning, 9 AM – 12 PM', 'Afternoon, 12 – 4 PM', 'Evening, 4 – 8 PM', 'Any time'], anyDay: 'Any day this week', done: 'Thank you! Tap below to send this to Wilfred on WhatsApp. He will get back to you personally.', send: 'Send on WhatsApp', again: 'Start again', back: 'Back', read: 'Worth reading meanwhile', skip: 'Skip and chat on WhatsApp now' },
+ en: { name: 'English', hi: 'Hi! A few quick questions, then Wilfred continues with you personally on WhatsApp.', goal: 'What are you looking for?', goals: ['A home to live in', 'An investment', 'Golden Visa', 'Selling a property', 'Just some questions'], budget: 'Budget / price range?', unsure: 'Not sure yet', city: 'Which city?', cities: ['Dubai', 'Abu Dhabi', 'Either', 'Not sure'], based: 'Where do you live now?', baseds: ['UAE', 'India', 'Another Gulf country', 'Elsewhere'], when: 'What is your timeline?', whens: ['Within 3 months', '3–6 months', '6–12 months', 'Just exploring'], nm: 'Your name (optional)', qq: 'Anything you want to ask Wilfred? (optional)', qph: 'e.g. Which areas suit a AED 1.5M budget? Can I get a Golden Visa?', qnext: 'Continue', next: 'Continue', pref: 'Which language would you like to talk in?', prefs: ['English', 'Malayalam', 'Hindi', 'Tamil', 'Kannada', 'Telugu'], prefNote: 'Wilfred speaks with you personally, on a call or a WhatsApp voice note.', day: 'Which day suits you for a call?', slot: 'What time suits you?', slots: ['Morning, 9 AM – 12 PM', 'Afternoon, 12 – 4 PM', 'Evening, 4 – 8 PM', 'Any time'], anyDay: 'Any day this week', done: 'Thank you! Tap below to send this to Wilfred on WhatsApp. He will get back to you personally.', send: 'Send on WhatsApp', again: 'Start again', back: 'Back', read: 'Worth reading meanwhile', skip: 'Skip and chat on WhatsApp now' },
 };
 const BANDS = [[0, 1e6], [1e6, 2e6], [2e6, 5e6], [5e6, 0]];
 const bandText = (b, code, plain) => { const f = n => code === 'AED' ? 'AED ' + (n / 1e6) + 'M' : money(n, code, plain).replace(/\.00 /, ' '); return b[1] === 0 ? (code === 'AED' ? 'AED 5M+' : f(b[0]) + '+') : b[0] === 0 ? (code === 'AED' ? 'Under AED 1M' : '< ' + f(b[1])) : (code === 'AED' ? 'AED ' + b[0] / 1e6 + '–' + b[1] / 1e6 + 'M' : f(b[0]) + ' – ' + f(b[1])); };
@@ -533,7 +533,7 @@ const icsHref = () => {
 const ast = document.createElement('div'); ast.className = 'ast'; ast.hidden = true; ast.setAttribute('role', 'dialog'); ast.setAttribute('aria-label', 'Talk to Wilfred');
 document.body.append(ast);
 let A = {}, step = 0, lang = 'en';
-const STEPS = ['goal', 'budget', 'based', 'pref', 'done']; /* 13 Dec 2026: 9 steps cut to 4 taps; WhatsApp shows the name and the call time is agreed in chat */
+const STEPS = ['goal', 'budget', 'based', 'pref', 'ask', 'done']; /* 13 Dec 2026: 9 steps cut to 4 taps; WhatsApp shows the name and the call time is agreed in chat */
 const second = () => cur !== 'AED' ? cur : null;
 const opts = (list, key) => '<div class="ast-opts">' + list.map((o, i) => '<button type="button" data-k="' + key + '" data-i="' + i + '">' + o + '</button>').join('') + '</div>';
 const draw = () => {
@@ -546,6 +546,7 @@ const draw = () => {
  if (s === 'day') body = '<p class="ast-q">' + t.day + '</p><p class="ast-read">In your local time (' + tzLabel() + ').</p>' + opts(callDays().map(d => d.label), 'day');
  if (s === 'slot') body = '<p class="ast-q">' + t.slot + '</p><p class="ast-read">In your local time (' + tzLabel() + ').</p>' + opts(t.slots, 'slot');
  if (s === 'pref') body = '<p class="ast-q">' + t.pref + '</p><p class="ast-read">' + t.prefNote + '</p>' + opts(t.prefs, 'pref');
+ if (s === 'ask') body = '<form class="ast-name"><label class="ast-q" for="ast-qq">' + t.qq + '</label><textarea id="ast-qq" name="qq" rows="3" maxlength="400" placeholder="' + t.qph + '">' + (A.q || '').replace(/</g, '&lt;') + '</textarea><button type="submit" class="btn solid">' + t.qnext + '</button></form>';
  if (s === 'name') body = '<form class="ast-name"><label class="ast-q" for="ast-nm">' + t.nm + '</label><input id="ast-nm" name="nm" autocomplete="name" maxlength="60" value="' + (A.name || '').replace(/"/g, '&quot;') + '"><button type="submit" class="btn solid">' + t.next + '</button></form>';
  if (s === 'done') {
   const reads = [];
@@ -561,7 +562,7 @@ const draw = () => {
 const leadLink = () => {
  const e = T.en, sc = second();
  const bud = A.budget == null ? '' : A.budget === 4 ? e.unsure : bandText(BANDS[A.budget], 'AED') + (sc ? ' (about ' + bandText(BANDS[A.budget], sc) + ')' : '');
- const lines = ['Hi Wilfred, I came from realtoradvise.com.'].concat([['Looking for', e.goals[A.goal]], ['Budget', bud], ['City', e.cities[A.city]], ['Living in', e.baseds[A.based]], ['Timeline', e.whens[A.when]], ['Preferred language', e.prefs[A.pref]]].filter(x => x[1]).map(x => x[0] + ': ' + x[1])).concat(callLines(), ['Can we talk?']);
+ const lines = ['Hi Wilfred, I came from realtoradvise.com.'].concat([['Looking for', e.goals[A.goal]], ['Budget', bud], ['City', e.cities[A.city]], ['Living in', e.baseds[A.based]], ['Timeline', e.whens[A.when]], ['Preferred language', e.prefs[A.pref]]].filter(x => x[1]).map(x => x[0] + ': ' + x[1])).concat(A.q ? ['', 'My question: ' + A.q] : [], callLines(), ['', 'Can we talk?']);
  const cal = calLink(); if (cal) lines.push('', 'Add this call to your calendar: ' + cal);
  return waLink(lines.join('\n'));
 };
@@ -574,7 +575,7 @@ ast.addEventListener('click', e => {
  if (b.classList.contains('ast-send')) { track('generate_lead', { form_name: 'assistant', language: T.en.prefs[A.pref], goal: T.en.goals[A.goal], based_in: T.en.baseds[A.based], timeline: T.en.whens[A.when], page_path: location.pathname }); return; }
  if (b.dataset.k) { if (b.dataset.k === 'day') A._days = callDays(); A[b.dataset.k] = +b.dataset.i; step++; return draw(); }
 });
-ast.addEventListener('submit', e => { e.preventDefault(); A.name = (ast.querySelector('#ast-nm').value || '').trim().slice(0, 60); step++; draw(); });
+ast.addEventListener('submit', e => { e.preventDefault(); const nm = ast.querySelector('#ast-nm'), qq = ast.querySelector('#ast-qq'); if (nm) A.name = (nm.value || '').trim().slice(0, 60); if (qq) { A.q = (qq.value || '').trim().slice(0, 400); if (A.q) track('assistant_question', { page_path: location.pathname }); } step++; draw(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ast.hidden) closeAst(); });
 fl.addEventListener('click', e => { e.preventDefault(); ast.hidden ? openAst() : closeAst(); });
 fl.setAttribute('aria-label', 'Talk to Wilfred'); fl.setAttribute('aria-haspopup', 'dialog');

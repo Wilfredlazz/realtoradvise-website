@@ -330,6 +330,7 @@ img.sm.sm-in{transform:none;filter:none;transition:opacity .9s,transform 1.4s cu
 .ast-opts button:hover,.ast-opts button:focus-visible{border-color:var(--gold);background:#221d19}
 .ast-opts small{color:var(--muted);margin-left:4px}
 .ast-name{display:grid;gap:10px}
+.ast-name textarea{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:11px 12px;font:inherit;resize:vertical;min-height:84px}
 .ast-name input{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:11px 12px;font:inherit}
 .ast-send{display:block;text-align:center;margin:4px 0 14px}
 .ast-read{color:var(--muted);font-size:.85rem;margin:0 0 6px}
