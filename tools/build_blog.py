@@ -171,3 +171,7 @@ def build():
 
 if __name__ == "__main__":
     build()
+
+# keep one identity for Wilfred + author boxes after every build (AIO)
+import runpy as _rp, os as _os
+_rp.run_path(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'entity.py'), run_name='__main__')
