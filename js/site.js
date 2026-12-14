@@ -555,7 +555,7 @@ const draw = () => {
   reads.push(['dubai-property-buying-costs-calculator.html', 'Buying costs calculator']);
   body = '<p class="ast-hi">' + t.done + '</p><a class="btn solid ast-send" target="_blank" rel="noopener" href="' + leadLink() + '">' + t.send + '</a>' + (A.day != null && (A.day < (A._days || []).length - 1 || A.slot < 3) ? '<a class="ast-ics" download="call-with-wilfred.ics" href="' + icsHref() + '">Add this call to my calendar</a>' : '') + '<a class="ast-ics book-btn" href="' + BOOK + '" target="_blank" rel="noopener">Prefer video? Book a Google Meet with Wilfred</a><p class="ast-read">' + t.read + ':</p><ul class="ast-links">' + reads.map(r => '<li><a href="' + R + r[0] + '">' + r[1] + ' →</a></li>').join('') + '</ul>';
  }
- ast.innerHTML = '<div class="ast-head"><div><b>Talk to Wilfred</b><small>UAE Property Advisor · BRN 99506 · Lovino ORN 34526</small></div><button type="button" class="ast-x" aria-label="Close">×</button></div>'
+ ast.innerHTML = '<div class="ast-head"><div><b>Talk to Wilfred</b><small>UAE Property Advisor · RERA licensed</small></div><button type="button" class="ast-x" aria-label="Close">×</button></div>'
   + '<div class="ast-body" lang="' + lang + '">' + (s !== 'done' ? '<div class="ast-prog"><i style="width:' + ((step + 1) / (STEPS.length - 1) * 100) + '%"></i></div>' : '') + body + '</div>'
   + '<div class="ast-foot" lang="' + lang + '">' + (step > 0 ? '<button type="button" class="ast-back">' + (s === 'done' ? t.again : t.back) + '</button>' : '<span></span>') + '<a class="ast-skip" target="_blank" rel="noopener" href="' + waLink(quickMsg()) + '">' + t.skip + '</a></div>';
 };
