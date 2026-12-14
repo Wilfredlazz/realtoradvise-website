@@ -47,8 +47,8 @@ footer.innerHTML = '<div class="wrap"><div class="fgrid">'
  + '<div><h4>Explore</h4><ul>' + links.slice(1).map(l => '<li><a href="' + R + l[0] + '">' + l[1] + '</a></li>').join('') + '<li><a href="' + R + 'international.html">Buying from abroad</a></li></ul></div>'
  + '<div><h4>Guides</h4><ul><li><a href="' + R + 'buy-property-in-dubai-from-india.html">Buy in Dubai from India</a></li><li><a href="' + R + 'dubai-property-buying-costs-calculator.html">Buying costs calculator</a></li><li><a href="' + R + 'tools.html#payplan">Off-plan payment plan calculator</a></li><li><a href="' + R + 'uae-off-plan-pipeline.html">UAE off-plan pipeline</a></li><li><a href="' + R + 'dubai-price-per-sq-ft-service-charge-calculator.html">Price per sq ft &amp; service charges</a></li><li><a href="' + R + 'golden-visa-property-dubai.html">Golden Visa through property</a></li></ul></div>'
  + '<div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/realtoradvise/" target="_blank" rel="noopener">Instagram · @realtoradvise</a></li><li><a href="https://www.facebook.com/Realtoradvise/" target="_blank" rel="noopener">Facebook · Realtor Advise</a></li><li><a href="https://x.com/realtor_advise" target="_blank" rel="noopener">X · @realtor_advise</a></li><li><a href="https://www.youtube.com/@realtoradvise" target="_blank" rel="noopener">YouTube · Realtor Advise</a></li><li><a href="https://www.linkedin.com/in/wilfredpanakkal/" target="_blank" rel="noopener">LinkedIn · Wilfred Panakkal</a></li><li><a href="https://www.tiktok.com/@realtoradvise" target="_blank" rel="noopener">TikTok · @realtoradvise</a></li><li><a href="https://www.lovinorealestate.com" target="_blank" rel="noopener">lovinorealestate.com</a></li></ul></div>'
- + '<div><h4>Contact</h4><ul><li><a href="' + waLink('Hi Wilfred') + '" target="_blank" rel="noopener">WhatsApp +971 56 881 9090</a></li><li><a href="mailto:wilfred@lovinorealestate.com">wilfred@lovinorealestate.com</a></li><li>908 Apricot Tower, Dubai Silicon Oasis, Dubai</li><li>Office <a href="tel:+97142358433">+971 4 235 8433</a> · <a href="tel:+97143357651">+971 4 335 7651</a></li></ul></div>'
- + '</div><div class="legal"><span>Wilfred Panakkal · RERA broker BRN 99506 · a Lovino For Realestate Brokerage LLC advisor</span><span>© ' + yr + ' Realtor Advise. Figures on this site are illustrative, not financial advice.</span></div></div>';
+ + '<div><h4>Contact</h4><ul><li><a href="' + waLink('Hi Wilfred') + '" target="_blank" rel="noopener">WhatsApp +971 56 881 9090</a></li><li><a href="mailto:wilfred@lovinorealestate.com">wilfred@lovinorealestate.com</a></li><li>Dubai: Office 908, Apricot Tower, Dubai Silicon Oasis</li><li>Office <a href="tel:+97142358433">+971 4 235 8433</a> · <a href="tel:+97143357651">+971 4 335 7651</a></li><li>Abu Dhabi: Office 1202, ADCP Tower B, Electra</li><li>Office <a href="tel:+97125846522">+971 2 584 6522</a></li></ul></div>'
+ + '</div><div class="legal"><span>Wilfred Panakkal · RERA broker BRN 99506 · Lovino For Realestate Brokerage LLC, RERA ORN 34526</span><span>© ' + yr + ' Realtor Advise. Figures on this site are illustrative, not financial advice.</span></div></div>';
 document.body.append(footer);
 
 const fl = document.createElement('a');
@@ -381,7 +381,7 @@ function makePdf(c) {
   const newPage = () => { doc.addPage(); y = TOP; };
   doc.setFillColor(91, 26, 42); doc.rect(B, B, W - B * 2, 88, 'F');
   doc.setTextColor(230, 211, 173); doc.setFont('times', 'normal'); doc.setFontSize(24); doc.text('Realtor Advise', M, 54);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text('Wilfred Panakkal  |  UAE Property Advisor  |  Lovino  |  RERA BRN 99506', M, 76);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text('Wilfred Panakkal  |  UAE Property Advisor  |  Lovino (ORN 34526)  |  RERA BRN 99506', M, 76);
   y = 136; doc.setTextColor(26, 20, 16); doc.setFont('times', 'normal'); doc.setFontSize(20); doc.text(calcTitle(c), M, y);
   y += 18; doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110, 100, 90);
   doc.text('Prepared on www.realtoradvise.com on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, y);
@@ -432,7 +432,7 @@ function makePdf(c) {
    }
    doc.setDrawColor(201, 171, 114); doc.setLineWidth(0.4); doc.line(M - 8, H - 54, W - M + 8, H - 54);
    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(91, 26, 42);
-   doc.text('Wilfred Panakkal  |  UAE Property Advisor  |  Lovino For Realestate Brokerage LLC  |  RERA BRN 99506', M - 8, H - 40);
+   doc.text('Wilfred Panakkal  |  UAE Property Advisor  |  Lovino For Realestate Brokerage LLC (ORN 34526)  |  RERA BRN 99506', M - 8, H - 40);
    doc.setFont('helvetica', 'normal'); doc.setTextColor(70, 62, 55);
    let fx = M - 8; const sep = () => { doc.text('|', fx + 6, H - 28); fx += 18; };
    doc.textWithLink('WhatsApp +971 56 881 9090', fx, H - 28, { url: 'https://wa.me/' + WA }); fx += doc.getTextWidth('WhatsApp +971 56 881 9090'); sep();
@@ -555,7 +555,7 @@ const draw = () => {
   reads.push(['dubai-property-buying-costs-calculator.html', 'Buying costs calculator']);
   body = '<p class="ast-hi">' + t.done + '</p><a class="btn solid ast-send" target="_blank" rel="noopener" href="' + leadLink() + '">' + t.send + '</a>' + (A.day != null && (A.day < (A._days || []).length - 1 || A.slot < 3) ? '<a class="ast-ics" download="call-with-wilfred.ics" href="' + icsHref() + '">Add this call to my calendar</a>' : '') + '<a class="ast-ics book-btn" href="' + BOOK + '" target="_blank" rel="noopener">Prefer video? Book a Google Meet with Wilfred</a><p class="ast-read">' + t.read + ':</p><ul class="ast-links">' + reads.map(r => '<li><a href="' + R + r[0] + '">' + r[1] + ' →</a></li>').join('') + '</ul>';
  }
- ast.innerHTML = '<div class="ast-head"><div><b>Talk to Wilfred</b><small>UAE Property Advisor · RERA BRN 99506</small></div><button type="button" class="ast-x" aria-label="Close">×</button></div>'
+ ast.innerHTML = '<div class="ast-head"><div><b>Talk to Wilfred</b><small>UAE Property Advisor · BRN 99506 · Lovino ORN 34526</small></div><button type="button" class="ast-x" aria-label="Close">×</button></div>'
   + '<div class="ast-body" lang="' + lang + '">' + (s !== 'done' ? '<div class="ast-prog"><i style="width:' + ((step + 1) / (STEPS.length - 1) * 100) + '%"></i></div>' : '') + body + '</div>'
   + '<div class="ast-foot" lang="' + lang + '">' + (step > 0 ? '<button type="button" class="ast-back">' + (s === 'done' ? t.again : t.back) + '</button>' : '<span></span>') + '<a class="ast-skip" target="_blank" rel="noopener" href="' + waLink(quickMsg()) + '">' + t.skip + '</a></div>';
 };

@@ -161,7 +161,7 @@ body = f"""</head>
 <section class="band"><div class="wrap">
  <h2>Questions about the off-plan pipeline</h2>
  <div class="faq reveal">{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)}</div>
- <p class="note" style="margin-top:20px">Prepared by Wilfred Panakkal, RERA BRN 99506, Lovino For Realestate Brokerage LLC. Aggregated market information for guidance only, not an offer or advertisement of any specific property, and not financial advice.</p>
+ <p class="note" style="margin-top:20px">Prepared by Wilfred Panakkal, RERA BRN 99506, Lovino For Realestate Brokerage LLC (RERA ORN 34526). Aggregated market information for guidance only, not an offer or advertisement of any specific property, and not financial advice.</p>
 </div></section>
 <section class="band wine cta-band"><div class="wrap reveal"><h2>Want the projects behind these numbers?</h2><p class="lead">Tell me your budget, area and handover year. I'll send you a shortlist with payment plans and a branded brochure, and talk it through with you.</p><div class="btns"><a class="btn solid" data-wa="Hi Wilfred, please send me matching off-plan projects.">Send me matching projects</a><a class="btn ghost" data-book>Book a video call</a></div></div></section>
 </main>
