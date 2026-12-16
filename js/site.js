@@ -149,7 +149,7 @@ const calcRuns = [];
 const fxNote = () => cur === 'AED' ? 'Amounts in UAE dirhams (AED). Government and bank fees are paid in AED.'
  : 'Converted to ' + CUR[cur].n + 's at ' + (CUR[cur].peg ? 'the fixed rate' : 'an indicative rate (' + fxDate + ')') + ': AED 1 = ' + cur + ' ' + CUR[cur].r.toFixed(cur === 'INR' ? 2 : 4) + '. Fees are paid in AED.';
 const setCur = code => { cur = code; store.set('ra_cur', code); document.querySelectorAll('select.cur-pick').forEach(s => s.value = code); calcRuns.forEach(f => f()); track('currency_change', { currency: code }); };
-const fxUrls = ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/aed.json', 'https://latest.currency-api.pages.dev/v1/currencies/aed.json'];
+const fxUrls = ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/aed.json'];
 const loadFx = (i = 0) => { if (i >= fxUrls.length) return; fetch(fxUrls[i]).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
  const r = d && d.aed; if (!r) throw 0;
  Object.keys(CUR).forEach(k => { const x = r[k.toLowerCase()]; if (!CUR[k].peg && k !== 'AED' && x > 0) CUR[k].r = x; });
