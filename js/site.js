@@ -581,7 +581,7 @@ fl.addEventListener('click', e => { e.preventDefault(); ast.hidden ? openAst() :
 fl.setAttribute('aria-label', 'Talk to Wilfred'); fl.setAttribute('aria-haspopup', 'dialog');
 document.querySelectorAll('[data-assistant]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openAst(); }));
 /* gentle nudge once per visit, after 25 seconds, never over an open panel */
-try { if (!sessionStorage.getItem('ra_nudge')) setTimeout(() => { if (!ast.hidden) return; sessionStorage.setItem('ra_nudge', '1'); const n = document.createElement('button'); n.type = 'button'; n.className = 'ast-nudge'; n.textContent = 'Questions? Talk to Wilfred'; n.addEventListener('click', () => { n.remove(); openAst(); }); document.body.append(n); setTimeout(() => n.remove(), 12000); }, 25000); } catch (e) {}
+/* timed nudge removed: identical page for every visitor */
 }
 
 /* scroll moments (4 Dec 2026): progress bar, header shadow, staggered reveals, hero parallax, count-up stats */
