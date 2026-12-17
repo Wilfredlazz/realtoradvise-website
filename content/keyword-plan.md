@@ -27,6 +27,7 @@ India / NRI (at least every other post):
 6. Malayalam-speaking property consultant in Dubai: what Kerala NRIs ask first
 7. Renting out your Dubai flat from India: Ejari, property management and paying rent into an Indian account (tax: refer to a CA)
 8. Dubai vs Bengaluru or Mumbai: what the same budget buys (positive, sourced, no return promises)
+8b. Can Indians buy land in Dubai? Freehold plots and the rules (from Search Console query "can indian buy land in dubai") (done: blog/can-indians-buy-land-in-dubai.html)
 Costs and process:
 9. Dubai trustee office fee explained
 10. Oqood registration for off-plan buyers: fee and process (done: blog/oqood-registration-dubai-off-plan.html)
