@@ -1,5 +1,5 @@
 ---
-title: Dubai Land Department (DLD) 4% transfer fee: who pays and how much
+title: Dubai DLD 4% transfer fee: who pays and how much
 description: The DLD fee on a Dubai property purchase is 4% of the value, usually paid by the buyer. Who pays it, the other registration fees, and a free fees calculator.
 date: 2026-12-02
 category: Buying costs

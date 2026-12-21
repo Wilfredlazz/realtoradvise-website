@@ -1,5 +1,5 @@
 ---
-title: Oqood registration in Dubai: fee and process for off-plan buyers
+title: Oqood registration in Dubai: fee and process explained
 description: Oqood is the DLD interim register for off-plan homes. The developer registers your contract, the 4% DLD fee applies, and you receive a certificate in your name.
 date: 2026-12-14
 category: Off-plan

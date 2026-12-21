@@ -29,7 +29,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@realtor_advise">
 <meta property="og:image" content="https://www.realtoradvise.com/img/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://www.realtoradvise.com/img/og-cover.jpg"><link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 {ld}
 </head>
@@ -116,7 +116,7 @@ def build():
             qa = re.findall(r"^###\s+(.+?)\s*$\n+(.+?)(?=^###\s|\Z)", fm.group(1), re.S | re.M)
             if qa:
                 lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-                    {"@type": "Question", "name": q.strip(), "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"[*\[\]]|\(.*?\)", "", " ".join(a.split())).strip()}} for q, a in qa]})
+                    {"@type": "Question", "name": q.strip(), "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\*", "", re.sub(r"\[(.+?)\]\((?:https?://[^)\s]+|[\w./#-]+)\)", r"\1", " ".join(a.split()))).strip()}} for q, a in qa]})
         src = "".join('<li><a href="%s" target="_blank" rel="noopener nofollow">%s</a></li>' % (html.escape(s), html.escape(re.sub(r"^https?://(www\.)?", "", s).split("/")[0])) for s in p["sources"])
         cta = WA + urllib.parse.quote("Hi Wilfred, I read your article \"%s\" and have a question." % p["title"])
         page = HEAD.format(title=html.escape(p["title"]) + (" — Realtor Advise" if len(p["title"]) <= 44 else ""), desc=html.escape(p["description"]), url=url, ogtype="article",
