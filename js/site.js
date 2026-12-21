@@ -623,3 +623,50 @@ document.querySelectorAll('[data-assistant]').forEach(b => b.addEventListener('c
  }), { threshold: .6 });
  document.querySelectorAll('.stat b').forEach(b => cu.observe(b));
 })();
+
+/* champagne cursor + magnetic buttons (21 Dec 2026). Desktop mouse only: phones, tablets and reduced-motion users keep their normal cursor. */
+(() => {
+ if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const root = document.documentElement;
+ const dot = document.createElement('div'); dot.className = 'cur-dot';
+ const ring = document.createElement('div'); ring.className = 'cur-ring'; ring.innerHTML = '<span></span>';
+ const txt = ring.firstChild;
+ document.body.append(dot, ring); root.classList.add('cur-on');
+ let mx = -100, my = -100, rx = -100, ry = -100, raf = 0;
+ const loop = () => {
+  rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+  dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+  ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+  raf = (Math.abs(mx - rx) + Math.abs(my - ry) > 0.2) ? requestAnimationFrame(loop) : 0;
+ };
+ addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; root.classList.add('cur-live'); if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
+ document.addEventListener('mouseleave', () => root.classList.remove('cur-live'));
+ addEventListener('mousedown', () => ring.classList.add('is-down'));
+ addEventListener('mouseup', () => ring.classList.remove('is-down'));
+ // what the cursor says over each kind of target
+ const labelFor = el => {
+  if (el.closest('.wa-float') || el.closest('[data-wa], [data-wa-area], a[href*="wa.me"]')) return 'WhatsApp';
+  if (el.closest('.film')) return 'Play';
+  if (el.closest('.imgcard, .area, .gallery > *')) return 'Explore';
+  if (el.closest('.guides-band .card')) return 'Open';
+  if (el.closest('main a.card')) return 'Read';
+  return '';
+ };
+ const set = el => {
+  ring.classList.remove('is-link', 'is-label', 'is-text'); root.classList.remove('cur-label-on');
+  if (!el || el.nodeType !== 1) return;
+  if (el.closest('input, textarea, select, [contenteditable]')) { ring.classList.add('is-text'); return; }
+  const lb = labelFor(el);
+  if (lb && !el.closest('.btn')) { txt.textContent = lb; ring.classList.add('is-label'); root.classList.add('cur-label-on'); return; }
+  if (el.closest('a, button, summary, label, [role=button], [role=tab], input[type=range]')) ring.classList.add('is-link');
+ };
+ document.addEventListener('mouseover', e => set(e.target));
+ // magnetic pull on the main calls to action
+ document.querySelectorAll('.btn.solid, .wa-float').forEach(b => {
+  b.addEventListener('mousemove', e => {
+   const r = b.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+   b.style.transform = 'translate(' + x * 0.18 + 'px,' + y * 0.28 + 'px)';
+  });
+  b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+ });
+})();

@@ -422,3 +422,41 @@ img.sm.sm-in{transform:none;filter:none;transition:opacity .9s,transform 1.4s cu
 .author-box p{margin:0 0 8px}
 .author-box .ab-l{margin:0;font-size:.9rem}
 @media (max-width:560px){.author-box{grid-template-columns:64px 1fr;gap:14px;padding:16px}.author-box img{width:64px;height:64px}}
+
+/* ===== design pass 21 Dec 2026 ===== */
+/* guide cards: whole-card links read as headings, not underlined paragraphs */
+.guides-band .grid2 a.card,.guides-band .grid2 a.card *{text-decoration:none}
+.guides-band .grid2 a.card h3{color:var(--ink)}
+.guides-band .grid2 a.card p{color:var(--muted);padding-right:28px}
+.guides-band .grid2 .card{border-radius:2px;background:var(--card);border-color:var(--line)}
+/* three columns so six cards sit in two full rows, never 4 + 2 orphans */
+@media(min-width:901px){
+ .guides-band .grid2,#home-areas,main .band .grid:has(>a.card[href^="blog/"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:601px) and (max-width:900px){
+ .guides-band .grid2,#home-areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#home-areas .area .art{height:220px}
+/* stats sit closer to the hero instead of floating in empty space */
+.hero + .band{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(24px,3vw,40px)}
+
+/* ===== champagne cursor (fine pointers only; touch and reduced-motion keep the normal cursor) ===== */
+.cur-on,.cur-on a,.cur-on button,.cur-on summary,.cur-on label,.cur-on [role=button]{cursor:none}
+.cur-on input,.cur-on textarea,.cur-on select,.cur-on [contenteditable]{cursor:auto}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur-on.cur-live .cur-dot,.cur-on.cur-live .cur-ring{opacity:1}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--champ);box-shadow:0 0 10px rgba(230,211,173,.8)}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(230,211,173,.7);display:grid;place-items:center;
+ transition:opacity .3s,width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.cur-ring span{font:600 11px var(--sans);letter-spacing:.06em;color:#1a1410;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+/* over a link or button: the ring opens into a soft champagne lens */
+.cur-ring.is-link{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(201,171,114,.14);border-color:var(--gold)}
+/* over a card, photo or WhatsApp link: a solid gold disc that names the action */
+.cur-ring.is-label{width:72px;height:72px;margin:-36px 0 0 -36px;background:linear-gradient(180deg,#ecdcb9,#c9ab72);border-color:transparent;box-shadow:0 10px 30px -8px rgba(201,171,114,.55)}
+.cur-ring.is-label span{opacity:1;transform:none}
+.cur-label-on .cur-dot{opacity:0!important}
+.cur-ring.is-text{width:4px;height:4px;margin:-2px 0 0 -2px;opacity:0!important}
+.cur-ring.is-down{width:26px;height:26px;margin:-13px 0 0 -13px}
+.cur-ring.is-label.is-down{width:62px;height:62px;margin:-31px 0 0 -31px}
+/* magnetic primary buttons */
+.cur-on .btn.solid,.cur-on .wa-float{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
