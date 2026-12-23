@@ -93,7 +93,7 @@ schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "
           "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items},
           "relatedLink": [f"{SITE}/uae-off-plan-pipeline.html", f"{SITE}/dubai-price-per-sq-ft-service-charge-calculator.html"]}
 if PD:
-    schema["isBasedOn"] = {"@type": "Dataset", "name": f"UAE Off-Plan Pipeline {ED}", "url": f"{SITE}/uae-off-plan-pipeline.html"}
+    schema["isBasedOn"] = {"@type": "Dataset", "name": f"UAE Off-Plan Pipeline {ED}", "url": f"{SITE}/uae-off-plan-pipeline.html", "description": "Monthly aggregate of active UAE off-plan projects by community: project counts, handover years, typical entry asking price per sq ft, post-handover plan share and most active developers.", "creator": {"@type": "Person", "name": "Wilfred Panakkal", "url": f"{SITE}/about.html"}, "license": f"{SITE}/uae-off-plan-pipeline.html"}
 tag = '<script type="application/ld+json" id="areas-schema">' + json.dumps(schema, ensure_ascii=False) + "</script>"
 s = open(P("areas.html")).read()
 s = re.sub(r'<script type="application/ld\+json" id="areas-schema">.*?</script>', lambda m: tag, s, flags=re.S) \
