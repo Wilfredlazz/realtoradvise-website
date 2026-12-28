@@ -29,7 +29,7 @@ India / NRI (at least every other post):
 8. Dubai vs Bengaluru or Mumbai: what the same budget buys (positive, sourced, no return promises)
 8b. Can Indians buy land in Dubai? Freehold plots and the rules (from Search Console query "can indian buy land in dubai") (done: blog/can-indians-buy-land-in-dubai.html)
 Costs and process:
-9. Dubai trustee office fee explained
+9. Dubai trustee office fee explained (done: blog/conveyancing-fees-dubai.html)
 10. Oqood registration for off-plan buyers: fee and process (done: blog/oqood-registration-dubai-off-plan.html)
 11. Service charges in Dubai: how to read the DLD service charge index (done: blog/dubai-service-charges-explained.html)
 12. Mortgage registration fee in Dubai (0.25%) and the other bank costs
