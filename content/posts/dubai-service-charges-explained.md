@@ -90,4 +90,4 @@ Not until they are cleared. Under Law No. 6 of 2019, a unit cannot be transferre
 
 Service charges in Dubai are regulated, published and easy to check, which is one reason investors trust this market. Once you know the rate and the area, you know exactly what a unit costs to hold each year. Send me the listing you are looking at on [WhatsApp](../contact.html), and I will confirm the approved rate, compare it with similar buildings and work out your net yield, in English, Hindi, Malayalam, Tamil or Kannada.
 
-Work out your own numbers with the free [service charge calculator](../dubai-price-per-sq-ft-service-charge-calculator.html).
+Work out your own numbers with the free [service charge calculator](../dubai-price-per-sq-ft-service-charge-calculator.html), then compare neighbourhoods in the [Dubai and Abu Dhabi area guides](../areas.html).

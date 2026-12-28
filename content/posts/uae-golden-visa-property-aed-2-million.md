@@ -40,4 +40,4 @@ Yes. Since early 2024 a property worth AED 2 million can qualify whether or not 
 
 ## The bottom line
 
-The AED 2 million rule has made UAE property one of the clearest paths to long-term residency anywhere. Rules and documents do change, so always confirm the latest requirements before you apply — and if you are shortlisting homes near the threshold, [message me](../contact.html) and I'll check which options qualify.
+The AED 2 million rule has made UAE property one of the clearest paths to long-term residency anywhere. Rules and documents do change, so always confirm the latest requirements before you apply — and if you are shortlisting homes near the threshold, [message me](../contact.html) and I'll check which options qualify. You can also compare neighbourhoods in the [Dubai and Abu Dhabi area guides](../areas.html).

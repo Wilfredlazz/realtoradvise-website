@@ -45,4 +45,4 @@ Yes. It is due when the unit is registered on the DLD's interim register (Oqood)
 
 ## The bottom line
 
-Budget for the price, plus 4%, plus a small cushion for fixed fees. Knowing the full figure upfront means no surprises at transfer, and a clean, fully registered title in one of the world's most transparent property markets. Try the numbers yourself on the [investment tools page](../tools.html), or compare prices per sq ft across new launches in the [UAE off-plan pipeline](../uae-off-plan-pipeline.html).
+Budget for the price, plus 4%, plus a small cushion for fixed fees. Knowing the full figure upfront means no surprises at transfer, and a clean, fully registered title in one of the world's most transparent property markets. Try the numbers yourself on the [investment tools page](../tools.html), or compare prices per sq ft across new launches in the [UAE off-plan pipeline](../uae-off-plan-pipeline.html). Still choosing where to buy? Start with the [area guides](../areas.html).
