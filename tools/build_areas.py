@@ -113,7 +113,7 @@ def area_page(a):
     name, emirate, desc = a
     slug = area_slug(name); url = f"{SITE}/{slug}.html"
     d = PIPE.get(PIPE_ID.get(name, ""))
-    title = f"{name} property guide: off-plan projects and prices ({ED or '2026'})"
+    title = f"{name}: off-plan projects and prices"
     mdesc = f"{name}, {emirate}: {desc}" + (f" {d['projects']:,} active off-plan projects in {ED}." if d else "")
     img = PH.get(name)
     hero = (f'<img src="img/photos/{img}.jpg" alt="{E(name)}" fetchpriority="high">' if img else "")
@@ -193,4 +193,17 @@ for slug in made:
     if loc not in sm:
         sm = sm.replace("</urlset>", f"<url><loc>{loc}</loc><lastmod>{today}</lastmod></url>\n</urlset>")
 open(sm_path, "w").write(sm)
+# llms.txt: list the area guides for AI answer engines
+lp = P("llms.txt"); ll = open(lp).read()
+lines = []
+for a in AREAS:
+    d = PIPE.get(PIPE_ID.get(a[0], ""))
+    extra = f" {d['projects']:,} active off-plan projects ({ED})." if d else ""
+    lines.append(f"- [{a[0]}, {a[1]}]({SITE}/{area_slug(a[0])}.html): {a[2]}{extra}")
+blockt = "<!-- areas -->\n## Area guides\n" + "\n".join(lines) + "\n<!-- /areas -->"
+if "<!-- areas -->" in ll:
+    ll = re.sub(r"<!-- areas -->.*?<!-- /areas -->", lambda m: blockt, ll, flags=re.S)
+else:
+    ll = ll.replace("<!-- guides -->", blockt + "\n\n<!-- guides -->", 1)
+open(lp, "w").write(ll)
 print("area pages:", len(made))

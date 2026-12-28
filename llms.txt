@@ -13,10 +13,30 @@
 - [Golden Visa through property](https://www.realtoradvise.com/golden-visa-property-dubai.html): AED 2 million rule and an eligibility checker.
 - [Price per sq ft & service charge calculator](https://www.realtoradvise.com/dubai-price-per-sq-ft-service-charge-calculator.html): price per sq ft and sq m with a comparison, and annual, quarterly and monthly service charges from the DLD Service Charge Index rate.
 - [UAE Off-Plan Pipeline](https://www.realtoradvise.com/uae-off-plan-pipeline.html): monthly aggregate of active off-plan projects by community in Dubai and Abu Dhabi: project counts, handovers by year, entry asking price per sq ft, post-handover plan share; compare areas and download a PDF.
+- [Properties](https://www.realtoradvise.com/properties.html): off-plan and ready homes in Dubai and Abu Dhabi, shortlisted with price per sq ft, payment plan, buying costs and expected rent.
+- [Contact](https://www.realtoradvise.com/contact.html): WhatsApp +971 56 881 9090, email, and office addresses in Dubai (Office 908, Apricot Tower, Dubai Silicon Oasis) and Abu Dhabi (Office 1202, ADCP Tower B, Electra).
 - [Insights](https://www.realtoradvise.com/blog/): fact-checked guides on fees, visas, off-plan rules and the UAE market, with sources listed on every article.
 
 ## Services
 Property consulting, off-plan and ready property sales, mortgage calculations, area and price-per-sq-ft analysis, investment options and portfolio management across Dubai and Abu Dhabi.
+
+<!-- areas -->
+## Area guides
+- [Downtown Dubai, Dubai](https://www.realtoradvise.com/area-downtown-dubai.html): Home of Burj Khalifa and The Dubai Mall; the city's central address for prime apartments. 11 active off-plan projects (December 2026).
+- [Dubai Marina, Dubai](https://www.realtoradvise.com/area-dubai-marina.html): Waterfront high-rises along a man-made canal, with strong short- and long-term rental demand. 9 active off-plan projects (December 2026).
+- [Business Bay, Dubai](https://www.realtoradvise.com/area-business-bay.html): Mixed office and residential district along the Dubai Water Canal, next to Downtown. 46 active off-plan projects (December 2026).
+- [Dubai Hills Estate, Dubai](https://www.realtoradvise.com/area-dubai-hills-estate.html): Emaar master community built around an 18-hole golf course, with villas and apartments. 20 active off-plan projects (December 2026).
+- [Jumeirah Village Circle, Dubai](https://www.realtoradvise.com/area-jumeirah-village-circle.html): Nakheel community with one of the widest choices of off-plan and ready apartments. 121 active off-plan projects (December 2026).
+- [Dubai Creek Harbour, Dubai](https://www.realtoradvise.com/area-dubai-creek-harbour.html): Emaar waterfront development on Dubai Creek, beside the Ras Al Khor wildlife sanctuary. 10 active off-plan projects (December 2026).
+- [Palm Jumeirah, Dubai](https://www.realtoradvise.com/area-palm-jumeirah.html): The man-made palm-shaped island; beachfront apartments, villas and branded residences. 10 active off-plan projects (December 2026).
+- [Meydan, Dubai](https://www.realtoradvise.com/area-meydan.html): Residential communities around Meydan Racecourse, minutes from Downtown. 36 active off-plan projects (December 2026).
+- [Dubai South, Dubai](https://www.realtoradvise.com/area-dubai-south.html): Master-planned district around Al Maktoum International Airport and Expo City Dubai. 65 active off-plan projects (December 2026).
+- [Yas Island, Abu Dhabi](https://www.realtoradvise.com/area-yas-island.html): Leisure island with Ferrari World and Yas Marina Circuit, and a growing residential base. 23 active off-plan projects (December 2026).
+- [Saadiyat Island, Abu Dhabi](https://www.realtoradvise.com/area-saadiyat-island.html): Cultural district home to Louvre Abu Dhabi, with beachfront villas and residences. 19 active off-plan projects (December 2026).
+- [Al Reem Island, Abu Dhabi](https://www.realtoradvise.com/area-al-reem-island.html): High-rise island community next to Abu Dhabi's city centre. 43 active off-plan projects (December 2026).
+- [Al Raha Beach, Abu Dhabi](https://www.realtoradvise.com/area-al-raha-beach.html): Waterfront community between Abu Dhabi city and Yas Island.
+- [Masdar City, Abu Dhabi](https://www.realtoradvise.com/area-masdar-city.html): Sustainability-led city district near Abu Dhabi International Airport. 9 active off-plan projects (December 2026).
+<!-- /areas -->
 
 <!-- guides -->
 ## Latest guides
