@@ -23,7 +23,7 @@ India / NRI (at least every other post):
 2. LRS limit for buying property abroad: pooling family limits for one Dubai home (done: blog/lrs-limit-family-pooling-dubai-property.html)
 3. Schedule FA: how residents of India report a Dubai property (done: blog/schedule-fa-dubai-property-india.html)
 4. Home loan for Indians buying in Dubai: resident vs non-resident mortgages
-5. Golden Visa for an Indian family through Dubai property (sponsoring spouse and children)
+5. Golden Visa for an Indian family through Dubai property (sponsoring spouse and children) (done: blog/dubai-golden-visa-for-family-indian-buyers.html)
 6. Malayalam-speaking property consultant in Dubai: what Kerala NRIs ask first
 7. Renting out your Dubai flat from India: Ejari, property management and paying rent into an Indian account (tax: refer to a CA)
 8. Dubai vs Bengaluru or Mumbai: what the same budget buys (positive, sourced, no return promises)
